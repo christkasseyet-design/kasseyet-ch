@@ -41,7 +41,7 @@ img,video{display:block;max-width:100%}
 .menu a:hover{opacity:1}
 .menu a.btn{color:var(--btn-ink);opacity:1}
 .top.solid .menu a{color:var(--ink)}
-.menu .btn{opacity:1;padding:.65rem 1.15rem}
+.menu .btn{opacity:1;padding:.72rem 1.15rem}
 .top.solid .menu .btn{color:var(--btn-ink)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:#fff}
 .top.solid .burger{color:var(--ink)}

@@ -1,0 +1,137 @@
+/* kasseyet.ch – Stilschicht «klar» (04.12.2026, Abend)
+   Ruhiger Magazin-Stil: keine Raster, keine Sucherecken, keine Computer-Schrift,
+   keine Grossbuchstaben-Zeilen. Lädt nach neu.css. */
+
+/* ---------- 1 Überzeilen: normale Schreibweise, Serif kursiv wie in einer Zeitschrift ---------- */
+.eyebrow{text-transform:none;letter-spacing:0;gap:0;font:italic 500 1.1rem/1.3 Newsreader,Georgia,serif;color:var(--gold-t)}
+.eyebrow::before{display:none}
+.case .tag{text-transform:none;letter-spacing:0;font:italic 500 1rem/1.3 Newsreader,Georgia,serif}
+
+/* ---------- 2 Erstes Bild: Bildunterschrift statt Koordinaten, gerades Telefon ---------- */
+.hero-cap{position:absolute;z-index:2;left:clamp(16px,2vw,28px);bottom:14px;margin:0;font:500 .8rem/1.3 "Hanken Grotesk",sans-serif;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(4,20,23,.6)}
+@media (max-width:1279px){.hero-cap{display:none}}
+.devp,.hero-device .devp,.hero-grid .hero-device .devp,.scene-stage .devp{transform:none!important}
+.devp{border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -34px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.25)}
+.devp::after{display:none}
+.dev-cap{font:500 .82rem/1.3 "Hanken Grotesk",sans-serif;letter-spacing:0;background:none;padding:0;color:rgba(255,255,255,.78)}
+
+/* ---------- 3 Beispiel-Websites im Telefon: wie echte Seiten, ohne Kachelraster ---------- */
+.mini{background:#fff}
+.mini-top{font:600 .76rem/1 Newsreader,Georgia,serif;padding:32px 14px 10px}
+.mini-hero{margin:0;border-radius:0;flex:1 0 50%;padding:14px}
+.mini-hero::before{background:linear-gradient(180deg,rgba(8,32,36,0) 30%,rgba(8,32,36,.72))}
+.mini-hero h4{font-size:1rem;line-height:1.15}
+.mini-hero p{font-size:.58rem;margin:.25rem 0 .55rem}
+.mini-hero .mini-btn{font-size:.56rem;padding:.34rem .7rem}
+.mini-rows{display:block;padding:4px 14px 0}
+.mini-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:none;border:0;border-bottom:1px solid #E6E9E9;border-radius:0;padding:7px 0;font-size:.55rem;line-height:1.3;color:var(--muted);text-align:right}
+.mini-rows b{display:inline;flex:none;font:500 .76rem/1.2 Newsreader,Georgia,serif;color:var(--ink);text-align:left}
+.mini-rows div:nth-child(n+5){display:none}
+.mini-foot{display:flex;gap:6px;padding:10px 12px 14px;margin-top:auto}
+.mini-foot span{flex:1;text-align:center;padding:7px 0;border-radius:99px;font:600 .56rem/1 "Hanken Grotesk",sans-serif;border:1px solid var(--ink);color:var(--ink)}
+.mini-foot span + span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+
+/* ---------- 4 Szene: das Luftbild gleitet in die Website im Telefon ---------- */
+.scene-stage{--k:0;--tx:0px;--ty:0px;--s:1;--cx:0px;--cy:0px;--rr:14px}
+.stage-air{transform-origin:50% 50%;border-radius:0;
+  transform:translate(calc(var(--tx) * var(--k)),calc(var(--ty) * var(--k))) scale(calc(1 - (1 - var(--s)) * var(--k)));
+  clip-path:inset(calc(var(--cy) * var(--k)) calc(var(--cx) * var(--k)) round calc(14px + (var(--rr) - 14px) * var(--k)))}
+.stage-phone{transform:none}
+.stage-tag{top:auto;bottom:16px;left:18px;background:none;padding:0;border-radius:0;font:500 .88rem/1.3 "Hanken Grotesk",sans-serif;letter-spacing:0;color:rgba(255,255,255,.82);text-shadow:0 1px 2px rgba(4,20,23,.6)}
+.scene-stage[data-phase="2"] .stage-tag{opacity:1}
+@media (max-width:900px){.stage-tag{display:none}}
+
+/* ---------- 5 Leistungen: ruhige Fläche, Beschriftung in normaler Schrift ---------- */
+.ill{background:var(--petrol-d)}
+.lx-row .no{font:500 1.05rem/1 Newsreader,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--gold-t)}
+.lx-lab,.bpanel .b-lab{font:500 .78rem/1 "Hanken Grotesk",sans-serif;letter-spacing:0;padding:.45rem .8rem;border-radius:99px;background:rgba(6,23,26,.6);color:rgba(255,255,255,.9)}
+.lx-lab.real{color:#E6D3A3}
+.ill .s-rows{gap:1.2em;padding:.6em 1.1em .9em}
+.ill .s-rows div{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:.55em 0 0}
+.ill .s-rows b{font:500 1.15em/1.2 Newsreader,Georgia,serif}
+.ill-web .ph-in .s-rows{gap:.8em;padding:.6em .9em}
+.ill-print .c1 small,.ill-print .c2 small{font:500 .8em/1.4 "Hanken Grotesk",sans-serif}
+.ill-app .steps3{position:absolute;left:4.5em;top:5em;width:22em;margin:0;padding:0;list-style:none;color:#fff}
+.ill-app .steps3 li{display:flex;gap:.8em;align-items:baseline;padding:1em 0;border-bottom:1px solid rgba(255,255,255,.16);font:500 1.6em/1.2 Newsreader,Georgia,serif}
+.ill-app .steps3 li:first-child{padding-top:0}
+.ill-app .steps3 span{flex:none;width:1em;font-size:.7em;color:var(--gold-l);font-variant-numeric:tabular-nums}
+
+/* ---------- 6 Branchen: ruhige Karte ohne Gitter, Liste statt Kästchen ---------- */
+.bcard{background:var(--petrol)}
+.bcard::before{display:none}
+.bpanel .deliver{gap:0}
+.bpanel .deliver > div{border:0;border-top:1px solid rgba(255,255,255,.16);border-radius:0;background:none;padding:1.15rem 0}
+.bpanel .deliver > div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+
+/* ---------- 7 Projekte: Karten bleiben ruhig ---------- */
+.case{transform:none!important}
+
+/* ---------- 8 Ablauf: Punkte statt Rauten ---------- */
+.tl li::before{transform:none;border:0;border-radius:50%;width:9px;height:9px;left:calc(var(--c) - 4.5px);top:.72rem;background:var(--gold-n)}
+
+/* ---------- 9 Baukasten: das Telefon zeigt eine helle, echte Website ---------- */
+.bk-phone{background:#fff;border:10px solid #0a2327;padding:0;gap:0;border-radius:42px;box-shadow:0 40px 80px -34px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.1)}
+.bk-top{height:auto;flex:none;padding:30px 16px 10px;color:var(--ink);font:600 .84rem/1 Newsreader,Georgia,serif}
+.bk-top i{width:14px;height:8px;background:none;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.bk-hero{position:relative;isolation:isolate;height:156px;border-radius:0;padding:14px 16px;color:#fff;background:#14363b center/cover no-repeat}
+.bk-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,32,36,0) 25%,rgba(8,32,36,.78))}
+.bk-hero[data-b="bau"]{background:#14363b url(branche-bau.webp) center 40%/cover no-repeat}
+.bk-hero[data-b="gastro"]{background:#14363b url(still-terrasse.jpg) center/cover no-repeat}
+.bk-hero[data-b="immo"]{background:#14363b url(branche-immo.webp) center/cover no-repeat}
+.bk-hero[data-b="praxis"]{background:#14363b url(still-bubble.jpg) center/cover no-repeat}
+.bk-hero[data-b="industrie"]{background:#14363b url(branche-industrie.webp) center/cover no-repeat}
+.bk-hero[data-b="andere"]{background:#14363b url(poster-barfussbar.jpg) center/cover no-repeat}
+.bk-hero b{font-size:1.3rem}
+.bk-hero span{font-size:.72rem;color:rgba(255,255,255,.88)}
+.bk-blocks,.bk-base{display:flex;flex-direction:column;gap:0;padding:0 16px}
+.bk-block,.bk-base > div{min-height:0!important;flex:none;display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-radius:0;border-bottom:1px solid #E6E9E9;background:none!important;color:var(--ink)}
+.bk-block b,.bk-base b{font:500 .9rem/1.2 Newsreader,Georgia,serif;white-space:nowrap}
+.bk-block span,.bk-base span{color:var(--muted)!important;font-size:.68rem;line-height:1.3;text-align:right}
+.bk-block.t-g{justify-content:center;margin:10px 0 4px;padding:10px 12px;border:0;border-radius:99px;background:var(--btn)!important;color:var(--btn-ink)}
+.bk-block.t-g b{font:600 .8rem/1 "Hanken Grotesk",sans-serif}
+.bk-block.t-g span{display:none}
+.bk-flash{background:var(--petrol-d);color:#fff;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.bk-flash .k{font:600 .72rem/1 "Hanken Grotesk",sans-serif;color:var(--gold-l)}
+.bk-flash .d{color:rgba(255,255,255,.78)}
+.bk-k{font:italic 500 1.1rem/1.3 Newsreader,Georgia,serif;color:var(--gold-l)}
+/* schmale Telefone (Handy-Ansicht): eine Zeile weniger, damit die Knöpfe unten ganz sichtbar bleiben */
+.devp{container-type:inline-size}
+@container (max-width:240px){.mini-rows div:nth-child(n+4){display:none}}
+
+/* ---------- 10 Nur noch ein Handy auf der Startseite (Szene) ---------- */
+/* Leistungen: Browser allein, mittig und etwas grösser */
+.ill-web .br{left:6em;top:3.4em;width:36em;height:22.5em}
+/* Automationen: Mitteilungen ohne Handy-Rahmen */
+.ill-app .nts{position:absolute;right:3.6em;top:5em;width:15.5em;display:flex;flex-direction:column;gap:.8em}
+.ill-app .nts .nt{box-shadow:0 1.2em 2.4em -1em rgba(0,0,0,.5)}
+.ill-app .nts .nt:nth-child(2){margin-left:1.4em}
+.ill-app .nts .nt:nth-child(3){margin-left:2.8em}
+/* Branchen: grosses Bild mit Website-Titel */
+.bcard{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:stretch;padding:2.2rem;min-height:440px}
+.bcopy{align-self:end;padding:0}
+.bimg{position:relative;isolation:isolate;margin:0;min-height:320px;border-radius:12px;overflow:hidden;background:#0a2327}
+.bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,32,36,0) 40%,rgba(8,32,36,.78))}
+.bimg figcaption{position:absolute;z-index:1;left:1.3rem;right:1.3rem;bottom:1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;color:#fff}
+.bimg figcaption span{font:600 .85rem/1.2 Newsreader,Georgia,serif;color:rgba(255,255,255,.85)}
+.bimg figcaption b{font:500 clamp(1.3rem,2vw,1.7rem)/1.1 Newsreader,Georgia,serif}
+.bimg figcaption em{margin-top:.35rem;font:600 .78rem/1 "Hanken Grotesk",sans-serif;font-style:normal;padding:.5rem .85rem;border-radius:99px;background:var(--btn);color:var(--btn-ink)}
+@media (max-width:860px){
+  .bcard{grid-template-columns:1fr;padding:3.4rem 1.25rem 1.25rem;gap:1.5rem}
+  .bcopy{padding:0}
+  .bimg{min-height:0;aspect-ratio:4/3}
+}
+/* Baukasten: zwei Spalten, Empfehlung als ruhige Tafel */
+.bk-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bk-result{padding:2rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(205,176,119,.25)}
+.bk-result .bk-flash{position:relative;left:auto;right:auto;bottom:auto;margin:.2rem 0}
+@media (max-width:1100px){.bk-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.bk-result{grid-column:auto}}
+@media (max-width:760px){.bk-grid{grid-template-columns:1fr}.bk-result{padding:1.5rem}}
+
+/* ---------- 11 «Ihre Website in 10 Sekunden» (Idee M) ---------- */
+.bk-lead{margin:-.6rem 0 1.5rem;max-width:34em;color:rgba(255,255,255,.8)}
+.bk-opt{font-size:.85rem;color:rgba(255,255,255,.55)}
+.bk-priv{margin:-.5rem 0 1.1rem;font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.58)}
+.bk-acts{display:flex;flex-wrap:wrap;gap:.7rem}
+.bk-acts .btn{align-self:auto}
+@media (max-width:760px){.bk-acts .btn{flex:1 1 100%;justify-content:center}}
