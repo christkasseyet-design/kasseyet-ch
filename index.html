@@ -40,9 +40,9 @@
 </style>
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/neu.css">
-<link rel="stylesheet" href="assets/klar.css">
-<link rel="stylesheet" href="assets/entwurf.css">
-<link rel="stylesheet" href="assets/kurve.css">
+<link rel="stylesheet" href="assets/klar.css?v=20261205">
+<link rel="stylesheet" href="assets/entwurf.css?v=20261205">
+<link rel="stylesheet" href="assets/kurve.css?v=20261205">
 <style>.pricing-cards .price-card{display:flex;flex-direction:column}.pricing-cards .price-card .btn{margin-top:auto}</style>
 <script>document.documentElement.classList.add("js-on")</script>
 </head>
@@ -819,9 +819,9 @@ if(!still){const demo=["auftritt","google","anfragen"];let n=0,tm;
  const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(tm);if(e.isIntersecting&&!touched){tm=setInterval(()=>{if(touched||n>=demo.length){clearInterval(tm);return;}demoOn=true;sel.add(demo[n]);flash(demo[n]);n++;render();},1600);}}),{threshold:.45});io.observe(sec);}
 })();
 </script>
-<script src="assets/entwurf.js" defer></script>
-<script src="assets/kurve.js" defer></script>
-<script src="assets/flug.js" defer></script>
-<script src="assets/drehteller.js" defer></script>
+<script src="assets/entwurf.js?v=20261205" defer></script>
+<script src="assets/kurve.js?v=20261205" defer></script>
+<script src="assets/flug.js?v=20261205" defer></script>
+<script src="assets/drehteller.js?v=20261205" defer></script>
 </body>
 </html>
