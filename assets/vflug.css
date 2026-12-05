@@ -93,3 +93,6 @@
 /* Handy: Kapitel stehen immer über dem Bildnachweis (Höhe wird gemessen), nie darauf (05.12.) */
 @media (max-width:720px),(orientation:portrait){.vf-chs{bottom:calc(14px + var(--osdH,36px) + 16px)!important}}
 @media (max-height:460px){.vf-chs{bottom:14px!important}}
+/* Handy: Kapitel enden über dem WhatsApp-Knopf und über dem Bildnachweis, bei voller Textbreite (05.12.) */
+@media (max-width:720px),(orientation:portrait){.vf-chs{bottom:max(calc(14px + var(--osdH,36px) + 16px),88px)!important}}
+@media (max-height:460px){.vf-chs{bottom:14px!important;right:84px!important;width:auto!important}}
