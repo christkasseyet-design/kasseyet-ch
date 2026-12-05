@@ -75,11 +75,11 @@
 .bk-top i{width:14px;height:8px;background:none;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
 .bk-hero{position:relative;isolation:isolate;height:156px;border-radius:0;padding:14px 16px;color:#fff;background:#14363b center/cover no-repeat}
 .bk-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,32,36,0) 25%,rgba(8,32,36,.78))}
-.bk-hero[data-b="bau"]{background:#14363b url(branche-bau.webp) center 40%/cover no-repeat}
+.bk-hero[data-b="bau"]{background:#14363b url(karte-bau.webp) center 40%/cover no-repeat}
 .bk-hero[data-b="gastro"]{background:#14363b url(still-terrasse.jpg) center/cover no-repeat}
-.bk-hero[data-b="immo"]{background:#14363b url(branche-immo.webp) center/cover no-repeat}
+.bk-hero[data-b="immo"]{background:#14363b url(karte-immo.webp) center/cover no-repeat}
 .bk-hero[data-b="praxis"]{background:#14363b url(still-bubble.jpg) center/cover no-repeat}
-.bk-hero[data-b="industrie"]{background:#14363b url(branche-industrie.webp) center/cover no-repeat}
+.bk-hero[data-b="industrie"]{background:#14363b url(karte-industrie.webp) center/cover no-repeat}
 .bk-hero[data-b="andere"]{background:#14363b url(poster-barfussbar.jpg) center/cover no-repeat}
 .bk-hero b{font-size:1.3rem}
 .bk-hero span{font-size:.72rem;color:rgba(255,255,255,.88)}

@@ -1,0 +1,229 @@
+/* kasseyet.ch – Kurven-Ebene «Flug & Gelände» (lädt nach allen anderen Stilen)
+   Hügel-Ränder, Höhenlinien, Flugbahn, Bogen-Bilder, kurvige Trennlinien, Flugpfeil */
+
+:root{
+  --hill-h:clamp(26px,5.6vw,86px);
+  --k-gold:#D2AE62;
+  --k-gold-hi:#F0D79C;
+  --hill-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V64C170 22 360 4 600 28S1010 96 1250 62 1440 10 1440 10V100Z'/%3E%3C/svg%3E");
+  --hill-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V16C200 4 410 72 660 70S1060 8 1280 24 1440 72 1440 72V100Z'/%3E%3C/svg%3E");
+  --hill-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V40C260 86 520 90 760 52S1180 0 1440 30V100Z'/%3E%3C/svg%3E");
+  --horizon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0C380 104 1060 104 1440 0V100H0Z'/%3E%3C/svg%3E");
+  --wave-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10'%3E%3Cpath d='M0 5C60 1 120 1 180 5S300 9 360 5' fill='none' stroke='%23C9D1D1' stroke-width='1.2'/%3E%3C/svg%3E");
+  --wave-line-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10'%3E%3Cpath d='M0 5C60 1 120 1 180 5S300 9 360 5' fill='none' stroke='%23ffffff' stroke-opacity='.3' stroke-width='1.2'/%3E%3C/svg%3E");
+  --k-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11.5C6 3.5 12.5 2 18.6 5.6'/%3E%3Cpath d='M14.4 3.6l4.4 2.1-1.6 4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Hügel: jeder Farbwechsel bekommt eine kurvige Kante ---------- */
+main > section{position:relative}
+.k-hill::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--hill-h);background:var(--hc,#fff);-webkit-mask:var(--hs,var(--hill-a)) center/100% 100% no-repeat;mask:var(--hs,var(--hill-a)) center/100% 100% no-repeat;pointer-events:none;z-index:3}
+.statement.k-hill{--hc:var(--surface);--hs:var(--horizon);border-bottom:0}
+.scene.k-hill{--hc:var(--petrol-d);--hs:var(--hill-a)}
+#leistungen.k-hill{--hc:var(--bg);--hs:var(--hill-b)}
+.industries.k-hill{--hc:var(--petrol-d);--hs:var(--hill-c)}
+.flow.k-hill{--hc:var(--bg);--hs:var(--hill-a)}
+.team-sec.k-hill{--hc:var(--surface);--hs:var(--hill-b);border-top:0;border-bottom:0}
+.bk.k-hill{--hc:var(--petrol-d);--hs:var(--hill-c)}
+.pricing.k-hill{--hc:var(--bg);--hs:var(--hill-a)}
+.faq-sec.k-hill{--hc:var(--surface);--hs:var(--hill-b);border-top:0}
+.contact.k-hill{--hc:var(--petrol);--hs:var(--hill-c)}
+footer.k-hill{position:relative;--hc:var(--petrol-d);--hs:var(--hill-a)}
+#leistungen,.flow,.pricing{background:var(--bg)}
+.hero{isolation:isolate}
+.hero .wrap{padding-bottom:calc(clamp(2.2rem,5vw,3.6rem) + var(--hill-h) * .55)}
+.hero .vctl{bottom:calc(clamp(1rem,3vw,2rem) + var(--hill-h) * .7)}
+
+/* ---------- Höhenlinien in den dunklen Abschnitten ---------- */
+.k-topo{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.k-topo::before,.k-topo i{content:"";position:absolute;inset:0;background:rgba(205,176,119,.085);-webkit-mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat;mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat}
+.k-topo i{background:var(--k-gold-hi);opacity:0;transition:opacity .5s;
+  -webkit-mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat,radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat,radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.35) 45%,transparent 100%);
+  mask-composite:intersect}
+.k-lit .k-topo i{opacity:.55}
+.industries > .wrap,.bk > .wrap,.contact > .wrap,.scene-pin > .wrap{position:relative;z-index:1}
+.scene-pin{isolation:isolate}
+
+/* ---------- Flugbahn ---------- */
+.k-flug{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:40;overflow:hidden}
+.k-chunks{position:absolute;inset:0}
+.k-chunks svg{position:absolute;overflow:visible}
+.k-tail{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k-flug path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.k-plan{stroke:var(--k-gold);stroke-width:1.3;stroke-dasharray:1.5 7;opacity:.5}
+.k-done{stroke:var(--k-gold);stroke-width:1.5;opacity:.85}
+.k-comet{stroke:var(--k-gold-hi);stroke-width:2}
+.k-halo{stroke:var(--k-gold-hi);stroke-width:6;opacity:.1}
+.k-drone{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;will-change:transform}
+.k-drone svg{width:100%;height:100%;overflow:visible}
+.k-drone .rot{transform-box:fill-box;transform-origin:center;animation:kspin .35s linear infinite}
+
+.k-pad{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid var(--k-gold);opacity:.8}
+.k-pad::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--k-gold);opacity:.6}
+.k-pad.on{animation:kpad 1.6s ease-out 1}
+@keyframes kspin{to{transform:rotate(360deg)}}
+@keyframes kpad{0%{box-shadow:0 0 0 0 rgba(210,174,98,.55)}100%{box-shadow:0 0 0 22px rgba(210,174,98,0)}}
+
+/* ---------- Ablauf als geschwungene Linie ---------- */
+.tl.k-on::before{display:none}
+.tl .k-tl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tl .k-tl path{fill:none;stroke-linecap:round}
+.tl .k-tl .bg{stroke:rgba(176,141,70,.28);stroke-width:1.2;stroke-dasharray:1.5 6}
+.tl .k-tl .fg{stroke:var(--gold);stroke-width:1.8}
+.tl.k-on li::before{z-index:1;transition:background .4s,box-shadow .4s}
+.tl.k-on li.k-pass::before{background:var(--gold);box-shadow:0 0 0 5px rgba(201,164,90,.18)}
+
+/* ---------- Schriftband auf der Kurve ---------- */
+.k-band{display:block;width:100%;height:clamp(70px,8vw,110px);margin:clamp(1rem,3vw,2rem) 0 clamp(.5rem,2vw,1.5rem);overflow:visible}
+.k-band text{font:500 clamp(20px,2vw,30px) Newsreader,Georgia,serif;fill:var(--ink);letter-spacing:.01em}
+.k-band .dot{fill:var(--gold)}
+.k-band .rail{fill:none;stroke:rgba(16,54,61,.12);stroke-width:1}
+
+/* ---------- Bogen-Bilder ---------- */
+.person .portrait-img{border-radius:50% 50% 0 0/38% 38% 0 0;margin:14px 0 0 14px;width:calc(100% - 14px);height:calc(100% - 14px);min-height:0;align-self:end}
+.bimg{border-radius:50% 50% 14px 14px/30% 30% 14px 14px}
+
+/* ---------- kurvige Trennlinien statt gerader Striche ---------- */
+
+
+/* ---------- Flugpfeil in den Knöpfen ---------- */
+.btn .arrow,.promo-pill .arrow{display:inline-block;font-size:0;width:22px;height:14px;background:currentColor;-webkit-mask:var(--k-arrow) center/contain no-repeat;mask:var(--k-arrow) center/contain no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1);flex:none}
+.btn:hover .arrow,.promo-pill:hover .arrow{transform:translate(3px,-2px) rotate(-8deg)}
+.btn{transition:background .2s,color .2s,border-color .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.btn:active{transform:scale(.97)}
+
+@media (max-width:760px){
+  .person .portrait-img{margin:12px 12px 0;width:calc(100% - 24px);height:auto}
+  .k-drone{width:26px;height:26px;margin:-13px 0 0 -13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .k-drone .rot,.k-pad.on{animation:none}
+  .btn .arrow,.btn{transition:none}
+}
+
+/* Landung: der Anfrage-Knopf bekommt einen einzelnen goldenen Impuls */
+.k-landed #kontakt button[type=submit],.k-landed #kontakt .btn-petrol{animation:kping 1.4s ease-out 1}
+@keyframes kping{0%{box-shadow:0 0 0 0 rgba(210,174,98,.6)}100%{box-shadow:0 0 0 16px rgba(210,174,98,0)}}
+@media (prefers-reduced-motion:reduce){.k-landed #kontakt button[type=submit],.k-landed #kontakt .btn-petrol{animation:none}}
+
+/* ---------- Zweiter Flug: Arena beim Scrollen (05.12.) ---------- */
+.af{position:relative;height:340vh;margin:clamp(2rem,5vw,3.5rem) 0}
+.af-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#071E22}
+.af-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.af-cv.ready{opacity:1}
+.af-blink{position:absolute;inset:0;pointer-events:none;z-index:2}
+.af-blink::before,.af-blink::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#04100f;transform:scaleY(var(--blink,0))}
+.af-blink::before{top:0;transform-origin:top}.af-blink::after{bottom:0;transform-origin:bottom}
+.af-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(7,30,34,.5) 0,rgba(7,30,34,0) 24%,rgba(7,30,34,0) 52%,rgba(7,30,34,.85) 100%)}
+.af-chs{position:absolute;z-index:4;left:max(clamp(1.25rem,4vw,2.5rem),calc(50vw - 560px));bottom:clamp(56px,10vh,110px);width:min(520px,calc(100% - 2.5rem));color:#fff}
+.af-ch{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.af-ch.on{opacity:1;transform:none}
+.af-ch h3{margin:0 0 .5rem;font:500 clamp(30px,4vw,54px)/1.05 Newsreader,Georgia,serif;color:#fff}
+.af-ch p{margin:0;max-width:42ch;color:rgba(255,255,255,.86)}
+.af-osd{position:absolute;z-index:4;right:clamp(1.25rem,4vw,2.5rem);bottom:20px;margin:0;font-size:.78rem;color:rgba(255,255,255,.72)}
+@media (max-width:760px){.af-osd{left:1.25rem;right:auto;bottom:12px;font-size:.7rem}.af-ch p{font-size:15px}}
+
+/* ---------- Branchen-Drehteller (05.12.) ---------- */
+.dt-track{position:relative;z-index:1;height:380vh}
+.dt-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dt-turn{position:absolute;inset:0;font-size:calc(var(--pw) * .05)}
+.dt-disc{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.08),rgba(255,255,255,.025) 58%,rgba(255,255,255,0) 72%);border:1px solid rgba(226,201,143,.28);box-shadow:0 40px 70px -30px rgba(0,0,0,.65)}
+.dt-ph{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-origin:0 0;will-change:transform}
+.dt-scr{position:absolute;inset:0;border-radius:calc(var(--pw) * .15);border:calc(var(--pw) * .028) solid #081a1d;overflow:hidden;background:#0e2a2e;box-shadow:inset 0 0 0 1px rgba(226,201,143,.3),0 24px 40px -18px rgba(0,0,0,.7)}
+.dt-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dt-scr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,21,.45) 0,rgba(4,18,21,0) 26%,rgba(4,18,21,.15) 50%,rgba(4,18,21,.82) 100%)}
+.dt-top{position:absolute;z-index:1;left:8%;right:8%;top:6%;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.dt-top b{font:500 1em/1 Newsreader,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-top i{flex:none;width:1.3em;height:.65em;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}
+.dt-hd{position:absolute;z-index:1;left:8%;right:8%;bottom:24%;color:#fff}
+.dt-hd span{display:block;font:italic 500 1.05em/1.2 Newsreader,Georgia,serif;color:#E9CF95}
+.dt-hd b{display:block;margin-top:.2em;font:500 1.75em/1.05 Newsreader,Georgia,serif}
+.dt-btn{position:absolute;z-index:1;left:8%;right:8%;bottom:7%;padding:.75em;border-radius:99px;background:#C9A45A;color:#0B2A2F;text-align:center;font:600 .95em/1 "Hanken Grotesk",sans-serif}
+.dt-dim{position:absolute;inset:0;z-index:2;background:#04161a;opacity:var(--dim,0)}
+.dt-word{position:absolute;left:0;width:100%;text-align:center;transform:translateY(-50%);font:500 clamp(70px,10vw,190px)/1 Newsreader,Georgia,serif;letter-spacing:-.03em;color:rgba(201,164,90,.2);white-space:nowrap;pointer-events:none}
+.dt-word.in{animation:dtw .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dtw{from{opacity:0;transform:translateY(-44%)}to{opacity:1;transform:translateY(-50%)}}
+.dt-glow{position:absolute;width:70vh;height:70vh;margin:-35vh 0 0 -35vh;border-radius:50%;background:radial-gradient(circle,rgba(var(--gc,201,164,90),.2),rgba(var(--gc,201,164,90),0) 62%);transition:background .8s;pointer-events:none}
+.dt-txt{position:absolute;z-index:120;left:max(clamp(1.25rem,4vw,2.5rem),calc(50vw - 560px));top:52%;transform:translateY(-45%);width:min(380px,30vw)}
+.dt-on .dt-txt .tabs{flex-wrap:wrap;margin:0 0 1.4rem;padding:0;border:0;overflow:visible;-webkit-mask:none;mask:none;gap:.4rem}
+.dt-on .dt-txt .tab{min-height:36px;padding:.4rem .8rem;font-size:.82rem}
+.dt-on .dt-txt .panel{display:block;border-top:0;background:none;padding:0}
+.dt-on .dt-txt .bcard{display:block;min-height:0;padding:0;background:none;overflow:visible}
+.dt-on .dt-txt .bimg,.dt-on .dt-txt .b-lab{display:none}
+.dt-on .dt-txt .bcard h3{font-size:clamp(26px,2.4vw,36px);margin-bottom:.7rem}
+.dt-on .dt-txt .deliver{margin-top:1.2rem}
+.dt-on .dt-txt .deliver > div{padding:.75rem 0}
+.dt-note{position:absolute;right:clamp(1.25rem,4vw,2.5rem);bottom:18px;margin:0;font-size:.74rem;color:rgba(255,255,255,.6);z-index:120}
+@media (max-width:760px){
+  .dt-track{height:330vh}
+  .dt-txt{left:1.25rem;right:1.25rem;width:auto;top:auto;bottom:2.4rem;transform:none}
+  .dt-on .dt-txt .tabs,.dt-on .dt-txt .deliver{display:none}
+  .dt-on .dt-txt .bcard h3{font-size:24px;margin-bottom:.4rem}
+  .dt-on .dt-txt .why{font-size:15px}
+  .dt-note{left:1.25rem;right:auto;bottom:10px;font-size:.68rem}
+  .dt-word{font-size:clamp(44px,14vw,84px)}
+}
+.af-osd,.dt-note{right:96px}
+@media (max-width:760px){.af-osd,.dt-note{right:76px}}
+/* Drehteller, Leistung (05.12.): Abdunklung als eigene Ebene, damit die Handys nicht neu gezeichnet werden */
+.dt-dim{will-change:opacity;opacity:0}
+/* Handy: Text im Drehteller nicht unter dem WhatsApp-Knopf (05.12.) */
+@media (max-width:760px){.dt-txt{right:4.5rem}}
+/* Kapitelwechsel ohne übereinanderliegende Schrift: alter Text geht schnell, neuer kommt kurz danach (05.12.) */
+.af-ch{transition:opacity .2s ease,transform .3s ease}
+.af-ch.on{transition:opacity .45s ease .2s,transform .6s cubic-bezier(.2,.7,.2,1) .2s}
+/* Drehteller: jedes Handy eine eigene Website (05.12.) — fünf Gestaltungen, Akzentfarbe je Betrieb */
+.dt-ph .dt-btn{background:var(--ac,#C9A45A)}
+/* b: Titel oben, schlanke Grotesk, Umriss-Knopf */
+.v-b .dt-scr::after{background:linear-gradient(180deg,rgba(4,18,21,.78) 0,rgba(4,18,21,.35) 38%,rgba(4,18,21,0) 60%,rgba(4,18,21,.55) 100%)}
+.v-b .dt-hd{top:15%;bottom:auto}
+.v-b .dt-hd span{font:600 .8em/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.02em;color:var(--ac)}
+.v-b .dt-hd b{font:400 1.85em/1.02 "Hanken Grotesk",sans-serif;letter-spacing:-.03em;margin-top:.35em}
+.v-b .dt-btn{background:transparent;color:#fff;border:.1em solid rgba(255,255,255,.85);border-radius:.35em}
+/* c: helle Karte unten, dunkle Schrift */
+.v-c .dt-scr::after{background:linear-gradient(180deg,rgba(4,18,21,.5) 0,rgba(4,18,21,0) 24%)}
+.v-c .dt-hd{left:5%;right:5%;bottom:4.5%;padding:1em 1em 3.9em;border-radius:.9em;background:var(--card,#fff);color:#1B2427;box-shadow:0 .6em 1.4em rgba(0,0,0,.25)}
+.v-c .dt-hd span{color:var(--ac);font-style:normal;font:600 .8em/1.2 "Hanken Grotesk",sans-serif}
+.v-c .dt-hd b{font-size:1.5em;color:#1B2427}
+.v-c .dt-btn{left:10%;right:10%;bottom:8.5%;background:var(--ac);color:#fff;border-radius:.4em}
+/* d: Bild oben, Farbfläche unten, kantiger Knopf */
+.v-d img{height:57%}
+.v-d .dt-scr{background:var(--panel,#1E3A2B)}
+.v-d .dt-scr::after{background:linear-gradient(180deg,rgba(4,18,21,.5) 0,rgba(4,18,21,0) 22%);bottom:43%}
+.v-d .dt-hd{top:61%;bottom:auto}
+.v-d .dt-hd span{font:600 .8em/1.2 "Hanken Grotesk",sans-serif;color:var(--ac);font-style:normal}
+.v-d .dt-hd b{font:600 1.4em/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.v-d .dt-btn{right:auto;padding:.7em 1.1em;border-radius:.2em;color:#14181B}
+/* e: zentriert, kursive Serifenschrift, ruhiger Knopf */
+.v-e .dt-scr::after{background:radial-gradient(ellipse at 50% 55%,rgba(4,18,21,.25),rgba(4,18,21,.7) 75%)}
+.v-e .dt-hd{top:40%;bottom:auto;text-align:center}
+.v-e .dt-hd span{font:500 .8em/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.04em;color:#fff;opacity:.85}
+.v-e .dt-hd b{font:italic 500 1.9em/1.02 Newsreader,Georgia,serif;margin-top:.3em}
+.v-e .dt-btn{left:24%;right:24%;bottom:9%;background:transparent;color:var(--ac);border:.08em solid var(--ac);padding:.6em}
+.v-e .dt-top{justify-content:center}
+.v-e .dt-top i{display:none}
+/* Drehteller auf niedrigen Bildschirmen (z. B. Laptop 1366x768): Text kürzer, passt zwischen Kopfzeile und Rand (05.12.) */
+@media (min-width:761px) and (max-height:820px){.dt-on .dt-txt .deliver{display:none}.dt-on .dt-txt .bcard h3{font-size:clamp(22px,3.8vh,32px)}.dt-on .dt-txt .tabs{margin-bottom:1rem}}
+@media (min-width:761px) and (max-height:600px){.dt-on .dt-txt .tabs{display:none}.dt-txt{top:56%}}
+@media (min-width:761px) and (max-height:420px){.dt-on .dt-txt .why{display:none}}
+@media (max-width:760px) and (max-height:600px){.dt-on .dt-txt .why{display:none}.dt-txt{bottom:1rem}}
+/* Szene «Vom Luftbild zur Website» auf niedrigen Fenstern: ruhige Fassung wie auf dem Handy, nichts unter der Kopfzeile (05.12.) */
+@media (min-width:901px) and (max-height:560px){
+  .scene-track{height:auto!important}
+  .scene-pin{position:static;min-height:0;display:block;padding:5.5rem 0 3rem}
+  .scene-grid{grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+  .scene-stage{aspect-ratio:auto;height:420px;max-width:420px;--air:0;--gr:0;--ph:1}
+  .scene-stage .stage-air{display:none}
+  .scene-stage .stage-phone{position:static;height:100%}
+  .stage-phone .mini-rows div{opacity:1}
+  .scene-steps li{opacity:1}
+  .scene-stage .stage-tag{display:none}
+}
+/* Letzter Schliff (05.12.): ruhigerer Drehteller, grössere Begleittexte */
+.dt-word{color:rgba(201,164,90,.11);font-size:clamp(64px,8.6vw,164px)}
+.dt-on .k-topo{opacity:.45}
+.af-ch p{font-size:1.06rem;line-height:1.55}
+.af-osd{font-size:.8rem;color:rgba(255,255,255,.75)}
+.dt-note{font-size:.78rem;color:rgba(255,255,255,.72)}
+@media (max-width:760px){.dt-word{font-size:clamp(44px,13vw,78px)}.af-ch p{font-size:16px}.af-osd,.dt-note{font-size:.74rem}.dt-on .dt-txt .why{font-size:16px}}

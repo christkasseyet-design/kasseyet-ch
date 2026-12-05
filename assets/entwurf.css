@@ -188,7 +188,7 @@ html.ew-open .wa-fab{display:none!important}
 .ew-reveal .rb{position:absolute;inset:0;overflow:hidden}
 .ew-reveal .rb::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(9,24,27,0) 35%,rgba(9,24,27,.55) 100%),linear-gradient(0deg,rgba(9,24,27,.8),rgba(9,24,27,0) 42%)}
 .ew-reveal .ew-tiles{opacity:0}
-.ew-reveal.air .ew-tiles{animation:ewDive 3.6s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 50%}
+.ew-reveal.air .ew-tiles{animation:ewDive 3.2s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 50%}
 @keyframes ewDive{0%{opacity:0;transform:scale(1);filter:blur(8px)}25%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1.16)}}
 .ew-reveal .ew-pin,.ew-map .ew-pin{left:50%;top:50%}
 .ew-reveal .cap{position:absolute;z-index:3;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(36px,8vh,80px);display:grid;gap:6px;max-width:900px}
@@ -290,3 +290,18 @@ html.ew-open .wa-fab{display:none!important}
 .ew-site[data-b="gastro"] .ew-body .ew-btn{background:var(--acc);color:var(--acc-ink)}
 .ew-site[data-b="gastro"] .ew-body .ew-btn2{background:transparent;color:var(--ink)}
 .ew-reveal .ew-pin i{background:#E6D3A3;border-color:#fff}
+/* Zoom aus dem All (05.12.) */
+.ew-reveal.zoom .ew-tiles{opacity:var(--o,0);animation:none;transform:scale(var(--s,1));transform-origin:50% 50%;will-change:transform,opacity;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 100%);mask:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.ew-reveal.zoom .ew-tiles[data-z="8"]{-webkit-mask:none;mask:none}
+.ew-reveal.zoom .ew-pin{z-index:10}
+.ew-reveal.zoom .rb::after{z-index:8}
+/* Zoom aus dem All, überarbeitet 05.12.: Farbton oben, Pin erst bei der Landung, scharfes Schlussbild */
+.ew-reveal.zoom .ew-grade{position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(11,53,59,.35),rgba(11,53,59,.78) 75%)}
+.ew-reveal.zoom .ew-tiles[data-z="8"] img{filter:saturate(.45) brightness(.92) contrast(1.06)}
+.ew-reveal.zoom .ew-tiles[data-z="11"] img{filter:saturate(.6) brightness(.95) contrast(1.05)}
+.ew-reveal.zoom .ew-tiles[data-z="14"] img{filter:saturate(.9) brightness(1.02)}
+.ew-reveal.zoom .ew-tiles[data-z="20"]{-webkit-mask:none;mask:none}
+.ew-reveal.zoom .ew-pin{animation:none;opacity:0}
+.ew-reveal.zoom .ew-pin.land{animation:ewPin .7s cubic-bezier(.2,.9,.3,1.2) both}
+.ew-reveal.zoom .ew-tiles[data-z="20"]{visibility:hidden}
+.ew-reveal.zoom .rb{z-index:1}

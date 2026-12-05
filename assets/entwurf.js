@@ -18,7 +18,7 @@ const H_GASTRO=[["Montag bis Freitag","11:30 – 14:00 · 17:30 – 23:00"],["Sa
 const BR={
  bau:{nav:["Leistungen","Ablauf","Über uns"],cta:"Offerte anfragen",kick:"Handwerk & Bau",h1:"Sauber gemacht. Termingerecht.",
   lead:"Von der ersten Besichtigung bis zur Abnahme: ein Ansprechpartner, ein klarer Plan, eine verbindliche Offerte.",
-  img:"assets/branche-bau.webp",imgLab:"Beispielbild",svcH:"Was wir für Sie machen",
+  img:"assets/branche-handwerk.webp",imgLab:"Beispielbild",svcH:"Was wir für Sie machen",
   svc:[["Umbau & Renovation","Planung, Ausführung, Abnahme"],["Neubau","Vom Rohbau bis zur Übergabe"],["Reparaturen","Schnell vor Ort in der Region"]]},
  gastro:{nav:["Menü","Zeiten","Anlässe"],cta:"Tisch reservieren",kick:"Restaurant",h1:"Ein Tisch wartet auf Sie.",
   lead:"Saisonale Küche, ein Platz an der Sonne und Zeit für Ihren Anlass.",
@@ -26,15 +26,15 @@ const BR={
   svc:[["Mittagsmenü","wechselt jede Woche"],["Abendkarte","saisonal und aus der Region"],["Anlässe","Geburtstag, Firma, Apéro"]]},
  immo:{nav:["Objekte","Lage","Kontakt"],cta:"Besichtigung anfragen",kick:"Immobilien",h1:"Wohnen mit Aussicht.",
   lead:"Alle Wohnungen, Pläne und die Lage an einem Ort. Die Besichtigung fragen Sie direkt online an.",
-  img:"assets/branche-immo.webp",imgLab:"Beispielbild",svcH:"Aktuelle Objekte",
+  img:"assets/branche-attika.webp",imgLab:"Beispielbild",svcH:"Aktuelle Objekte",
   svc:[["3½ Zimmer","Beispielobjekt mit Balkon"],["4½ Zimmer","Beispielobjekt mit Garten"],["Attika","Beispielobjekt mit Terrasse"]]},
  praxis:{nav:["Angebot","Team","Termine"],cta:"Termin buchen",kick:"Praxis, Studio & Sport",h1:"Ihr Termin, online gebucht.",
   lead:"Angebot, Team und freie Zeiten auf einen Blick. Gebucht wird, wann es Ihren Kundinnen und Kunden passt.",
-  img:"assets/still-bubble.jpg",imgLab:"Echte Aufnahme · 360 Football Arena",svcH:"Unser Angebot",
+  img:"assets/branche-physio.webp",imgLab:"Beispielbild",svcH:"Unser Angebot",
   svc:[["Erstgespräch","Kennenlernen und Beratung"],["Angebot","Nach Bedarf und Ziel"],["Kurse","In kleinen Gruppen"]]},
  industrie:{nav:["Leistungen","Technik","Karriere"],cta:"Offene Stellen",kick:"Industrie & Gewerbe",h1:"Präzision, die man sieht.",
   lead:"Fertigung, Service und Know-how aus der Region. Überzeugend für Kunden und für neue Mitarbeitende.",
-  img:"assets/branche-industrie.webp",imgLab:"Beispielbild",svcH:"Leistungen",
+  img:"assets/branche-cnc.webp",imgLab:"Beispielbild",svcH:"Leistungen",formCta:"Anfrage senden",
   svc:[["Fertigung","Einzelteile und Serien"],["Service","Wartung und Reparatur"],["Montage","Bei Ihnen vor Ort"]]},
  andere:{nav:["Angebot","Über uns","Kontakt"],cta:"Kontakt aufnehmen",kick:"Ihr Betrieb",h1:"Persönlich und nah.",
   lead:"Was Sie anbieten, wer Sie sind und wie man Sie erreicht. Klar, schnell und fürs Handy gebaut.",
@@ -44,19 +44,19 @@ const BR={
 
 /* Branche am Namen erkennen: passende Texte, Gestaltung vom Thema */
 const KW=[
- [/b(ä|ae)ckerei|konditorei|confiserie|\bbeck\b/i,"gastro",{kick:"Bäckerei",h1:"Frisch gebacken. Jeden Morgen.",lead:"Brot, Gipfeli und Torten auf Bestellung. Vorbestellen geht online, abholen bei uns.",cta:"Vorbestellen",nav:["Sortiment","Zeiten","Bestellen"],svcH:"Aus der Backstube",
+ [/b(ä|ae)ckerei|konditorei|confiserie|\bbeck\b/i,"gastro",{kick:"Bäckerei",h1:"Frisch gebacken. Jeden Morgen.",lead:"Brot, Gipfeli und Torten auf Bestellung. Vorbestellen geht online, abholen bei uns.",cta:"Vorbestellen",nav:["Sortiment","Zeiten","Bestellen"],svcH:"Aus der Backstube",img:"assets/branche-baeckerei.webp",imgLab:"Beispielbild",
   hours:[["Montag bis Freitag","06:00 – 18:30"],["Samstag","06:30 – 16:00"],["Sonntag","07:00 – 12:00"]],svc:[["Brot & Gipfeli","jeden Morgen frisch"],["Torten","auf Bestellung"],["Apéro","für Firma und Feste"]]}],
  [/maler|gipser/i,"bau",{kick:"Malerei",h1:"Farbe, die hält.",lead:"Innen, aussen und an der Fassade: sauber abgedeckt, termingerecht fertig, mit verbindlicher Offerte.",svc:[["Innenräume","Wände, Decken, Türen"],["Fassaden","Schutz und neue Farbe"],["Spachtel & Tapeten","saubere Oberflächen"]]}],
- [/schreiner|holzbau|zimmerei|tischler/i,"bau",{kick:"Schreinerei",h1:"Massarbeit aus Holz.",lead:"Küchen, Möbel und Innenausbau, geplant und gefertigt in der eigenen Werkstatt.",svc:[["Küchen","nach Mass geplant"],["Möbel & Einbauten","aus der eigenen Werkstatt"],["Innenausbau","Türen, Böden, Treppen"]]}],
+ [/schreiner|holzbau|zimmerei|tischler/i,"bau",{kick:"Schreinerei",img:"assets/branche-schreinerei.webp",h1:"Massarbeit aus Holz.",lead:"Küchen, Möbel und Innenausbau, geplant und gefertigt in der eigenen Werkstatt.",svc:[["Küchen","nach Mass geplant"],["Möbel & Einbauten","aus der eigenen Werkstatt"],["Innenausbau","Türen, Böden, Treppen"]]}],
  [/sanit(ä|ae)r|heizung|haustechnik|spengler/i,"bau",{kick:"Sanitär & Heizung",h1:"Wasser und Wärme, zuverlässig.",lead:"Neubau, Umbau und Service. Bei einem Notfall sind wir schnell bei Ihnen.",svc:[["Sanitär","Bad, Küche, Leitungen"],["Heizung","Ersatz und Wartung"],["Service","schnell vor Ort"]]}],
  [/elektr/i,"bau",{kick:"Elektro",h1:"Strom, sicher installiert.",lead:"Installationen, Service und Kontrollen, sauber dokumentiert.",svc:[["Installationen","Neubau und Umbau"],["Service","Störungen und Reparaturen"],["Kontrollen","sicher und dokumentiert"]]}],
- [/garten|g(ä|ae)rtner|landschaft/i,"bau",{kick:"Gartenbau",h1:"Gärten, die man gerne zeigt.",lead:"Planung, Bau und Pflege, damit Ihr Garten das ganze Jahr Freude macht.",svc:[["Planung","Ideen für Ihren Garten"],["Bau","Wege, Mauern, Bepflanzung"],["Pflege","das ganze Jahr"]]}],
+ [/garten|g(ä|ae)rtner|landschaft/i,"bau",{kick:"Gartenbau",img:"assets/branche-gartenbau.webp",h1:"Gärten, die man gerne zeigt.",lead:"Planung, Bau und Pflege, damit Ihr Garten das ganze Jahr Freude macht.",svc:[["Planung","Ideen für Ihren Garten"],["Bau","Wege, Mauern, Bepflanzung"],["Pflege","das ganze Jahr"]]}],
  [/reinigung|hauswart|facility/i,"bau",{kick:"Reinigung",h1:"Sauber. Zuverlässig. Jede Woche.",lead:"Büros, Treppenhäuser und Wohnungen, mit festen Zeiten und einem festen Team.",svc:[["Unterhaltsreinigung","feste Tage, festes Team"],["Endreinigung","bei Auszug und Umzug"],["Hauswartung","Umgebung und Technik"]]}],
  [/umz(u|ü)g|z(ü|ue)gel/i,"bau",{kick:"Umzüge",h1:"Ihr Umzug, gut geplant.",lead:"Besichtigung, Offerte, Umzugstag: alles aus einer Hand und ohne Überraschungen.",svc:[["Privatumzug","mit Packservice"],["Firmenumzug","auch am Wochenende"],["Entsorgung","was nicht mit soll"]]}],
- [/garage|carrosserie|pneu|auto(?!mation)/i,"industrie",{kick:"Garage",h1:"Ihr Auto in guten Händen.",lead:"Service, Reparaturen und Reifen. Den Termin buchen Sie direkt online.",cta:"Termin buchen",nav:["Service","Occasionen","Kontakt"],svc:[["Service","nach Herstellervorgaben"],["Reparaturen","alle Marken"],["Reifen","Wechsel und Einlagerung"]],jobs:false}],
- [/coiff|friseur|barber|beauty|kosmetik|nail|nagel/i,"praxis",{kick:"Coiffeur & Beauty",h1:"Ihr nächster Termin ist frei.",lead:"Schneiden, Farbe, Pflege. Wählen Sie Zeit und Person direkt online.",svcH:"Leistungen",svc:[["Schneiden & Föhnen","Damen, Herren, Kinder"],["Farbe","Strähnen und Tönung"],["Pflege","Behandlungen und Produkte"]]}],
- [/physio|therap|massage|praxis|zahn|osteo/i,"praxis",{kick:"Praxis",h1:"Gut betreut. Schnell ein Termin.",lead:"Angebot, Team und freie Zeiten auf einen Blick. Neue Patientinnen und Patienten buchen direkt online.",svc:[["Erstgespräch","Kennenlernen und Abklärung"],["Behandlung","nach Ihrem Bedarf"],["Nachsorge","Übungen für zu Hause"]]}],
- [/fitness|yoga|pilates|tanz|\bgym\b|boxing/i,"praxis",{kick:"Studio",h1:"Trainieren, wann es passt.",lead:"Kurse, Probetraining und freie Plätze auf einen Blick.",cta:"Probetraining buchen",svc:[["Probetraining","kostenlos kennenlernen"],["Kurse","in kleinen Gruppen"],["Personal Training","eins zu eins"]]}],
+ [/garage|carrosserie|pneu|auto(?!mation)/i,"industrie",{kick:"Garage",h1:"Ihr Auto in guten Händen.",lead:"Service, Reparaturen und Reifen. Den Termin buchen Sie direkt online.",cta:"Termin buchen",nav:["Service","Occasionen","Kontakt"],img:"assets/branche-garage.webp",imgLab:"Beispielbild",svc:[["Service","nach Herstellervorgaben"],["Reparaturen","alle Marken"],["Reifen","Wechsel und Einlagerung"]],jobs:false}],
+ [/coiff|friseur|barber|beauty|kosmetik|nail|nagel/i,"praxis",{kick:"Coiffeur & Beauty",h1:"Ihr nächster Termin ist frei.",img:"assets/branche-coiffeur.webp",imgLab:"Beispielbild",lead:"Schneiden, Farbe, Pflege. Wählen Sie Zeit und Person direkt online.",svcH:"Leistungen",svc:[["Schneiden & Föhnen","Damen, Herren, Kinder"],["Farbe","Strähnen und Tönung"],["Pflege","Behandlungen und Produkte"]]}],
+ [/physio|therap|massage|praxis|zahn|osteo/i,"praxis",{kick:"Praxis",h1:"Gut betreut. Schnell ein Termin.",img:"assets/branche-physio.webp",imgLab:"Beispielbild",lead:"Angebot, Team und freie Zeiten auf einen Blick. Neue Patientinnen und Patienten buchen direkt online.",svc:[["Erstgespräch","Kennenlernen und Abklärung"],["Behandlung","nach Ihrem Bedarf"],["Nachsorge","Übungen für zu Hause"]]}],
+ [/fitness|yoga|pilates|tanz|\bgym\b|boxing/i,"praxis",{kick:"Studio",h1:"Trainieren, wann es passt.",lead:"Kurse, Probetraining und freie Plätze auf einen Blick.",cta:"Probetraining buchen",img:"assets/still-bubble.jpg",imgLab:"Echte Aufnahme · 360 Football Arena",svc:[["Probetraining","kostenlos kennenlernen"],["Kurse","in kleinen Gruppen"],["Personal Training","eins zu eins"]]}],
  [/restaurant|caf(é|e)\b|bistro|pizzeria|bar\b|hotel|gasthaus|gasthof|beiz|kebab|sushi/i,"gastro",{}],
  [/immobil|verwaltung|wohnbau|liegenschaft/i,"immo",{}],
  [/metall|mechanik|maschinen|cnc|stahl/i,"industrie",{}]
@@ -83,7 +83,7 @@ async function geocode(q){
  try{const r=await fetch(u,{signal:ctl.signal});if(!r.ok)return {err:1};const j=await r.json();
   const list=(j.results||[]).map(x=>x.attrs||{});const a=list.find(x=>x.origin==="address")||list[0];
   if(!a||typeof a.lat!=="number")return null;
-  const label=String(a.label||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+  const label=String(a.label||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().replace(/^(.*\S)\s+(\d{4}\s)/,"$1, $2");
   const ort=(label.match(/\b\d{4}\s+([^,(]+)/)||[])[1];
   return {lat:a.lat,lon:a.lon,label,ort:ort?ort.trim():""};
  }catch(e){return {err:1};}finally{clearTimeout(t);}
@@ -91,11 +91,13 @@ async function geocode(q){
 
 /* Luftbild aus Kacheln (WMTS, Web-Mercator), die Adresse liegt in der Mitte */
 function tiles(box,lat,lon,z){
- const W=box.clientWidth||800,H=box.clientHeight||600,n=2**z;
+ const W=box.clientWidth||800,H=box.clientHeight||600,n=2**z,m=arguments[4]||1;
  const fx=(lon+180)/360*n,r=lat*Math.PI/180,fy=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;
- const px=fx*256-W/2,py=fy*256-H/2;
- const x0=Math.floor(px/256),y0=Math.floor(py/256),x1=Math.floor((px+W)/256),y1=Math.floor((py+H)/256);
- const layer=el("div","ew-tiles");let left=(x1-x0+1)*(y1-y0+1),bad=0;
+ const cx=fx*256,cy=fy*256,px=cx-W/2,py=cy-H/2;
+ /* m>1: Kacheln über den Rand hinaus (für die verkleinerte Schärfe-Ebene) */
+ const x0=Math.floor((cx-W*m/2)/256),y0=Math.floor((cy-H*m/2)/256),x1=Math.floor((cx+W*m/2)/256),y1=Math.floor((cy+H*m/2)/256);
+ if(arguments[5]&&(x1-x0+1)*(y1-y0+1)>arguments[5])return Promise.resolve(null);
+ const layer=el("div","ew-tiles");layer.dataset.z=z;let left=(x1-x0+1)*(y1-y0+1),bad=0;
  return new Promise(res=>{
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
    const im=new Image();im.alt="";im.decoding="async";im.width=256;im.height=256;
@@ -112,8 +114,7 @@ function pin(name){const p=el("span","ew-pin");add(p,el("i"),el("b",null,name));
 /* Abschnitt «Angebot»: je Branche anders aufgebaut */
 function services(b,P){
  const s=el("section","ew-sec ew-svc ew-svc-"+b);add(s,el("h2",null,P.svcH||"Unser Angebot"));
- if(b==="immo"){const g=el("div","cards");P.svc.forEach(([a,t],i)=>{const c=el("article");const im=el("img");im.src=P.img;im.alt="";im.loading="lazy";
-   im.style.objectPosition=["15% 50%","55% 60%","95% 40%"][i];add(c,im,el("b",null,a),el("span",null,t),el("em",null,"Details ansehen"));g.appendChild(c);});
+ if(b==="immo"){const g=el("div","cards");P.svc.forEach(([a,t],i)=>{const c=el("article");const im=el("img");im.src=["assets/branche-wohnung.webp","assets/branche-garten.webp","assets/branche-attika-innen.webp"][i];im.alt="";im.loading="lazy";add(c,im,el("b",null,a),el("span",null,t),el("em",null,"Details ansehen"));g.appendChild(c);});
   return add(s,g,el("p","ew-note","Beispielobjekte: Ihre echten Wohnungen kommen mit Plänen und Fotos."));}
  if(b==="gastro"){const ul=el("ul","ew-karte");P.svc.forEach(([a,t])=>{const li=el("li");add(li,el("b",null,a),el("i"),el("span",null,t));ul.appendChild(li);});return add(s,ul);}
  const ul=el("ul");P.svc.forEach(([a,t],i)=>{const li=el("li");add(li,el("span","n",String(i+1).padStart(2,"0")),el("b",null,a),el("span",null,t));ul.appendChild(li);});return add(s,ul);
@@ -162,7 +163,7 @@ async function open(){
  add(body,extra(b,P));
  if(want.has("anfragen")){const f=el("section","ew-sec ew-form");add(f,el("h2",null,"Anfrage in einem Schritt"));const g=el("div","g");
   ["Name","Telefon","Ihr Anliegen"].forEach(x=>{const l=el("span","fld");add(l,el("small",null,x),el("i"));g.appendChild(l);});
-  add(f,g,el("span","ew-btn",P.cta),el("p","ew-note","Die Anfrage kommt sofort als Nachricht bei Ihnen an."));add(body,f);}
+  add(f,g,el("span","ew-btn",P.formCta||P.cta),el("p","ew-note","Die Anfrage kommt sofort als Nachricht bei Ihnen an."));add(body,f);}
  const find=el("section","ew-sec ew-find");add(find,el("h2",null,"So finden Sie uns"));
  const map=el("div","ew-map");const info=el("div","info");
  const adrTxt=el("p","ew-adr",s.adr||"Ihre Adresse");add(info,adrTxt,el("p",null,"Öffnungszeiten nach Ihren Angaben"),el("span","ew-btn ew-btn2","Route planen"));
@@ -205,6 +206,7 @@ async function open(){
    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 
  if(!s.adr)return;
+ const tStart=performance.now();
  const g=await geocode(s.adr);
  if(ov!==o2)return;
  if(!g||g.err){hideRev();note.textContent+=g&&g.err?" Das Luftbild konnte nicht geladen werden.":" Zu dieser Adresse fanden wir kein Luftbild.";return;}
@@ -212,11 +214,42 @@ async function open(){
  /* das Luftbild bleibt danach im Abschnitt «So finden Sie uns» */
  find.classList.add("hm");map.classList.add("on");
  tiles(map,g.lat,g.lon,18).then(ok=>{if(ok){map.appendChild(pin(s.name));add(map,el("small","ew-lab","Luftbild: © swisstopo"));}else{find.classList.remove("hm");map.classList.remove("on");}});
- const ok=await tiles(revB,g.lat,g.lon,19);
+ /* Zoom aus dem All (05.12., überarbeitet): kurz die Region zeigen, dann weich bis aufs Dach fliegen.
+    Oben gedämpfte Farben (die Luftbilder der Region stammen aus verschiedenen Flügen), die echten Farben kommen beim Sinkflug. */
+ const LV=still?[19]:[8,11,14,17,19];
+ const oks=await Promise.all(LV.map(z=>tiles(revB,g.lat,g.lon,z)));
  if(ov!==o2)return;
- if(!ok){hideRev();note.textContent+=" Das Luftbild konnte nicht geladen werden.";return;}
- revT.textContent=s.name;revB.appendChild(pin(s.name));rev.classList.add("air");
- setTimeout(hideRev,still?2000:3600);
+ if(!oks[oks.length-1]){hideRev();note.textContent+=" Das Luftbild konnte nicht geladen werden.";return;}
+ revT.textContent=s.name;
+ if(still){revB.appendChild(pin(s.name));rev.classList.add("air");setTimeout(hideRev,2000);return;}
+ /* scharfes Schlussbild auf Handys und Retina-Bildschirmen: Stufe 20, halb so gross gezeigt (wird nicht abgewartet) */
+ let crisp=null;
+ if((window.devicePixelRatio||1)>=1.5)tiles(revB,g.lat,g.lon,20,2,64).then(ok=>{if(ok)crisp=revB.querySelector('.ew-tiles[data-z="20"]');});
+ const wait=Math.max(0,1100-(performance.now()-tStart));if(wait)await new Promise(r=>setTimeout(r,wait));
+ if(ov!==o2)return;
+ const grade=el("i","ew-grade");revB.appendChild(grade);
+ rev.classList.add("zoom","air");
+ const lay=LV.map(z=>revB.querySelector('.ew-tiles[data-z="'+z+'"]'));
+ lay.forEach((l,i)=>{if(l)l.style.zIndex=String(i+1);});
+ const pn=pin(s.name);revB.appendChild(pn);
+ const HOLD=800,FLY=3600,ZH=8.3,Z1=19,t0=performance.now();
+ const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;            /* weich an, weich aus */
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+ let landed=false;
+ const step=now=>{if(ov!==o2||!rev.isConnected)return;
+  const e=now-t0;
+  const Z=e<HOLD?8+(ZH-8)*ss(0,HOLD,e):ZH+(Z1-ZH)*io(Math.min(1,(e-HOLD)/FLY));
+  LV.forEach((L,i)=>{const l=lay[i];if(!l)return;
+   const o=i===0?1:Math.max(0,Math.min(1,(Z-(L-.9))/.8));
+   /* verdeckte Ebenen ausblenden: die nächste Stufe deckt ab doppelter Grösse alles ab (spart Arbeit auf Handys) */
+   const covered=i<LV.length-1&&Z>=LV[i+1]+1;
+   l.style.visibility=o>0&&!covered?"visible":"hidden";
+   l.style.setProperty("--s",Math.pow(2,Z-L).toFixed(4));l.style.setProperty("--o",o.toFixed(3));});
+  if(crisp){const oc=ss(18.55,19,Z);crisp.style.zIndex="6";crisp.style.visibility=oc>0?"visible":"hidden";crisp.style.setProperty("--s",Math.pow(2,Z-20).toFixed(4));crisp.style.setProperty("--o",oc.toFixed(3));}
+  grade.style.opacity=(1-ss(10.5,15,Z)).toFixed(3);
+  if(!landed&&Z>18.7){landed=true;pn.classList.add("land");}
+  if(e<HOLD+FLY)requestAnimationFrame(step);else setTimeout(hideRev,1700);};
+ requestAnimationFrame(step);
 }
 see.addEventListener("click",open);
 })();
