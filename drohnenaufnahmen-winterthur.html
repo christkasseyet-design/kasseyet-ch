@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#0B353B">
 <link rel="canonical" href="https://kasseyet.ch/drohnenaufnahmen-winterthur.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="preload" as="image" href="assets/poster-arena.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/flug-frames/d/0001.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-400.woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/neu.css">
 <link rel="stylesheet" href="assets/klar.css">
+<link rel="stylesheet" href="assets/vflug.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drohnenaufnahmen & Drohnenfilm Winterthur | Kasseyet Studio">
@@ -52,19 +53,42 @@
 </header>
 
 <main id="inhalt">
-  <section class="hero" aria-label="Einleitung" style="padding:0">
-    <p class="hero-cap" aria-hidden="true">360 Football Arena · Indoor-Flug von Nebo Bürgin</p>
-    <video id="heroVideo" muted loop playsinline preload="none" poster="assets/poster-arena.jpg" aria-hidden="true"></video>
-    <div class="wrap">
-      <span class="eyebrow">Drohnenaufnahmen · Winterthur &amp; Zürich</span>
-      <h1 class="h1-long">Drohnenaufnahmen aus Winterthur, die Ihren Betrieb zeigen, wie er ist.</h1>
-      <p class="lead">Luftaufnahmen und Drohnenfilme für Immobilien, Gewerbe, Hotels und Events in der Region Winterthur und Zürich. Unser Partner-Pilot Nebo Bürgin plant jeden Flug sorgfältig und prüft vorab die Flugzonen.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="/#kontakt">Kostenlosen Entwurf anfragen <span class="arrow">→</span></a>
-        <a class="btn btn-line" href="/#projekte">Projekte ansehen</a>
+  <section class="vf-film" id="vf-flug" aria-label="Vom Drohnenflug zur Website">
+  <div class="vf-stage" id="vf-stage">
+    <canvas id="vf-cv" aria-hidden="true"></canvas>
+    <div class="vf-blink" aria-hidden="true"></div>
+    <div class="vf-word" aria-hidden="true">Gefunden.</div>
+    <div class="vf-shade" aria-hidden="true"></div>
+
+    <div class="vf-dev" id="vf-dev" aria-hidden="true">
+      <div class="vf-bezel"></div>
+      <div class="vf-scr">
+        <div class="vf-ly vf-l0" data-z="0"><img src="assets/flug-frames/m/0120.webp" alt="" width="540" height="960"><i class="vf-mk"></i></div>
+        <div class="vf-ly vf-l1" data-z="1"><div class="vf-nav"><span>Gasthaus am See</span><i></i></div><div class="vf-hd"><b>Gastfreundschaft mit Aussicht.</b><span>Seeterrasse, frische Küche, Platz für Ihren Anlass.</span></div><i class="vf-mk"></i></div>
+        <div class="vf-ly vf-l2" data-z="2"><div class="vf-pan"><b>Bei uns</b><div class="vf-rw">Menü<span>saisonal</span></div><div class="vf-rw">Zeiten<span>auf einen Blick</span></div><div class="vf-rw">Anfahrt<span>mit Karte</span></div></div><i class="vf-mk" style="top:78%"></i></div>
+        <div class="vf-ly vf-l3" data-z="3"><div class="vf-g"><b>Gasthaus am See</b><span>Restaurant · <em>Geöffnet</em></span><div class="vf-ac"><i>Route</i><i>Anrufen</i><i>Website</i></div></div><i class="vf-mk" style="top:55%"></i></div>
+        <div class="vf-ly vf-l4" data-z="4"><div class="vf-nt"><i></i><div><b>Neue Anfrage</b><span>Tisch für 6 Personen, Freitag</span></div></div><div class="vf-bt">Tisch reservieren</div><i class="vf-mk" style="top:90%"></i></div>
       </div>
     </div>
-  </section>
+
+    <div class="vf-ex" id="vf-ex" aria-hidden="true"><svg id="vf-exs"></svg>
+      <div class="vf-lab"><b>Echtes Luftbild</b><span>von Nebo geflogen</span></div>
+      <div class="vf-lab"><b>Gestaltung</b><span>Ihr Look, Ihre Schrift</span></div>
+      <div class="vf-lab"><b>Texte und Leistungen</b><span>klar und fürs Handy</span></div>
+      <div class="vf-lab"><b>Google-Profil</b><span>gefunden in der Region</span></div>
+      <div class="vf-lab"><b>Anfrage</b><span>landet direkt bei Ihnen</span></div>
+    </div>
+
+    <div class="vf-chs">
+      <div class="vf-ch vf-first"><h1>Drohnenaufnahmen aus Winterthur, die Ihren Betrieb zeigen, wie er ist.</h1><p>Echte Luftaufnahmen und Drohnenfilme für Immobilien, Gewerbe, Hotels und Events, geflogen von unserem Partner-Piloten Nebo Bürgin. Scrollen Sie, und Sie fliegen mit.</p><div class="vf-acts"><a class="btn btn-gold" href="/#kontakt">Kostenlosen Entwurf anfragen <span class="arrow">→</span></a></div></div>
+      <div class="vf-ch"><h2>Und mitten hinein.</h2><p>Durch die Tür, an der Bar vorbei, bis auf die Terrasse.</p></div>
+      <div class="vf-ch"><h2>Daraus wird Ihre Website.</h2><p>Das stärkste Bild wird zum Einstieg Ihrer Seite.</p></div>
+      <div class="vf-ch"><h2>Schicht für Schicht.</h2><p>Luftbild, Gestaltung, Texte, Google-Profil und Anfragen. Alles aus einer Hand.</p></div>
+      <div class="vf-ch"><h2>Und Ihr Handy meldet: neue Anfrage.</h2><p>Den ersten Entwurf machen wir kostenlos.</p><a class="vf-cta" href="/#kontakt">Kostenlosen Entwurf anfragen</a></div>
+    </div>
+    <p class="vf-osd" id="vf-osd">Echte Aufnahme: Barfussbar Zürich, geflogen von Nebo Bürgin</p>
+  </div>
+</section>
 
   <section class="leistungen" aria-label="Details">
     <div class="wrap" style="padding-top:4rem;padding-bottom:1rem">
@@ -127,5 +151,6 @@ var save=!!(navigator.connection&&navigator.connection.saveData);
 if(still||save)return;
 v.src=small?'assets/arena-handy.mp4':'assets/arena-web.mp4';v.play().catch(function(){});})();
 </script>
+<script src="assets/vflug.js" defer></script>
 </body>
 </html>

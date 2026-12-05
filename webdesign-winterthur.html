@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#0B353B">
 <link rel="canonical" href="https://kasseyet.ch/webdesign-winterthur.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="preload" as="image" href="assets/poster-barfussbar.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/luftbild-barfussbar.jpg" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-400.woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/neu.css">
 <link rel="stylesheet" href="assets/klar.css">
+<link rel="stylesheet" href="assets/wpunkt.css?v=20261205">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Webdesign Winterthur – Websites für KMU | Kasseyet Studio">
@@ -52,11 +53,11 @@
 </header>
 
 <main id="inhalt">
-  <section class="hero hero-split" aria-label="Einleitung">
+  <section class="hero hero-split wp-hero" aria-label="Einleitung">
     <div class="wrap hero-split-grid"><div>
       <span class="eyebrow">Webdesign · Winterthur</span>
-      <h1>Webdesign aus Winterthur für Betriebe, die gefunden werden wollen.</h1>
-      <p class="lead">Wir bauen Websites für kleine Unternehmen in Winterthur und Umgebung: schnell, verständlich aufgebaut und so eingerichtet, dass Google sie findet. Der erste Entwurf ist kostenlos.</p>
+      <h1>Webdesign für KMU in Winterthur.</h1>
+      <p class="lead">Websites für Betriebe in Winterthur und Umgebung, die gefunden werden wollen: schnell, verständlich aufgebaut und so eingerichtet, dass Google sie findet. Der erste Entwurf ist kostenlos.</p>
       <div class="actions">
         <a class="btn btn-gold" href="/#kontakt">Kostenlosen Entwurf anfragen <span class="arrow">→</span></a>
         <a class="btn btn-line" href="/#projekte">Projekte ansehen</a>
@@ -65,26 +66,22 @@
         <a class="promo-pill" data-promo href="/#preise"><b>Startangebot</b><span>20 % auf alle Website-Pakete, bis <span data-promo-end>31. Januar 2027</span></span><i class="arrow" aria-hidden="true">→</i></a>
       </div>
     </div>
-      <div class="hero-device" aria-hidden="true">
-        <div class="devp">
-          <div class="mini">
-            <div class="mini-top"><span>Gasthaus am See</span><span class="mini-burger"></span></div>
-            <div class="mini-hero">
-              <img src="assets/poster-barfussbar.jpg" alt="" loading="lazy" decoding="async">
-              <h4>Gasthaus am See</h4>
-              <p>Gastfreundschaft mit Aussicht.</p>
-              <span class="mini-btn">Offerte anfragen</span>
-            </div>
-            <div class="mini-rows">
-              <div><b>Leistungen</b>Klar beschrieben, mit Bildern</div>
-              <div><b>Kontakt</b>Ein Tipp, ein Anruf</div>
-              <div><b>Google</b>Profil und Einträge stimmen</div>
-              <div><b>Anfragen</b>Landen direkt bei Ihnen</div>
-            </div>
-            <div class="mini-foot"><span>Anrufen</span><span>Route</span></div>
+      <div class="wp-vis">
+        <div class="wp-stage" aria-hidden="true">
+          <canvas class="wp-gl"></canvas>
+          <i class="wp-scan"></i>
+          <img class="wp-photo" src="assets/luftbild-barfussbar.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
+          <div class="wp-site">
+            <div class="wp-bar"><i></i><i></i><i></i><span>ihre-website.ch</span></div>
+            <div class="wp-shade"></div>
+            <div class="wp-nav"><b>Gasthaus am See</b><span><span>Menü</span><span>Events</span><span>Kontakt</span></span></div>
+            <div class="wp-hd"><em>Restaurant · Muster</em><b>Gastfreundschaft mit Aussicht.</b><u>Tisch reservieren</u></div>
+            <div class="wp-rows"><div><b>Menü</b>Saisonal, mit Preisen</div><div><b>Zeiten</b>Auf einen Blick</div><div><b>Anfahrt</b>Karte und Parkplätze</div></div>
           </div>
+          <div class="wp-toast"><i></i><b>Neue Anfrage über Ihre Website</b><span>Tisch für 4 Personen, Freitag 19 Uhr</span></div>
         </div>
-        <span class="dev-cap">Beispiel einer Website</span>
+        <ol class="wp-steps" aria-hidden="true"><li>Punkte</li><li>Luftbild</li><li>Website</li><li>Anfrage</li></ol>
+        <div class="wp-foot"><p class="wp-cap">Luftbild: echte Aufnahme der Barfussbar Zürich, geflogen von Nebo Bürgin. Website und Anfrage: Beispiel.</p><button class="wp-again" type="button">Nochmals abspielen</button></div>
       </div>
     </div>
   </section>
@@ -143,5 +140,6 @@ document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>s
 </script>
 
 <script src="assets/promo.js"></script>
+<script src="assets/wpunkt.js?v=20261205" defer></script>
 </body>
 </html>

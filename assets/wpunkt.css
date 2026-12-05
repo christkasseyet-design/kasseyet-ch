@@ -1,0 +1,115 @@
+/* Webdesign Winterthur: Einstieg «Punkte, Luftbild, Website, Anfrage» (05.12.)
+   Text und Knopf stehen sofort da. Die Bühne daneben spielt einmal etwa 3 Sekunden. */
+.wp-vis{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.wp-stage{position:relative;width:100%;aspect-ratio:4/3.3;border-radius:18px;overflow:hidden;background:#071E22;
+  box-shadow:0 0 0 1px rgba(226,201,143,.22),0 30px 60px -30px rgba(0,0,0,.7);isolation:isolate;contain:layout paint}
+.wp-gl,.wp-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wp-photo{object-fit:cover;opacity:0;transition:opacity .5s ease}
+.wp-gl{transition:opacity .45s ease}
+.wp-stage.s2 .wp-photo,.wp-stage.s3 .wp-photo,.wp-stage.s4 .wp-photo{opacity:1}
+.wp-stage.s2 .wp-gl,.wp-stage.s3 .wp-gl,.wp-stage.s4 .wp-gl{opacity:0}
+
+/* Website, die über dem Luftbild entsteht (Beispiel) */
+.wp-site{position:absolute;inset:0;z-index:2;pointer-events:none;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#fff}
+.wp-bar{position:absolute;left:0;right:0;top:0;height:9%;min-height:26px;display:flex;align-items:center;gap:6px;padding:0 3.2%;
+  background:rgba(244,240,232,.96);color:#43515A;font-size:clamp(10px,1.05vw,12px);transform:translateY(-102%);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.wp-bar i{width:8px;height:8px;border-radius:50%;background:#D7CFC0;flex:none}
+.wp-bar span{margin-left:8px;padding:3px 10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #E4DDD0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-nav{position:absolute;left:4%;right:4%;top:calc(9% + 10px);display:flex;align-items:center;justify-content:space-between;font-size:clamp(10px,1.1vw,13px);opacity:0;transition:opacity .35s ease .1s}
+.wp-nav b{font:500 clamp(13px,1.45vw,17px)/1 Newsreader,Georgia,serif}
+.wp-nav span{display:flex;gap:12px;opacity:.9}
+.wp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,21,.55) 0,rgba(4,18,21,0) 30%,rgba(4,18,21,0) 40%,rgba(4,18,21,.8) 66%);opacity:0;transition:opacity .45s ease}
+.wp-hd{position:absolute;left:4%;right:30%;bottom:38%;opacity:0;transform:translateY(10px);transition:opacity .4s ease .18s,transform .5s cubic-bezier(.2,.7,.2,1) .18s}
+.wp-hd em{display:block;font:italic 500 clamp(11px,1.15vw,14px)/1.2 Newsreader,Georgia,serif;color:#E9CF95}
+.wp-hd b{display:block;margin-top:.25em;font:500 clamp(19px,2.3vw,30px)/1.05 Newsreader,Georgia,serif}
+.wp-hd u{display:inline-block;margin-top:.7em;padding:.55em 1.1em;border-radius:99px;background:#C9A45A;color:#0B2A2F;font-size:clamp(10px,1vw,12px);font-weight:600;text-decoration:none}
+.wp-rows{position:absolute;left:0;right:0;bottom:0;height:33%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E4DDD0;
+  color:#1B2427;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1) .12s}
+.wp-rows div{background:#F7F3EC;padding:9% 9% 0;font-size:clamp(9.5px,.95vw,12px);line-height:1.35;color:#55626A}
+.wp-rows b{display:block;margin-bottom:.3em;font:600 clamp(11px,1.1vw,13.5px)/1.2 "Hanken Grotesk",sans-serif;color:#1B2427}
+.wp-stage.s3 .wp-bar,.wp-stage.s4 .wp-bar,.wp-stage.s3 .wp-rows,.wp-stage.s4 .wp-rows{transform:none}
+.wp-stage.s3 .wp-nav,.wp-stage.s4 .wp-nav,.wp-stage.s3 .wp-shade,.wp-stage.s4 .wp-shade{opacity:1}
+.wp-stage.s3 .wp-hd,.wp-stage.s4 .wp-hd{opacity:1;transform:none}
+
+/* neue Anfrage (Beispiel) */
+.wp-toast{position:absolute;z-index:3;right:3.5%;top:calc(9% + 12px);width:min(64%,300px);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;
+  padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.97);color:#1B2427;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
+  font:400 clamp(10px,1vw,12.5px)/1.3 "Hanken Grotesk",sans-serif;opacity:0;transform:translateY(-12px) scale(.97);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.9,.3,1.15)}
+.wp-toast i{grid-row:span 2;width:28px;height:28px;border-radius:8px;background:#0B353B;position:relative}
+.wp-toast i::after{content:"";position:absolute;inset:8px 7px 9px;border:2px solid #E2C98F;border-top-width:6px;border-radius:2px}
+.wp-toast b{font-weight:600}
+.wp-toast span{color:#55626A}
+.wp-stage.s4 .wp-toast{opacity:1;transform:none}
+
+.wp-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.wp-again{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.4);
+  background:transparent;color:#fff;font:500 12.5px/1 "Hanken Grotesk",sans-serif;cursor:pointer;visibility:hidden}
+.wp-again:hover{border-color:#E2C98F;color:#E2C98F}
+.wp-again:focus-visible{outline:2px solid #E2C98F;outline-offset:2px}
+.wp-vis.done .wp-again{visibility:visible}
+.wp-vis.static .wp-again{display:none}
+.wp-cap{margin:0;font-size:.78rem;line-height:1.45;color:rgba(255,255,255,.72)}
+
+/* Handy: Bühne unter dem Text, etwas höher */
+@media (max-width:900px){
+  .wp-vis{margin-top:.5rem}
+  .wp-stage{aspect-ratio:4/3.6}
+  .wp-rows{grid-template-columns:repeat(2,1fr)}
+  .wp-rows div:nth-child(3){display:none}
+  .wp-hd{right:12%}
+}
+@media (prefers-reduced-motion:reduce){
+  .wp-photo,.wp-gl,.wp-bar,.wp-nav,.wp-shade,.wp-hd,.wp-rows,.wp-toast{transition:none!important}
+}
+
+/* Kreativ (05.12.): die Bühne liegt zuerst schräg im Raum und richtet sich auf, sobald die Website steht.
+   Eine feine Abtastlinie führt die Punkte, die Leiste darunter erzählt die vier Schritte mit. */
+.wp-hero{position:relative;overflow:hidden}
+.wp-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(205,176,119,.07);
+  -webkit-mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat;mask:url(hoehenlinien.svg) 50% 0/max(100%,1600px) auto no-repeat}
+.wp-hero > .wrap{position:relative;z-index:2}
+.wp-vis{position:relative;perspective:1400px}
+.wp-vis::before{content:"";position:absolute;left:8%;right:8%;top:6%;height:70%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(201,164,90,.22),rgba(201,164,90,0));filter:blur(10px);pointer-events:none}
+.wp-stage{transform-origin:50% 62%;transform:rotateX(14deg) rotateY(-13deg) rotateZ(1.5deg) scale(.95);
+  transition:transform 1.05s cubic-bezier(.2,.7,.2,1),box-shadow 1s ease}
+.wp-stage.s3,.wp-stage.s4{transform:rotateX(var(--px,0deg)) rotateY(var(--py,0deg));box-shadow:0 0 0 1px rgba(226,201,143,.28),0 40px 80px -36px rgba(0,0,0,.8)}
+.wp-vis.tilt .wp-stage{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wp-scan{position:absolute;left:0;right:0;top:-2%;height:2px;z-index:1;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(226,201,143,0),#E2C98F 22%,#FFF6DF 50%,#E2C98F 78%,rgba(226,201,143,0));box-shadow:0 0 16px 3px rgba(226,201,143,.3)}
+.wp-stage.s1 .wp-scan{animation:wpScan 1.3s cubic-bezier(.45,0,.4,1) both}
+@keyframes wpScan{0%{top:-2%;opacity:0}12%{opacity:1}86%{opacity:1}100%{top:101%;opacity:0}}
+/* vier Schritte unter der Bühne */
+.wp-steps{list-style:none;margin:.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:wp}
+.wp-steps li{position:relative;padding-top:10px;font:500 .8rem/1.25 "Hanken Grotesk",sans-serif;color:rgba(255,255,255,.55);transition:color .35s}
+.wp-steps li::before,.wp-steps li::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px}
+.wp-steps li::before{background:rgba(255,255,255,.16)}
+.wp-steps li::after{background:#C9A45A;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wp-vis[data-step="1"] li:nth-child(-n+1),.wp-vis[data-step="2"] li:nth-child(-n+2),.wp-vis[data-step="3"] li:nth-child(-n+3),.wp-vis[data-step="4"] li{color:#fff}
+.wp-vis[data-step="1"] li:nth-child(-n+1)::after,.wp-vis[data-step="2"] li:nth-child(-n+2)::after,.wp-vis[data-step="3"] li:nth-child(-n+3)::after,.wp-vis[data-step="4"] li::after{transform:none}
+@media (max-width:900px){.wp-stage{transform:rotateX(10deg) rotateY(-8deg) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.wp-stage,.wp-stage.s3,.wp-stage.s4{transform:none!important;transition:none!important}.wp-scan{display:none}.wp-steps li::after{transition:none}}
+.wp-vis.static .wp-stage{transform:none}
+/* Anfrage als ganze Benachrichtigungszeile über der Navigation: nichts wird halb abgeschnitten */
+.wp-toast{left:3.5%;right:3.5%;width:auto}
+.wp-stage.s4 .wp-nav{opacity:0;transition-delay:0s}
+.wp-hd{bottom:35.5%}
+.wp-toast{padding:8px 11px}
+.wp-hd em{transition:opacity .25s ease}
+.wp-stage.s4 .wp-hd em{opacity:0}
+/* Übergang organisch (Astra-Hinweis 05.12.): das Luftbild wird zum Titelbild, die Website baut sich darum auf */
+.wp-photo{clip-path:inset(0 0 0 0);transition:opacity .5s ease,clip-path .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.wp-stage.s3 .wp-photo,.wp-stage.s4 .wp-photo{clip-path:inset(0 0 33% 0);transform:scale(1.03);transform-origin:50% 30%}
+.wp-nav > span > span{opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .4s ease}
+.wp-stage.s3 .wp-nav > span > span{opacity:1;transform:none}
+.wp-stage.s3 .wp-nav > span > span:nth-child(1){transition-delay:.25s}
+.wp-stage.s3 .wp-nav > span > span:nth-child(2){transition-delay:.33s}
+.wp-stage.s3 .wp-nav > span > span:nth-child(3){transition-delay:.41s}
+.wp-hd b{clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.2,.7,.2,1) .22s}
+.wp-stage.s3 .wp-hd b,.wp-stage.s4 .wp-hd b{clip-path:inset(-10% 0 -10% 0)}
+.wp-hd u{transform:scale(.9);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2) .5s,opacity .3s ease .5s}
+.wp-stage.s3 .wp-hd u,.wp-stage.s4 .wp-hd u{transform:none;opacity:1}
+.wp-rows div{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .45s ease}
+.wp-stage.s3 .wp-rows div,.wp-stage.s4 .wp-rows div{opacity:1;transform:none}
+.wp-stage.s3 .wp-rows div:nth-child(1){transition-delay:.3s}.wp-stage.s3 .wp-rows div:nth-child(2){transition-delay:.4s}.wp-stage.s3 .wp-rows div:nth-child(3){transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){.wp-photo,.wp-hd b,.wp-hd u,.wp-rows div,.wp-nav > span > span{transition:none!important}}
