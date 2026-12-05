@@ -96,7 +96,10 @@ function fitDev(){const box=stage.querySelector('.vf-chs');const hb=D.getElement
   const sh=stage.clientHeight,sw=stage.clientWidth,side=sw>=900&&!mob;
   if(side){dev.style.removeProperty('--ph');dev.style.removeProperty('top');dev.style.removeProperty('left');
     /* PC: nur die Höhe begrenzen (Kopfzeile oben, Bildnachweis unten) */
-    const top0=(hb?hb.offsetHeight:78)+18,av=sh-top0-56;dev.style.setProperty('--ph',Math.max(140,Math.min(av,660,sh*.74))+'px');dev.style.top=(top0+av/2)+'px';return;}
+    const top0=(hb?hb.offsetHeight:78)+18,av=sh-top0-56,ph=Math.max(140,Math.min(av,660,sh*.74));dev.style.setProperty('--ph',ph+'px');dev.style.top=(top0+av/2)+'px';
+    /* Kapiteltext endet immer vor dem Handy (schmale PC-Fenster) */
+    box.style.maxWidth=Math.max(260,Math.round(sw*.64-ph*.485/2-32-box.offsetLeft))+'px';return;}
+  box.style.removeProperty('max-width');
   const top0=(hb?hb.offsetHeight:78)+14,bot=sh-box.offsetTop-box.offsetHeight;
   const room=()=>{let mx=0;chs.slice(2).forEach(c=>{mx=Math.max(mx,c.offsetHeight);});return sh-bot-mx-top0-18;};
   stage.classList.remove('vf-side','vf-tight');let av=room();

@@ -259,12 +259,23 @@ footer.k-hill{position:relative;--hc:var(--petrol-d);--hs:var(--hill-a)}
 @media (min-width:901px){
   .lx{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3rem}
   .lx-stage{aspect-ratio:16/10;box-shadow:0 40px 80px -48px rgba(4,18,21,.7)}
-  .ill-web .br{left:3em;top:2.6em;width:34em;height:23.6em;box-shadow:0 2.4em 4.4em -1.6em rgba(0,0,0,.6)}
+  .ill-web .br{left:3em;top:2.4em;width:34em;height:22.8em;box-shadow:0 2.4em 4.4em -1.6em rgba(0,0,0,.6)}
   .ill-web .ph{right:2.6em;top:auto;bottom:2.4em;width:11.4em;height:22.4em;z-index:2}
   .ill-web .ph-in .s-nav{padding:1.4em .9em .5em;font-size:.95em}
   .ill-web .ph-in .s-hero{margin:0 .55em;padding:.8em .75em}
   .ill-web .ph-in .s-hero h4{font-size:1.15em}
   .ill-web .ph-in .s-hero em{font-size:.78em}
   .ill-web .ph-in .s-rows{grid-template-columns:1fr 1fr;padding:.7em .8em .9em;gap:.7em}
+  /* Schild «Beispiel» wächst mit der Bühne mit, damit es nie an einer Abbildung klebt */
+  .lx-stage .lx-lab{font-size:clamp(11px,2.3cqw,13px);padding:.42em .75em;bottom:clamp(10px,2.6cqw,16px)}
+  /* Das Handy liegt rechts über dem Browser: Texte im Browser enden davor, nichts wird abgeschnitten */
+  .ill-web .br .s-nav{padding-right:4.6em}
+  .ill-web .br .s-hero{padding-right:4.4em}
+  .ill-web .br .s-rows{padding-right:4.2em}
   .ill-web::before{content:"";position:absolute;left:10%;right:10%;top:16%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,164,90,.2),rgba(201,164,90,0));filter:blur(8px)}
 }
+/* Szene «Vom Luftbild zur Website», ruhige Fassung: das Handy passt immer ganz in seine Bühne und ragt nie ins Formular (05.12. spät) */
+@media (max-width:900px){.scene-stage{max-height:none;height:min(460px,calc(100vh - 40px));height:min(460px,calc(100svh - 40px));container-type:size}.scene-stage .devp{width:min(64%,calc(100cqh * 9 / 17.4))}}
+@media (min-width:901px) and (max-height:560px){.scene-stage{max-height:none;height:min(420px,calc(100vh - 40px));height:min(420px,calc(100svh - 40px));container-type:size}.scene-stage .devp{width:min(64%,calc(100cqh * 9 / 17.4))}}
+/* Arena-Film auf dem Handy: Kapiteltexte immer über dem WhatsApp-Knopf (05.12. spät) */
+@media (max-width:760px){.af-chs{bottom:max(80px,10vh)}}
