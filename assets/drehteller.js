@@ -31,7 +31,7 @@ track.innerHTML='<div class="dt-pin"><div class="dt-word" aria-hidden="true"></d
  '<div class="dt-turn" aria-hidden="true"><div class="dt-disc"></div></div>'+
  '<div class="dt-txt"></div><p class="dt-note" aria-hidden="true">Beispielbilder, mit KI erstellt · Restaurant: echte Aufnahme</p></div>';
 wrap.after(track);
-const pin=track.querySelector(".dt-pin"),turn=track.querySelector(".dt-turn"),word=track.querySelector(".dt-word"),glow=track.querySelector(".dt-glow"),txt=track.querySelector(".dt-txt");
+const pin=track.querySelector(".dt-pin"),turn=track.querySelector(".dt-turn"),word=track.querySelector(".dt-word"),glow=track.querySelector(".dt-glow"),txt=track.querySelector(".dt-txt"),note=track.querySelector(".dt-note");
 txt.appendChild(tabsEl);panels.forEach(p=>txt.appendChild(p));
 const phones=P.map(([img,name,cat,btn,gc,head,v,ac])=>{const d=document.createElement("div");d.className="dt-ph v-"+v;d.style.cssText="--ac:"+ac;
   d.innerHTML='<div class="dt-scr"><img src="assets/'+img+'" alt="" loading="lazy" decoding="async"><div class="dt-top"><b>'+name+' Muster</b><i></i></div><div class="dt-hd"><span>'+name+'</span><b>'+head+'</b></div><div class="dt-btn">'+btn+'</div><i class="dt-dim"></i></div>';
@@ -40,8 +40,18 @@ const phones=P.map(([img,name,cat,btn,gc,head,v,ac])=>{const d=document.createEl
 let cur=0,tgt=0,raf=0,prevT=0,active=-1,activeCat=-1,geo=null;
 function measure(){
   const w=pin.clientWidth,h=pin.clientHeight,mob=w<760;
-  const ph=mob?Math.min(h*.34,300):Math.min(h*.52,470);
-  geo={mob,ph,pw:ph*.49,rx:mob?w*.34:Math.min(w*.21,330),ry:mob?h*.04:h*.055,cx:mob?w*.5:w*.69,cy:mob?h*.52:h*.64};
+  let ph=mob?Math.min(h*.34,300):Math.min(h*.52,470),cy=mob?h*.52:h*.64;const ry=mob?h*.03:h*.055;
+  /* Handy: Bildnachweis steht im Textblock (kann nie auf dem Text liegen); die Handys füllen genau den Platz
+     zwischen Kopfzeile und dem längsten Text aller Branchen */
+  if(mob){if(note.parentNode!==txt)txt.appendChild(note);
+    let maxH=0;const was=panels.map(p=>p.hidden);panels.forEach((p,i)=>{panels.forEach((q,j)=>{q.hidden=j!==i;});maxH=Math.max(maxH,txt.offsetHeight);});panels.forEach((p,i)=>{p.hidden=was[i];});
+    const hb=document.getElementById("top-bar"),top0=(hb?hb.offsetHeight:78)+14,bottom=parseFloat(getComputedStyle(txt).bottom)||38,txtTop=h-bottom-maxH;
+    txt.style.minHeight=maxH+"px";
+    ph=clamp((txtTop-top0-18-ry*.6)/1.132,150,Math.min(400,w*1.02));cy=top0+ph*1.012-ry;
+  }else{if(note.parentNode!==pin)pin.appendChild(note);txt.style.minHeight="";}
+  /* Handy quer (sehr niedrig): Handys rechts, Text links */
+  const low=mob&&h<470;if(low){ph=Math.min(h*.6,300);cy=h*.9-ry;}
+  geo={mob,ph,pw:ph*.49,rx:low?w*.13:mob?w*.34:Math.min(w*.21,330),ry,cx:low?w*.76:mob?w*.5:w*.69,cy};
   turn.style.setProperty("--pw",geo.pw+"px");turn.style.setProperty("--ph",geo.ph+"px");
   const disc=turn.querySelector(".dt-disc");disc.style.cssText=`left:${geo.cx-geo.rx-geo.pw*.5}px;top:${geo.cy-geo.ry*1.6}px;width:${(geo.rx+geo.pw*.5)*2}px;height:${geo.ry*3.2+geo.ph*.12}px`;
   word.style.top=(geo.mob?geo.cy-geo.ry-geo.ph*.42-geo.ph*.32:geo.cy-geo.ry-geo.ph*.42-geo.ph*.3)+"px";word.style.left=geo.mob?"0":(geo.cx-pin.clientWidth*.5)+"px";

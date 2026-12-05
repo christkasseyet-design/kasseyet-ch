@@ -227,3 +227,44 @@ footer.k-hill{position:relative;--hc:var(--petrol-d);--hs:var(--hill-a)}
 .af-osd{font-size:.8rem;color:rgba(255,255,255,.75)}
 .dt-note{font-size:.78rem;color:rgba(255,255,255,.72)}
 @media (max-width:760px){.dt-word{font-size:clamp(44px,13vw,78px)}.af-ch p{font-size:16px}.af-osd,.dt-note{font-size:.74rem}.dt-on .dt-txt .why{font-size:16px}}
+/* Handy (Durchsicht 05.12. abends): Bildnachweis im Textfluss statt darüber gelegt; Text unten ausgerichtet */
+@media (max-width:760px){
+  .dt-txt{display:flex;flex-direction:column;justify-content:flex-end;bottom:1.1rem}
+  .dt-txt .dt-note{position:static;margin:.55rem 0 0;font-size:.74rem;line-height:1.4}
+}
+@media (max-width:760px) and (max-height:470px){.dt-txt{right:50%}.dt-txt .dt-note{display:none}}
+/* Durchsicht 05.12. abends: kleine Texte besser lesbar */
+@media (max-width:760px){.af-osd,.dt-note{font-size:.78rem}}
+#preise li{font-size:.97rem}
+
+/* ---- Durchsicht 05.12. abends, Vorschläge 1 bis 3 ---- */
+/* 1) Startangebot bei den Preisen statt im Hero */
+.promo-band{display:flex;align-items:center;gap:.9rem 1.1rem;flex-wrap:wrap;margin:0 0 1.6rem;padding:.9rem 1.2rem;border-radius:14px;
+  background:var(--petrol-d,#082024);color:#fff;font-size:1rem;line-height:1.45}
+.promo-band b{flex:none;background:var(--btn,#C9A45A);color:var(--btn-ink,#0B2A2F);border-radius:999px;padding:.32rem .85rem;font:600 .85rem "Hanken Grotesk",sans-serif}
+.promo-band > span{flex:1 1 18rem}
+
+/* 2) Statistik: die Zahlen tragen den Abschnitt */
+@media (min-width:861px){.statement .wrap{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.statement h2{position:sticky;top:120px}}
+.st-nums{list-style:none;margin:0;padding:0}
+.st-nums li{display:grid;grid-template-columns:minmax(6.2rem,auto) 1fr;gap:1.4rem;align-items:baseline;padding:1.15rem 0;border-top:1px solid var(--line)}
+.st-nums li:last-child{border-bottom:1px solid var(--line)}
+.st-nums b{font:500 clamp(3rem,5.4vw,4.6rem)/.9 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--petrol,#0B353B)}
+.st-nums b span{font-size:.45em;margin-left:.08em;color:var(--gold-t,#8A6A2C);vertical-align:.95em}
+.st-nums p{margin:0;color:var(--ink);font-size:1.02rem;line-height:1.5}
+.statement .st-close{margin:1.4rem 0 0;color:var(--ink);font:500 1.25rem/1.4 Newsreader,Georgia,serif}
+@media (max-width:860px){.st-nums li{grid-template-columns:5.6rem minmax(0,1fr);gap:.9rem}.st-nums b{font-size:3rem}.statement .st-close{font-size:1.15rem}}
+
+/* 3) Leistungen: grössere Bühne, Website mit Handy daneben */
+@media (min-width:901px){
+  .lx{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3rem}
+  .lx-stage{aspect-ratio:16/10;box-shadow:0 40px 80px -48px rgba(4,18,21,.7)}
+  .ill-web .br{left:3em;top:2.6em;width:34em;height:23.6em;box-shadow:0 2.4em 4.4em -1.6em rgba(0,0,0,.6)}
+  .ill-web .ph{right:2.6em;top:auto;bottom:2.4em;width:11.4em;height:22.4em;z-index:2}
+  .ill-web .ph-in .s-nav{padding:1.4em .9em .5em;font-size:.95em}
+  .ill-web .ph-in .s-hero{margin:0 .55em;padding:.8em .75em}
+  .ill-web .ph-in .s-hero h4{font-size:1.15em}
+  .ill-web .ph-in .s-hero em{font-size:.78em}
+  .ill-web .ph-in .s-rows{grid-template-columns:1fr 1fr;padding:.7em .8em .9em;gap:.7em}
+  .ill-web::before{content:"";position:absolute;left:10%;right:10%;top:16%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,164,90,.2),rgba(201,164,90,0));filter:blur(8px)}
+}

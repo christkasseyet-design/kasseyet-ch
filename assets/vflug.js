@@ -89,7 +89,23 @@ function draw(){
 function tick(t){raf=0;const dt=prevT?Math.min(64,t-prevT):16.7;prevT=t;cur+=(tgt-cur)*(reduce?1:1-Math.pow(.84,dt/16.7));if(Math.abs(tgt-cur)<.00015)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(tick);else prevT=0;}
 function kick(){if(!raf)raf=requestAnimationFrame(tick);}
 function progress(){const r=film.getBoundingClientRect(),total=r.height-stage.clientHeight;return total>0?clamp(-r.top/total,0,1):0;}
-function size(){const ns=pick();if(ns!==set){set=ns;for(const b of cache.values())b.close&&b.close();cache.clear();load(set);}mob=ns==='m'||stage.clientWidth<720;dpr=Math.min(devicePixelRatio||1,set==='m'?1.25:2);lastKey='';W=cv.width=Math.round(stage.clientWidth*dpr);H=cv.height=Math.round(stage.clientHeight*dpr);measure();tgt=cur=progress();draw();}
+/* Handy und niedrige Fenster: das Handy-Modell bekommt genau den Platz zwischen Kopfzeile und dem höchsten Kapiteltext.
+   So liegt nie Text auf dem Modell und das Modell nie unter der Kopfzeile. */
+function fitDev(){const box=stage.querySelector('.vf-chs');const hb=D.getElementById('top-bar');
+  if(!box){return;}
+  const sh=stage.clientHeight,sw=stage.clientWidth,side=sw>=900&&!mob;
+  if(side){dev.style.removeProperty('--ph');dev.style.removeProperty('top');dev.style.removeProperty('left');
+    /* PC: nur die Höhe begrenzen (Kopfzeile oben, Bildnachweis unten) */
+    const top0=(hb?hb.offsetHeight:78)+18,av=sh-top0-56;dev.style.setProperty('--ph',Math.max(140,Math.min(av,660,sh*.74))+'px');dev.style.top=(top0+av/2)+'px';return;}
+  const top0=(hb?hb.offsetHeight:78)+14,bot=sh-box.offsetTop-box.offsetHeight;
+  const room=()=>{let mx=0;chs.slice(2).forEach(c=>{mx=Math.max(mx,c.offsetHeight);});return sh-bot-mx-top0-18;};
+  stage.classList.remove('vf-side','vf-tight');let av=room();
+  if(av<170&&sw<sh){stage.classList.add('vf-tight');av=room();}          /* kleines Handy: Kapitel kürzer, mehr Platz fürs Modell */
+  if(av<120){/* Handy quer: Modell rechts neben den Text, höchstens ein Drittel der Breite */
+    stage.classList.add('vf-side');const ph=Math.max(110,Math.min(sh-top0-20,sw*.3/.485));dev.style.setProperty('--ph',ph+'px');dev.style.top=(top0+(sh-top0-20)/2)+'px';dev.style.left='70%';}
+  else{const ph=Math.min(av,500);dev.style.setProperty('--ph',ph+'px');dev.style.top=(top0+ph/2+(av-ph)/2)+'px';dev.style.left='50%';}
+}
+function size(){const ns=pick();if(ns!==set){set=ns;for(const b of cache.values())b.close&&b.close();cache.clear();load(set);}mob=ns==='m'||stage.clientWidth<720;dpr=Math.min(devicePixelRatio||1,set==='m'?1.25:2);lastKey='';W=cv.width=Math.round(stage.clientWidth*dpr);H=cv.height=Math.round(stage.clientHeight*dpr);fitDev();measure();tgt=cur=progress();draw();}
 new ResizeObserver(()=>size()).observe(stage);
 /* Höhe des Bildnachweises für den Abstand der Kapitel */
 new ResizeObserver(()=>stage.style.setProperty('--osdH',osd.offsetHeight+'px')).observe(osd);

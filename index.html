@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#0B353B">
 <link rel="canonical" href="https://kasseyet.ch/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="preload" as="image" href="assets/poster-barfussbar.jpg" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-600.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/poster-barfussbar.jpg" fetchpriority="high" media="(min-width:701px)">
+<link rel="preload" as="image" href="assets/poster-barfussbar-m.jpg" fetchpriority="high" media="(max-width:700px)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-400.woff2" crossorigin>
 <link rel="preload" as="style" href="assets/styles.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -40,9 +41,9 @@
 </style>
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/neu.css">
-<link rel="stylesheet" href="assets/klar.css?v=20261205">
-<link rel="stylesheet" href="assets/entwurf.css?v=20261205">
-<link rel="stylesheet" href="assets/kurve.css?v=20261205">
+<link rel="stylesheet" href="assets/klar.css?v=20261205d">
+<link rel="stylesheet" href="assets/entwurf.css?v=20261205d">
+<link rel="stylesheet" href="assets/kurve.css?v=20261205d">
 <style>.pricing-cards .price-card{display:flex;flex-direction:column}.pricing-cards .price-card .btn{margin-top:auto}</style>
 <script>document.documentElement.classList.add("js-on")</script>
 </head>
@@ -70,6 +71,7 @@
 <main id="start" tabindex="-1">
   <section class="hero" aria-label="Einleitung" style="padding:0">
     <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/poster-barfussbar.jpg" aria-hidden="true"></video>
+    <script>if(matchMedia("(max-width:700px)").matches)document.getElementById("heroVideo").poster="assets/poster-barfussbar-m.jpg";</script>
     <p class="hero-cap" aria-hidden="true">Barfussbar, Zürich · Drohnenaufnahme von Nebo Bürgin</p>
     <button class="vctl" id="vctl" type="button" aria-label="Video anhalten"><svg id="vicon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
     <div class="wrap hero-grid">
@@ -83,7 +85,6 @@
         </div>
         <div class="hero-meta">
           <a class="hero-person" href="tel:+41765710662"><img src="assets/christ-team.jpg" alt="" width="48" height="48" decoding="async"><span><b>Christ Kasseyet antwortet persönlich</b><span>076 571 06 62</span></span></a>
-          <a class="promo-pill" data-promo href="#preise"><b>Startangebot</b><span>20 % auf alle Website-Pakete, bis <span data-promo-end>31. Januar 2027</span></span><i class="arrow" aria-hidden="true">→</i></a>
         </div>
       </div>
       <div class="facts">
@@ -97,8 +98,15 @@
   <section class="statement k-hill" id="inhalt">
     <div class="wrap">
       <h2>Wer online nicht gefunden wird, <em>verliert Kunden an den Nachbarn.</em></h2>
-      <p>Laut der Studie «KMU Digital Pulse 2025» haben nur 36 Prozent der Schweizer KMU eine Website, bei Betrieben mit weniger als zehn Beschäftigten sind es 33 Prozent. Gleichzeitig erwarten 82 Prozent der Bevölkerung, wichtige Informationen über einen Betrieb online zu finden, und 80 Prozent nutzen Google, um Anbieter zu suchen. Wir sorgen dafür, dass man Sie findet, Ihnen vertraut und Sie kontaktiert.</p>
-      <p class="src">Quelle: Studie «KMU Digital Pulse 2025» von localsearch und Hochschule Luzern, <a href="https://www.netzwoche.ch/news/2025-09-02/schweizer-kmus-hinken-digitalen-erwartungen-ihrer-kunden-hinterher" target="_blank" rel="noopener">berichtet bei Netzwoche</a></p>
+      <div class="st-side">
+        <ul class="st-nums">
+          <li><b>36<span>%</span></b><p>der Schweizer KMU haben eine Website. Bei Betrieben mit weniger als zehn Beschäftigten sind es 33 Prozent.</p></li>
+          <li><b>82<span>%</span></b><p>der Bevölkerung erwarten, wichtige Informationen über einen Betrieb online zu finden.</p></li>
+          <li><b>80<span>%</span></b><p>nutzen Google, um Anbieter zu suchen.</p></li>
+        </ul>
+        <p class="st-close">Wir sorgen dafür, dass man Sie findet, Ihnen vertraut und Sie kontaktiert.</p>
+        <p class="src">Quelle: Studie «KMU Digital Pulse 2025» von localsearch und Hochschule Luzern, <a href="https://www.netzwoche.ch/news/2025-09-02/schweizer-kmus-hinken-digitalen-erwartungen-ihrer-kunden-hinterher" target="_blank" rel="noopener">berichtet bei Netzwoche</a></p>
+      </div>
     </div>
   </section>
 
@@ -205,6 +213,11 @@
                 </div>
                 <div class="s-rows"><div><b>Menü</b>Saisonal, mit Preisen</div><div><b>Zeiten</b>Auf einen Blick</div><div><b>Anfahrt</b>Karte und Parkplätze</div></div>
               </div>
+              <div class="ph"><div class="ph-in">
+                <div class="s-nav"><b>Gasthaus am See</b></div>
+                <div class="s-hero"><img src="assets/still-terrasse.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720"><h4>Gastfreundschaft mit Aussicht.</h4><em>Tisch reservieren</em></div>
+                <div class="s-rows"><div><b>Menü</b>Saisonal</div><div><b>Zeiten</b>Heute offen</div></div>
+              </div></div>
             </div>
             <span class="lx-lab">Beispiel</span>
           </div>
@@ -451,6 +464,7 @@
         <div><span class="eyebrow">Preise</span><h2>Zuerst sehen, dann entscheiden.</h2></div>
         <p class="preise-intro">Jeder Betrieb ist anders. Eine einfache Website gibt es ab CHF 1'249<span data-promo>, im Startangebot bis <span data-promo-end>31. Januar 2027</span> mit 20 % Rabatt ab CHF 999</span>. Den genauen Preis legen wir in einer ehrlichen Offerte fest, nachdem wir Ihr Projekt kennen – und der erste Entwurf ist immer kostenlos.</p>
       </div>
+      <p class="promo-band" data-promo><b>Startangebot</b><span>20 % auf alle Website-Pakete, wenn Sie die Offerte bis <span data-promo-end>31. Januar 2027</span> annehmen.</span></p>
       <div class="preis-cards">
         <div class="pc">
           <h3>Basis</h3><p class="for">Für kleine Betriebe und Vereine</p>
@@ -819,9 +833,9 @@ if(!still){const demo=["auftritt","google","anfragen"];let n=0,tm;
  const io=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(tm);if(e.isIntersecting&&!touched){tm=setInterval(()=>{if(touched||n>=demo.length){clearInterval(tm);return;}demoOn=true;sel.add(demo[n]);flash(demo[n]);n++;render();},1600);}}),{threshold:.45});io.observe(sec);}
 })();
 </script>
-<script src="assets/entwurf.js?v=20261205" defer></script>
-<script src="assets/kurve.js?v=20261205" defer></script>
-<script src="assets/flug.js?v=20261205" defer></script>
-<script src="assets/drehteller.js?v=20261205" defer></script>
+<script src="assets/entwurf.js?v=20261205d" defer></script>
+<script src="assets/kurve.js?v=20261205d" defer></script>
+<script src="assets/flug.js?v=20261205d" defer></script>
+<script src="assets/drehteller.js?v=20261205d" defer></script>
 </body>
 </html>

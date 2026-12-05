@@ -96,3 +96,8 @@
 /* Handy: Kapitel enden über dem WhatsApp-Knopf und über dem Bildnachweis, bei voller Textbreite (05.12.) */
 @media (max-width:720px),(orientation:portrait){.vf-chs{bottom:max(calc(14px + var(--osdH,36px) + 16px),88px)!important}}
 @media (max-height:460px){.vf-chs{bottom:14px!important;right:84px!important;width:auto!important}}
+/* Handy quer: Kapiteltext links, Handy-Modell rechts (05.12. abends) */
+.vf-side .vf-chs{right:48%!important;width:auto!important}
+.vf-tight .vf-ch:not(.vf-first) p{display:none}
+.vf-tight .vf-ch:not(.vf-first) h2{font-size:clamp(20px,6.4vw,26px);margin-bottom:.5rem}
+@media (max-height:560px){.vf-ex{display:none!important}}

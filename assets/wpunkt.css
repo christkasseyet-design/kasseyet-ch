@@ -113,3 +113,11 @@
 .wp-stage.s3 .wp-rows div,.wp-stage.s4 .wp-rows div{opacity:1;transform:none}
 .wp-stage.s3 .wp-rows div:nth-child(1){transition-delay:.3s}.wp-stage.s3 .wp-rows div:nth-child(2){transition-delay:.4s}.wp-stage.s3 .wp-rows div:nth-child(3){transition-delay:.5s}
 @media (prefers-reduced-motion:reduce){.wp-photo,.wp-hd b,.wp-hd u,.wp-rows div,.wp-nav > span > span{transition:none!important}}
+/* Ladezeit und Robustheit (05.12.): das Luftbild ist von Anfang an gezeichnet und liegt unter einem dunklen Vorhang.
+   So zählt es früh als geladen, und ohne JavaScript steht einfach das fertige Schlussbild. */
+.wp-photo{opacity:1!important;z-index:0}
+.wp-cover{position:absolute;inset:0;z-index:1;background:#071E22;pointer-events:none;transition:opacity .5s ease}
+.wp-stage.s2 .wp-cover,.wp-stage.s3 .wp-cover,.wp-stage.s4 .wp-cover{opacity:0}
+.wp-gl,.wp-scan{z-index:1}
+.wp-vis.static *,.wp-vis.static .wp-stage{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.wp-cover{transition:none!important}}
