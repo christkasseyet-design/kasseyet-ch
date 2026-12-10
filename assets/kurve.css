@@ -301,7 +301,7 @@ footer.k-hill{position:relative;--hc:var(--petrol-d);--hs:var(--hill-a)}
 @media (min-width:981px){#preise .pc .for{min-height:calc(2 * 1.45em);margin-bottom:1.25rem}}
 #preise .pc .btn{margin-top:0}
 #preise .pc .pc-care small{margin-top:.2rem}
-#preise .pc .pc-care .nb{white-space:nowrap}
+#preise .pc .pc-care .nb,#preise .preis-fuss .nb{white-space:nowrap}
 /* Fussnote: ein Absatz je Spalte, die Spalten liegen genau unter den Karten (gleiche Breite, gleicher Abstand) */
 #preise .preis-fuss{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--line);max-width:none;font-size:.9rem;line-height:1.55}
 #preise .preis-fuss p{margin:0;max-width:52ch}
