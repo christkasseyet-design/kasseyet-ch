@@ -777,7 +777,7 @@ form.addEventListener("submit",e=>{
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
   fetch(FORM_URL,{method:"POST",body:data,signal:ctrl.signal})
     .then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json();})
-    .then(j=>{if(!j||j.ok!==true)throw new Error("not ok");res.hidden=true;sent.hidden=false;form.reset();document.getElementById("sentTitle").focus();})
+    .then(j=>{if(!j||j.ok!==true)throw new Error("not ok");res.hidden=true;sent.hidden=false;form.reset();document.getElementById("sentTitle").focus();setTimeout(()=>location.assign("/danke"),400);})
     .catch(()=>{
       document.getElementById("resultTitle").textContent="Das Senden hat nicht geklappt.";
       document.getElementById("resultText").textContent="Damit Ihre Anfrage nicht verloren geht: Klicken Sie auf «Im E-Mail-Programm öffnen» oder kopieren Sie den Text und senden Sie ihn an info@kasseyet.ch.";
