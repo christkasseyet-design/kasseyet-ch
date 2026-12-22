@@ -62,6 +62,19 @@ const KW=[
  [/metall|mechanik|maschinen|cnc|stahl/i,"industrie",{}]
 ];
 
+/* Nachtrag 22.12.2026: Namen, die KW nicht oder falsch zuordnete. In JavaScript greift \b nicht nach é und Umlauten
+   («Café Central» galt darum als Handwerk), und «Beck» ist oft nur ein Familienname. */
+const wie=k=>KW.find(e=>e[2].kick===k),MEHR=[
+ [/patisserie|pasticceria/i,wie("Bäckerei")],
+ [/verputz/i,wie("Malerei")],[/zimmermann|küchenbau/i,wie("Schreinerei")],[/lüftung/i,wie("Sanitär & Heizung")],
+ [/\bhair/i,wie("Coiffeur & Beauty")],[/arzt|podolog/i,wie("Praxis")],
+ [/caf(é|e)(?![a-zà-ÿ])|cafeteria|tea-?room|rösterei|trattoria|imbiss|take-?away|(sport|wein|cocktail|snack)bar/i,[0,"gastro",{}]],
+ [/schlosserei/i,[0,"industrie",{}]],
+ [/dachdeck|bedachung|dachbau|flachdach|abdichtung|platten|bodenbel|bodenleg|parkett|fliesen|\bbau\b|bauunternehm|renovation|umbau|sanierung/i,[0,"bau",{}]]
+];
+const finde=n=>KW.find(k=>k[0].test(n))||(MEHR.find(m=>m[0].test(n))||[])[1];
+const treffer=n=>finde(n.replace(/\bbeck\b|autobahn/ig," "))||(/\bbeck\b/i.test(n)?wie("Bäckerei"):null);
+
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function add(p,...c){c.forEach(x=>x&&p.appendChild(x));return p;}
 
@@ -71,8 +84,9 @@ function state(){
  const name=(document.getElementById("bk-firma").value||"").trim().slice(0,60)||"Ihr Betrieb";
  const adr=((document.getElementById("bk-adresse")||{}).value||"").trim().slice(0,120);
  let b=chip?chip.dataset.b:"bau",P=Object.assign({},BR[b]||BR.andere);
- const hit=KW.find(k=>k[0].test(name));
+ const hit=treffer(name),getippt=!!document.getElementById("bk-firma").value.trim();
  if(hit&&(!chipTouched||hit[1]===b)){b=hit[1];P=Object.assign({},BR[b],hit[2]);}
+ else if(getippt&&!hit&&!chipTouched){b="andere";P=Object.assign({},BR.andere);} /* nicht erkannt: neutral statt Handwerk */
  return {b,P,goals,name,adr};
 }
 
