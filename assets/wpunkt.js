@@ -3,6 +3,7 @@
    Datensparen oder kein WebGL: sofort das ruhige Schlussbild. Alle Texte der Seite sind normales HTML. */
 (()=>{
 "use strict";
+const T=s=>(window.KS_T&&window.KS_T[s])||s;
 const vis=document.querySelector(".wp-vis"),stage=vis&&vis.querySelector(".wp-stage");if(!stage)return;
 const cv=stage.querySelector(".wp-gl"),photo=stage.querySelector(".wp-photo"),again=vis.querySelector(".wp-again");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -50,7 +51,7 @@ function build(){
     C[n*3]=px[q]/255;C[n*3+1]=px[q+1]/255;C[n*3+2]=px[q+2]/255;S[n]=Math.random();}
   [["aT",T,2],["aR",R,2],["aC",C,3],["aS",S,1]].forEach(([nm,arr,sz])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,nm);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0);});
   gl.uniform1f(U.Size,(W/cols)*1.35);
-  const st=vis.querySelector(".wp-steps li");if(st)st.textContent=N.toLocaleString("de-CH")+" Punkte";
+  const st=vis.querySelector(".wp-steps li");if(st)st.textContent=N.toLocaleString("de-CH")+T(" Punkte");
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
   return true;
 }

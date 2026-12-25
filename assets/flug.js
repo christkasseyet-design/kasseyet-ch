@@ -4,6 +4,7 @@
    So ruckelt der Film auch auf schwachen Handys nicht, und der Speicher bleibt klein. */
 (()=>{
 "use strict";
+const AS=new URL(".",document.currentScript.src).href;
 const box=document.getElementById("arenaflug");if(!box)return;
 const stage=box.querySelector(".af-stage"),cv=box.querySelector(".af-cv"),ctx=cv.getContext("2d",{alpha:false}),chs=[...box.querySelectorAll(".af-ch")];
 const N=120,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,10 +14,10 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{const t=clamp((x-a)/
 const BM=typeof createImageBitmap==="function";
 const blobs={d:[],m:[]},imgs={d:[],m:[]},started={};
 const cache=new Map(),pending=new Set();             // entpackte Bilder rund um die aktuelle Stelle
-let set=null,W=0,H=0,dpr=1,cur=0,tgt=0,raf=0,prevT=0,active=-1,near=false,inView=false,lastIm=null,lastNo=1e9,lastBlink="",want=1,dir=1;
+let set=null,W=0,H=0,dpr=1,cur=0,tgt=0,raf=0,prevT=0,active=-1,near=false,inView=false,lastIm=null,lastNo=1e9,lastF="",lastIm2=null,want=1,dir=1;
 const AHEAD=14,BEHIND=6,KEEP=26;
 const pick=()=>(stage.clientWidth<720||stage.clientHeight>stage.clientWidth*1.1)?"m":"d";
-const src=(s,i)=>"assets/arena-frames/"+s+"/"+String(i).padStart(4,"0")+".webp";
+const src=(s,i)=>AS+"arena-frames/"+s+"/"+String(i).padStart(4,"0")+".webp";
 function order(){const o=[],seen=new Set();for(const st of [8,4,2,1])for(let i=1;i<=N;i+=st){if(lite&&i%2===0)continue;if(!seen.has(i)){seen.add(i);o.push(i);}}return o;}
 
 /* Laden: Reihenfolge jedes 8., 4., 2., dann jedes Bild, höchstens 6 gleichzeitig */
@@ -51,11 +52,10 @@ function draw(){
   const no=lo+Math.round(k*(hi-lo));if(no!==want){dir=no>want?1:-1;want=no;warm();}
   const [im,at]=frame(no,lo,hi);
   /* nur zeichnen, wenn sich das Bild wirklich ändert */
-  if(im!==lastIm||!im){lastIm=im;lastNo=at;
-    if(im){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(W/iw,H/ih),w=Math.ceil(iw*s),h=Math.ceil(ih*s);ctx.drawImage(im,Math.floor((W-w)/2),Math.floor((H-h)/2),w,h);cv.classList.add("ready");}
+  const f=!reduce&&seg<2?ss(.86,1,k):0,im2=f>0?frame(CH[seg+1][0],CH[seg+1][0],CH[seg+1][1])[0]:null,fx=im2?f.toFixed(3):"0";
+  if(im!==lastIm||!im||fx!==lastF||im2!==lastIm2){lastIm=im;lastNo=at;lastF=fx;lastIm2=im2;const mal=(im,al)=>{const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(W/iw,H/ih),w=Math.ceil(iw*s),h=Math.ceil(ih*s);ctx.globalAlpha=al;ctx.drawImage(im,Math.floor((W-w)/2),Math.floor((H-h)/2),w,h);ctx.globalAlpha=1;};
+    if(im){mal(im,1);if(im2)mal(im2,+fx);cv.classList.add("ready");}
     else{ctx.fillStyle="#071E22";ctx.fillRect(0,0,W,H);}}
-  let blink=0;if(!reduce){if(seg<2)blink=Math.max(blink,ss(.9,1,k));if(seg>0)blink=Math.max(blink,1-ss(0,.1,k));}
-  const bs=blink.toFixed(3);if(bs!==lastBlink){lastBlink=bs;stage.style.setProperty("--blink",bs);}
   if(seg!==active){active=seg;chs.forEach((c,j)=>c.classList.toggle("on",j===seg));}
 }
 function tick(t){raf=0;const dt=prevT?Math.min(64,t-prevT):16.7;prevT=t;cur+=(tgt-cur)*(reduce?1:1-Math.pow(.84,dt/16.7));if(Math.abs(tgt-cur)<.0002)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(tick);else prevT=0;}
@@ -64,7 +64,7 @@ function progress(){const r=box.getBoundingClientRect(),total=r.height-stage.cli
 function size(){const ns=pick();if(ns!==set){set=ns;for(const b of cache.values())b.close&&b.close();cache.clear();load(set);}
   /* Handy: Zeichenfläche etwa in Bildgrösse (die Filmbilder sind 540 px breit), PC bis doppelte Dichte */
   dpr=Math.min(devicePixelRatio||1,set==="m"?1.25:2);W=cv.width=Math.round(stage.clientWidth*dpr);H=cv.height=Math.round(stage.clientHeight*dpr);
-  lastIm=null;lastBlink="";tgt=cur=progress();draw();}
+  lastIm=null;tgt=cur=progress();draw();}
 new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near=true;load(set||pick());warm();kick();}},{rootMargin:"150% 0px"}).observe(box);
 new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);if(inView){tgt=progress();lastIm=null;kick();}}).observe(box);
 new ResizeObserver(()=>size()).observe(stage);

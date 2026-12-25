@@ -1,0 +1,94 @@
+/* Korall, die dritte Farbe (22.12.2026). Herkunft: Lichtband an der Dachkante im Barfussbar-Film (gemessen #D2968B,
+   Farbton 31), zugleich die Gegenfarbe zum Petrol (Farbton 210). Regel: Gold = klicken. Korall = hier bist du, das ist neu.
+   Nie für Fliesstext und nie als einziges Zeichen (bei Rot-Grün-Schwäche liegt Korall nahe bei Gold). */
+:root{--korall:#F1735F;--korall-d:#D0513F}
+/* 1 Wo bin ich? Marke im Menü, gleitet beim Scrollen von Punkt zu Punkt */
+.mk{display:none}
+@media (min-width:901px){
+ .top .menu{position:relative}
+ .mk{display:block;position:absolute;left:0;top:calc(50% + 15px);width:22px;height:3px;margin:0;border-radius:3px;background:var(--korall);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+ .top.solid .mk{background:var(--korall-d)}
+ .mk.da{opacity:1}
+}
+@media (max-width:900px){#menu>a{position:relative}#menu>a[aria-current]:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;width:28px;height:3px;border-radius:3px;background:var(--korall)}}
+@media (prefers-reduced-motion:reduce){.mk{transition:opacity .2s}}
+.film-f{position:absolute;left:0;right:0;bottom:0;height:4px;margin:0;z-index:6;background:var(--korall);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;transition:opacity .4s} /* Lichtband: so weit ist der Flug */
+.tl.k-on li.k-pass:not(:has(~ li.k-pass))::before{background:var(--korall-d);box-shadow:0 0 0 5px rgba(208,81,63,.16)} /* Ablauf: aktueller Schritt */
+/* 2 Das ist neu: Startangebot und neue Anfrage */
+.promo-pill b{background:var(--korall);color:#0B2A2F} /* Korall fürs Startangebot nur einmal, im Einstieg; das Band bei den Preisen bleibt Gold */
+.promo-band[data-promo] b{padding:.42rem 1rem;font-size:.92rem}
+.ill-app .nt i:not(.g):not(.b){background:var(--korall-d)}
+/* 3 Offene Frage */
+.faq details[open] summary::after{color:var(--korall-d)}
+
+/* --- 22.12.2026 abends: mehr Korall und Bewegung im obersten Bildschirm, ruhigere Preise, WhatsApp in den Hausfarben --- */
+/* 4 Heldenfilm: Korallring am Pausenknopf zeigt, wie weit der Film gelaufen ist */
+.vctl{overflow:visible}
+.vctl .vr{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none}
+.vctl .vr circle{fill:none;stroke:var(--korall);stroke-width:2.5;stroke-linecap:round}
+/* 6 Lebendige Handybilder im Drehteller */
+.dt-scr video.dt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.dt-scr video.dt-v.an{opacity:1}
+.dt-scr img,.dt-scr video.dt-v{object-position:var(--op,50% 50%)} /* Bildausschnitt je Handy, Bild und Film gleich */
+.v-d .dt-scr video.dt-v{height:57%}
+/* 7 WhatsApp-Knopf in Petrol mit feinem Goldrand statt grellem Grün */
+.wa-fab{background:#0B353B!important;box-shadow:inset 0 0 0 1.5px #C9A45A,0 6px 18px rgba(4,20,23,.35)!important}
+.wa-fab svg{fill:#F4EFE4}
+/* 8 Preise: das Kleingedruckte klappt auf, die drei Karten stehen für sich */
+.pf-d{margin:2.2rem 0 0;border-top:1px solid var(--line)}
+.pf-d>summary{list-style:none;display:flex;align-items:center;gap:.7rem;min-height:52px;cursor:pointer;font:600 1rem/1.3 "Hanken Grotesk",sans-serif;color:var(--petrol)}
+.pf-d>summary::-webkit-details-marker{display:none}
+.pf-d>summary::after{content:"+";font:400 1.5rem/1 "Hanken Grotesk",sans-serif;color:var(--gold-t);margin-left:auto}
+.pf-d[open]>summary::after{content:"–";color:var(--korall-d)}
+.pf-d>summary:focus-visible{outline:2px solid var(--petrol);outline-offset:3px;border-radius:6px}
+#preise .pf-d .preis-fuss{margin:.4rem 0 0;padding-top:0;border-top:0}
+/* 9 Einstieg: ruhiger Schatten hinter dem Text, damit die Überschrift in jeder Filmsekunde gut lesbar ist */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,26,30,.78) 0,rgba(6,26,30,.62) 36%,rgba(6,26,30,0) 70%)}
+@media (max-width:900px){.hero::before{background:linear-gradient(180deg,rgba(6,26,30,.62) 0,rgba(6,26,30,.54) 62%,rgba(6,26,30,0) 100%)}}
+
+/* 12 Team: beide Karten gleich gross und gleich hoch (Christ, 22.12.2026, 17:50) */
+/* kleine Laptops: Porträt oben in voller Breite statt schmal und angeschnitten */
+@media (min-width:1001px) and (max-width:1199px){
+ .team-sec .person{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .team-sec .person .portrait-img{aspect-ratio:1/1;height:auto;min-height:0;width:calc(100% - 28px);margin:14px 14px 0;object-position:50% 8%;align-self:start}
+}
+/* Kopfzeile 901–1180 px: das Menü bekommt Luft zum Logo */
+@media (min-width:901px) and (max-width:1180px){
+ .top .menu{gap:clamp(.55rem,1.25vw,1.05rem);margin-left:1.4rem}
+ .top .menu>a:not(.btn):not(.menu-tel){font-size:clamp(.86rem,1.32vw,.95rem)}
+ .top .menu .btn{padding:.62rem .95rem;font-size:.9rem}
+ .top .menu .menu-tel{width:40px}
+}
+
+/* Drohnenprojekte als zwei Projektporträts: Film gross, daneben Ort, Flug und Eignung */
+.pj{display:grid;gap:clamp(3rem,6vw,5rem);margin-top:clamp(2.6rem,5vw,4.2rem)}
+.pj-z{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.6rem);align-items:center;margin:0}
+.pj-u{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.pj-u .pj-film{order:2}
+.pj-film{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0b2226;box-shadow:0 36px 70px -44px rgba(4,20,23,.65)}
+.pj-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-film .vctl-case{top:auto;left:16px;right:auto;bottom:16px;background:rgba(8,32,36,.62)}
+.pj .tag{display:block;margin:0 0 .5rem;font:italic 500 1.05rem/1.3 Newsreader,Georgia,serif;color:var(--gold-t)}
+.pj h3{margin:0;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.12;text-wrap:balance}
+.pj dl{margin:1.3rem 0 0}
+.pj dl>div{display:grid;grid-template-columns:5.4rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.pj dl>div:last-child{border-bottom:1px solid var(--line)}
+.pj dt{font-weight:600;color:var(--petrol)}
+.pj dd{margin:0;color:var(--muted)}
+@media (max-width:860px){.pj-z,.pj-u{grid-template-columns:1fr;gap:1.3rem}.pj-u .pj-film{order:0}}
+@media (max-width:480px){.pj dl>div{grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem}}
+
+/* Solange die Entwürfe-Bühne im Bild ist, tritt der WhatsApp-Knopf zurück (er verdeckte das Handy und den Text) */
+.wa-fab{transition:opacity .3s ease,transform .3s ease,visibility 0s}
+.ek-nah .wa-fab{opacity:0;transform:translateY(10px);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+
+/* Weniger Scrollweg (Gemini, 22.12.2026): Hallenflug und Drehteller laufen gleich weit, brauchen aber etwa ein Fünftel weniger Weg.
+   So bleibt die Seite trotz neuem Abschnitt «Entwürfe» nicht länger als vorher. */
+@media (prefers-reduced-motion:no-preference){
+ .af{height:270vh}
+ .dt-track{height:300vh}
+ @media (max-width:760px){.dt-track{height:265vh}}
+}
+
+/* WhatsApp-Knopf erscheint am Handy erst nach dem ersten Scrollen: der erste Bildschirm bleibt ruhig */
+@media (max-width:700px){.top:not(.solid)~.wa-fab{opacity:0;transform:translateY(10px);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}}

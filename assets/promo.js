@@ -18,11 +18,11 @@
   }
   var label = "";
   try {
-    label = new Intl.DateTimeFormat("de-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" })
+    label = new Intl.DateTimeFormat({ fr: "fr-CH", it: "it-CH", en: "en-GB" }[(document.documentElement.lang || "de").slice(0, 2)] || "de-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" })
       .format(new Date(P.end + "T12:00:00+01:00"));
   } catch (e) {}
   /* Datum beisammen halten: "31. Januar 2027" soll nie mitten im Datum umbrechen */
-  label = label.replace(/(\d)\. /, "$1.\u00A0").replace(/ (\d{4})$/, "\u00A0$1");
+  label = label.replace(/ /g, "\u00A0");
   P.label = label;
   window.PROMO = P;
   function apply() {

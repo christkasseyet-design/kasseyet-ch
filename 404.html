@@ -8,9 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-400.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/neu.css">
-<link rel="stylesheet" href="/assets/klar.css?v=20261205d">
+<style>@font-face{font-family:"News A";src:local("Georgia");size-adjust:103.53%;ascent-override:71.00%;descent-override:25.60%;line-gap-override:0.00%}@font-face{font-family:"News A";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:95.18%;ascent-override:77.22%;descent-override:27.84%;line-gap-override:0.00%}@font-face{font-family:"News B";src:local("Noto Serif"),local("NotoSerif"),local("NotoSerif-Regular");size-adjust:95.64%;ascent-override:76.85%;descent-override:27.71%;line-gap-override:0.00%}@font-face{font-family:"News C";src:local("Times New Roman"),local("Liberation Serif");size-adjust:113.62%;ascent-override:64.69%;descent-override:23.32%;line-gap-override:0.00%}@font-face{font-family:"Hank A";src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.71%;ascent-override:99.29%;descent-override:30.09%;line-gap-override:0.00%}@font-face{font-family:"Hank B";src:local("Roboto"),local("Roboto-Regular");size-adjust:101.20%;ascent-override:98.81%;descent-override:29.94%;line-gap-override:0.00%}</style>
+<link rel="stylesheet" href="/assets/stil-bf456575.css">
 <meta name="theme-color" content="#0B353B">
 <style>.top::before{display:none}.top:not(.solid) .menu a,.top:not(.solid) .top-tel{text-shadow:none}
 html{background:var(--petrol-d)}body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--petrol-d)}
@@ -58,6 +57,9 @@ html{background:var(--petrol-d)}body{min-height:100vh;min-height:100svh;display:
 }
 @media (max-width:899px) and (max-height:520px){.e404 .plate{display:none}.e404 .eyebrow{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal}.e404 h1{margin-top:1rem}}
 </style>
+<script>(function(){try{var h=document.documentElement,c=(h.lang||"de").slice(0,2),L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(function(l){return String(l).slice(0,2).toLowerCase()}),w=L.filter(function(l){return /^(de|fr|it|en)$/.test(l)})[0];if(w&&w!==c&&!/bot|crawl|spider/i.test(navigator.userAgent)&&!(document.referrer&&document.referrer.indexOf(location.origin+"/")===0))h.classList.add("spr-da")}catch(e){}})();</script>
+<script src="/assets/sprachen.js?v=20261225v" defer></script>
+<script src="/assets/korall.js?v=20261225v" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -65,14 +67,16 @@ html{background:var(--petrol-d)}body{min-height:100vh;min-height:100svh;display:
   <div class="wrap">
     <a class="logo" href="/" aria-label="Kasseyet Studio – zum Anfang"><span class="light"><img src="/assets/logo-light.svg" width="173" height="50" alt="Kasseyet Studio" loading="eager"></span><span class="dark"><img src="/assets/logo-dark.svg" width="173" height="50" alt="Kasseyet Studio" loading="eager"></span></a>
     <nav class="menu" id="menu" aria-label="Hauptmenü">
+      <a href="/schaufenster.html">Schaufenster</a>
       <a href="/#leistungen">Leistungen</a>
       <a href="/#projekte">Drohnenprojekte</a>
-      <a href="/#branchen">Branchen</a>
       <a href="/#team">Über uns</a>
       <a href="/#preise">Preise</a>
+      <span class="spr" role="group" aria-label="Sprache"><a href="/" lang="de" hreflang="de" aria-current="true" aria-label="DE – Deutsch">DE</a><a href="/fr/" lang="fr" hreflang="fr" aria-label="FR – Français">FR</a><a href="/it/" lang="it" hreflang="it" aria-label="IT – Italiano">IT</a><a href="/en/" lang="en" hreflang="en" aria-label="EN – English">EN</a></span>
       <a class="menu-tel" href="tel:+41765710662" aria-label="Anrufen: 076 571 06 62"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><span>076 571 06 62</span></a>
       <a class="btn btn-gold" href="/#kontakt">Kostenloser Entwurf <span class="arrow">→</span></a>
     </nav>
+    <details class="spr-m"><summary aria-label="DE – Sprache wählen">DE</summary><div role="group" aria-label="Sprache"><a href="/" lang="de" hreflang="de" aria-current="true"><b aria-hidden="true">DE</b>Deutsch</a><a href="/fr/" lang="fr" hreflang="fr"><b aria-hidden="true">FR</b>Français</a><a href="/it/" lang="it" hreflang="it"><b aria-hidden="true">IT</b>Italiano</a><a href="/en/" lang="en" hreflang="en"><b aria-hidden="true">EN</b>English</a></div></details>
     <a class="top-tel" href="tel:+41765710662" aria-label="Anrufen: 076 571 06 62"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path id="bpath" d="M3 8h20M3 13h20M3 18h20"/></svg>
@@ -123,6 +127,16 @@ addEventListener("keydown",e=>{if(!document.body.classList.contains("open"))retu
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 matchMedia("(min-width:901px)").addEventListener("change",e=>{if(e.matches)setMenu(false);});
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+</script>
+<script>
+/* Fehlerseite in der Sprache des Pfades (/fr, /it, /en) */
+(function(){var m=location.pathname.match(/\/(fr|it|en)(\/|$)/);if(!m)return;var l=m[1],i={fr:0,it:1,en:2}[l],T={"Zum Inhalt springen":["Aller au contenu","Vai al contenuto","Skip to content"],"Schaufenster":["Vitrine","Vetrina","Showcase"],"Leistungen":["Prestations","Servizi","Services"],"Drohnenprojekte":["Films par drone","Riprese con drone","Drone films"],"Über uns":["À propos","Chi siamo","About us"],"Preise":["Tarifs","Prezzi","Prices"],"Kostenloser Entwurf":["Maquette gratuite","Bozza gratuita","Free draft"],"Fehler 404":["Erreur 404","Errore 404","Error 404"],"Abseits der Route.":["Hors de la route.","Fuori rotta.","Off the route."],"Diese Seite gibt es nicht. Der Link ist vielleicht veraltet, oder es hat sich ein Tippfehler eingeschlichen. Von der Startseite aus finden Sie alles Wichtige.":["Cette page n’existe pas. Le lien est peut-être périmé, ou une faute de frappe s’y est glissée. Depuis la page d’accueil, vous trouvez tout l’essentiel.","Questa pagina non esiste. Forse il link è superato o c’è un errore di battitura. Dalla pagina iniziale trovate tutto l’essenziale.","This page does not exist. The link may be out of date, or there may be a typo. You will find everything important from the home page."],"Zur Startseite":["Vers la page d’accueil","Alla pagina iniziale","To the home page"],"Webdesign":["Création de site web","Siti web","Web design"],"Drohnenaufnahmen":["Prises de vue par drone","Riprese con drone","Drone footage"],"Website für Restaurants":["Site web pour restaurants","Siti web per ristoranti","Websites for restaurants"],"Kontakt":["Contact","Contatti","Contact"],"Websites · gefunden werden · Drohnenfilme":["Sites web · visibilité · films par drone","Siti web · visibilità · riprese con drone","Websites · get found · drone films"],"Winterthur · © 2026":["Winterthour, Suisse · © 2026","Winterthur, Svizzera · © 2026","Winterthur, Switzerland · © 2026"],"Fragen":["Questions","Domande","Questions"],"Konditionen":["Conditions","Condizioni","Terms"],"Impressum":["Mentions légales","Note legali","Legal notice"],"Datenschutz":["Protection des données","Protezione dei dati","Privacy"],"_titel":["Page introuvable – Kasseyet Studio","Pagina non trovata – Kasseyet Studio","Page not found – Kasseyet Studio"]},L={"schaufenster.html":["fr/vitrine.html","it/vetrina.html","en/showcase.html"],"webdesign-winterthur.html":["fr/creation-site-web-winterthour.html","it/siti-web-winterthur.html","en/web-design-winterthur.html"],"drohnenaufnahmen-winterthur.html":["fr/films-drone-winterthour.html","it/riprese-drone-winterthur.html","en/drone-films-winterthur.html"],"website-restaurant.html":["fr/site-web-restaurant.html","it/sito-web-ristorante.html","en/restaurant-website.html"],"konditionen.html":["fr/conditions.html","it/condizioni.html","en/terms.html"]},d=document;
+d.documentElement.lang=l;d.title=T._titel[i];
+var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.parentNode.closest("script,.spr,.spr-m"))continue;var k=n.nodeValue.replace(/\s+/g," ").trim();if(T[k])n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),T[k][i]);}
+d.querySelectorAll('a[href^="/"]').forEach(function(a){if(a.closest(".spr,.spr-m"))return;var h=a.getAttribute("href").slice(1).split("#"),p=h[0];a.setAttribute("href","/"+(L[p]?L[p][i]:l+"/")+(h[1]?"#"+h[1]:""));});
+if(l==="it")d.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.setAttribute("href","mailto:info@kasseyet.ch");a.setAttribute("aria-label","Scrivere un’e-mail a info@kasseyet.ch");var s=a.querySelector("svg"),t=a.querySelector("span");if(s)s.innerHTML='<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.2 6.6l8.8 6.6 8.8-6.6"/>';if(t)t.textContent="info@kasseyet.ch";});
+d.querySelectorAll(".spr a,.spr-m a").forEach(function(a){if(a.lang===l)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});var s=d.querySelector(".spr-m summary");if(s)s.textContent=l.toUpperCase();
+})();
 </script>
 </body>
 </html>

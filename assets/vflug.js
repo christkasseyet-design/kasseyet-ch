@@ -1,5 +1,6 @@
 /* Unterseite Drohnenaufnahmen: Vom Flug zur Website (05.12.) */
 {
+const T=s=>(window.KS_T&&window.KS_T[s])||s,AS=new URL(".",document.currentScript.src).href;
 const N=120,D=document,stage=D.getElementById('vf-stage'),film=D.getElementById('vf-flug'),cv=D.getElementById('vf-cv'),ctx=cv.getContext('2d');
 const dev=D.getElementById('vf-dev'),scr=dev.querySelector('.vf-scr'),lys=[...dev.querySelectorAll('.vf-ly')],mks=lys.map(l=>l.querySelector('.vf-mk'));
 const ex=D.getElementById('vf-ex'),exs=D.getElementById('vf-exs'),labs=[...ex.querySelectorAll('.vf-lab')],chs=[...D.querySelectorAll('.vf-ch')],osd=D.getElementById('vf-osd');
@@ -17,7 +18,7 @@ let set=null,W=0,H=0,dpr=1,cur=0,tgt=0,raf=0,prevT=0,mob=false,scrRect=null,inVi
 const imgs={d:[],m:[]},ok={d:[],m:[]},blobs={d:[],m:[]},got={d:0,m:0},want={d:0,m:0},started={};
 const BM=typeof createImageBitmap==='function',cache=new Map(),pending=new Set();let wantF=1,dirF=1,lastKey='';
 const pick=()=>(stage.clientWidth<720||stage.clientHeight>stage.clientWidth*1.1)?'m':'d';
-const src=(s,i)=>'assets/flug-frames/'+s+'/'+String(i).padStart(4,'0')+'.webp';
+const src=(s,i)=>AS+'flug-frames/'+s+'/'+String(i).padStart(4,'0')+'.webp';
 /* nur jedes zweite Bild (ungerade Nummern), das gerade Nachbarbild zeigt dasselbe */
 const fileOf=i=>i%2?i:i-1;
 function order(){const o=[],seen=new Set();for(const st of [8,4,2])for(let i=1;i<=N;i+=st){if(lite&&(i%4)!==1)continue;if(!seen.has(i)){seen.add(i);o.push(i);}}o.unshift(N-1);return [...new Set(o)];}
@@ -83,7 +84,7 @@ function draw(){
   /* Benachrichtigung */
   put(dev,'--nt',ss(P.back+.01,P.back+.05,p).toFixed(3));
   const done=got[set]>=(want[set]||1);
-  const ot=!done?'Film lädt '+Math.round(100*got[set]/(want[set]||1))+' %':(p<P.b1?'Echte Aufnahme: Barfussbar Zürich, geflogen von Nebo Bürgin':'Luftbild: echte Aufnahme · Website: Beispiel');if(ot!==osd.textContent)osd.textContent=ot;
+  const ot=!done?T('Film lädt ')+Math.round(100*got[set]/(want[set]||1))+' %':T(p<P.b1?'Echte Aufnahme: Barfussbar Zürich, geflogen von Nebo Bürgin':'Luftbild: echte Aufnahme · Website: Beispiel');if(ot!==osd.textContent)osd.textContent=ot;
   if(ok[set][1]||ok[set][N])cv.classList.add('ready');
 }
 function tick(t){raf=0;const dt=prevT?Math.min(64,t-prevT):16.7;prevT=t;cur+=(tgt-cur)*(reduce?1:1-Math.pow(.84,dt/16.7));if(Math.abs(tgt-cur)<.00015)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(tick);else prevT=0;}

@@ -1,0 +1,390 @@
+/* Schaufenster (23.12.2026). Leitidee: ein Haus voller Türen. Jede Szene ist eine farbige Wand mit Boden und einer Tür, durch die man hineinsieht. Beim Scrollen geht man auf die Tür zu:
+   Wand, Boden und Satz wachsen gemeinsam (eine Kamera), dahinter füllt das Bild den Bildschirm. Die nächste Wand kommt ganz normal von unten herein, es gibt nie einen leeren oder dunklen Bildschirm.
+   sz Szene, sz-b Bühne (steht), wa Wand, wa-t Satz, wa-hof Platz der Tür, wa-tor Laibung, wa-b Öffnung mit Bild, wa-licht Licht auf dem Boden, sz-bild was hinter der Tür liegt, ih Ihre Tür, fk kleine Taste */
+@font-face{font-family:"Bar";src:url(fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Bar";src:url(fonts/jost-600.woff2) format("woff2");font-weight:600;font-display:swap}
+html{scroll-padding-top:0}
+:root{--serif:Newsreader,Georgia,serif;--weich:cubic-bezier(.2,.7,.2,1);--rand:max(clamp(1.25rem,5vw,5.6rem),calc(50vw - 820px));
+ --voll:100vh;--voll:100lvh;--sv:100vh;--sv:100svh;
+ --lesen:max(22vh,170px);--lesen:max(22svh,170px);--gang:max(78vh,520px);--gang:max(78svh,520px);--halt:max(30vh,210px);--halt:max(30svh,210px)} /* stehen und lesen, durch die Tür gehen, ansehen */
+.sch{overflow-x:clip}
+.sch section{scroll-margin-top:0}
+.sch h1,.sch h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+
+/* ---------- Kopfzeile über der Backsteinwand: helle Schrift wie auf der Hauptseite ---------- */
+.top{transition:background .3s,box-shadow .3s,transform .42s var(--weich)}
+.top:not(.solid)::before{opacity:0}
+/* ---------- Kopfzeile vor dem hellen Haus: dunkles Logo, dunkle Schrift ---------- */
+/* Der Name steht gross an der Wand, darum zeigt die Kopfzeile dort nur das Zeichen CK; sobald man losfliegt, kommt der Name dazu */
+.top .logo span{transition:clip-path .35s var(--weich)}
+body:not(.open) .top:not(.solid) .logo .dark{clip-path:inset(0 73.5% 0 0)}
+body:not(.open) .top:not(.solid) .logo .dark{display:block}body:not(.open) .top:not(.solid) .logo .light{display:none}
+body:not(.open) .top:not(.solid) :is(.menu>a:not(.btn),.spr a,.burger,.top-tel,.spr-m summary){color:var(--petrol);opacity:1;text-shadow:none}
+body:not(.open) .top:not(.solid) .menu .spr a::after,body:not(.open) .top:not(.solid) .spr-m summary::after{--g:var(--petrol)}
+
+.kopf-weg .top{transform:translateY(-102%)}
+.kopf-weg .top:focus-within{transform:none}
+.js-on .wa-fab{opacity:0;transform:translateY(10px);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.js-on.fab-da .wa-fab{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+
+/* ---------- Die Wand ---------- */
+.sch .sz,.sch .ih{padding:0}
+.sz{position:relative;color:var(--i);background:var(--w)}
+.wa{position:relative;isolation:isolate;z-index:0;min-height:var(--sv);
+ --yb:calc(.885*var(--sv));--hd:min(calc(.77*var(--sv)),calc(.885*var(--sv) - 104px));--wd:min(calc(.69*var(--hd)),33vw);--cx:50%;--lb:14px}
+/* jeder Betrieb hat seine eigene Tür: Bogen (Bar, Konditorei, Kunde), breites Tor (Baustelle, Halle), hohe schlichte Tür (Architektur) */
+.breit{--ra:0px;--hd:min(calc(.62*var(--sv)),calc(.885*var(--sv) - 120px));--wd:min(calc(1.02*var(--hd)),38vw)}
+.hoch{--ra:0px;--wd:min(calc(.62*var(--hd)),30vw)}
+.wa-r{--cx:calc(100% - var(--rand) - var(--wd)*.5 - 3.4vw)}
+.wa-l{--cx:calc(var(--rand) + var(--wd)*.5 + 1vw)}
+.wa::before{content:"";position:absolute;left:-60%;right:-60%;top:var(--yb);bottom:-40%;background:var(--bo)}
+.sz-b{position:relative;overflow:hidden;background:var(--w)}
+.wa-hof{position:absolute;left:calc(var(--cx) - var(--wd)/2);top:calc(var(--yb) - var(--hd));width:var(--wd);height:var(--hd)}
+.wa-tor{position:absolute;inset:0;border-radius:var(--ra,999px) var(--ra,999px) 0 0;overflow:hidden;background:var(--du)}
+.wa-b{position:absolute;inset:9px 7px 0;border-radius:inherit;overflow:hidden;background:var(--du)}
+.wa-r .wa-b{inset:9px var(--lb) 0 0}
+.wa-l .wa-b{inset:9px 0 0 var(--lb)}
+.wa-b img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--op,50%) 50%;display:block}
+.wa-licht{position:absolute;left:-24%;right:-24%;top:100%;height:calc(var(--voll) - .885*var(--sv) + 2px);background:linear-gradient(180deg,var(--li),var(--lj) 92%);clip-path:polygon(16.2% 0,83.8% 0,100% 100%,0 100%)}
+.wa-t{position:absolute;z-index:1;bottom:calc(100% - var(--yb) + clamp(1.6rem,5vh,3.2rem))}
+.wa-r .wa-t{left:var(--rand);right:calc(100% - var(--cx) + var(--wd)/2 + 4.4vw)}
+.wa-l .wa-t{left:calc(var(--cx) + var(--wd)/2 + 5vw);right:var(--rand)}
+.wa-t h2{margin:0;font-size:min(8.1vw,15.4vh,10.4rem);line-height:.94}
+.wa-t p{margin:clamp(1rem,2.6vh,1.7rem) 0 0;max-width:24em;font-size:clamp(1.12rem,1.55vw,1.5rem);line-height:1.44;text-wrap:pretty}
+.wa-t small{display:block;margin-top:clamp(.8rem,1.9vh,1.2rem);max-width:38em;font-size:.95rem;line-height:1.5;text-wrap:pretty}
+.nl-l{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600;color:inherit;text-decoration:none}
+.nl-l .arrow{display:inline-block;flex:none;width:22px;height:14px;font-size:0;background:currentColor;-webkit-mask:var(--k-arrow) center/contain no-repeat;mask:var(--k-arrow) center/contain no-repeat;transition:transform .35s var(--weich)}
+.nl-l:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nl-l:hover .arrow{transform:translate(3px,-2px) rotate(-8deg)}
+.sz :focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+
+/* 1 Einstieg: das Haus der Fenster (in Blender gebaut: Naturstein, Bronze, Wasserbecken). Beim Scrollen fliegt die Drohne auf die Tür zu und hindurch.
+   hf-0 fertiges erstes Bild, hf-live die laufenden Websites in den Fenstern, hf-cv Bildfolge mit durchsichtiger Tür und durchsichtigen Bildschirmen,
+   hf-brett Schrift auf der Wand (steht am Anfang normal da, schau.js zieht sie beim Anflug mit der Wand mit), hf-fuss Hinweis unten am Handy */
+.hf{position:absolute;z-index:2;inset:0;overflow:hidden;color:var(--petrol)}
+.hf-0,.hf-0 img,.hf-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hf-0 img{max-width:none;object-fit:cover;object-position:50% 50%}
+@media (max-aspect-ratio:9/10){.hf-0 img{--S:max(133.334vw,var(--voll));object-position:calc(50% - clamp(0px,(100vw - var(--S))/2 + 0.3523*var(--S) - max(20px,5vw),(.75*var(--S) - 100vw)/2)) 50%}} /* dieselbe Lage wie quadrat() in schau.js, damit beim Laden nichts rückt */
+.hf-cv{visibility:hidden;transform-origin:0 0;pointer-events:none}
+.hf.laeuft .hf-cv,.hf.laeuft .hf-live{visibility:inherit} /* nicht «visible»: sonst bleibt nach einem schnellen Ruck am Mausrad der Türrahmen stehen, obwohl man schon durch ist */
+.hf.laeuft .hf-0{visibility:hidden}
+.hf-live{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0;visibility:hidden}
+.hf-brett{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+.anz,.anz div,.anz img,.anz video{position:absolute}
+.anz{background:#0B0B0B;cursor:pointer;-webkit-tap-highlight-color:transparent} /* die Fenster sind Links: ein Tipp führt direkt in diesen Entwurf */
+.anz:focus-visible{outline:none}
+.anz>div::after{content:"";position:absolute;inset:0;transition:box-shadow .2s ease}
+.anz:focus-visible>div::after{box-shadow:inset 0 0 0 16px #fff,inset 0 0 0 30px #0B353B}
+@media (hover:hover) and (pointer:fine){.anz:hover>div::after{box-shadow:inset 0 0 0 12px rgba(255,255,255,.72)}}
+.anz div{overflow:hidden}
+.anz img,.anz video{inset:0;width:100%;height:100%;object-fit:cover}
+.anz video{visibility:hidden}
+.anz video.sichtbar{visibility:inherit}
+.geht :is(.hf-brett,.hf-live,.hf-cv){will-change:transform}
+.hf-satz{position:absolute;left:var(--rand);width:calc(32.4vw - var(--rand));top:calc(84px + .47*(var(--sv) - 84px));transform:translateY(-50%);font-size:clamp(1rem,1.24vw,1.25rem);line-height:1.45;pointer-events:auto}
+.hf-satz h1{--gr:min(calc((32.4vw - var(--rand))/(var(--bm) + .04)),18.5vh,11rem);margin:0;font-size:var(--gr);line-height:.93;letter-spacing:-.035em;color:var(--petrol)}
+.hf-satz h1 span{display:block;white-space:nowrap}
+.hf-satz h1 small{display:block;margin:0 0 .85rem;font:600 clamp(.95rem,1.18vw,1.15rem)/1.25 "Hanken Grotesk",sans-serif;letter-spacing:0}
+.hf-satz p{margin:clamp(.8rem,2.2vh,1.5rem) 0 0;color:#12363B;font-weight:500;text-wrap:pretty}
+.hf-satz .p2{display:none;margin-top:.5rem;font-size:.9em;font-weight:400}
+.hf-satz .nl-l{margin-top:.35rem}
+.hf-fuss{display:none}
+.bb-ctl.hf-halt{position:absolute;z-index:2;left:var(--rand);top:auto;right:auto;bottom:calc(var(--voll) - var(--sv) + 22px + var(--hin,0px));color:var(--petrol)}
+.spr-da .hf{--hin:48px} /* mit Sprachhinweis steht der erste Bildschirm 48 px tiefer: Taste und Hinweis bleiben trotzdem ganz sichtbar */
+.weg :is(.hf-halt,.hf-fuss){opacity:0;visibility:hidden}
+.hf-halt,.hf-fuss{transition:opacity .25s ease,visibility .25s}
+@media (min-aspect-ratio:9/10) and (min-width:1300px) and (min-height:760px){.hf-satz .p2{display:block}}
+@media (min-aspect-ratio:9/10) and (max-height:600px){.spr-da .hf-satz .nl-l{display:none}} /* solange der Sprachhinweis oben steht, fehlt unten der Platz für die Abkürzung */
+@media (min-aspect-ratio:9/10) and (max-height:650px){.hf-satz .p1 span{display:none}} /* niedrige Fenster: nur, was man tun kann, sonst reicht der Text bis zur Pausentaste */
+@media (min-aspect-ratio:9/10) and (max-height:470px){.hf-satz p{display:none}.hf-satz .nl-l{margin-top:.6rem}
+}
+@media (min-aspect-ratio:9/10) and (max-height:650px){.bb-ctl.hf-halt{left:auto;right:var(--rand);bottom:calc(var(--voll) - var(--sv) + 12px + var(--hin,0px));background:var(--petrol);color:#F7F2E7}} /* niedrige Fenster und Handy quer: unter der Schrift ist kein Platz für die Taste, sie steht rechts unten */
+@media (max-aspect-ratio:9/10){
+ .hf-satz{width:auto;right:var(--rand);top:calc(80px + .8vh);transform:none}
+ .hf-satz h1{--gr:min(20vw,calc((.31*var(--sv) - 118px)/1.86))}
+ .hf-satz h1 small{margin-bottom:.45rem}
+ .hf-satz :is(p,.nl-l){display:none}
+ .hf-fuss{display:block;position:absolute;z-index:1;left:var(--rand);right:var(--rand);bottom:calc(var(--voll) - var(--sv) + 14px + var(--hin,0px));box-sizing:border-box;padding:.75rem 4.6rem .2rem 1.05rem;border-radius:14px;background:rgba(9,40,45,.95);color:#F7F2E7;font-size:1rem;line-height:1.4}
+ .hf-fuss p{margin:0;text-wrap:pretty}
+ .bb-ctl.hf-halt{left:auto;right:calc(var(--rand) + 14px);bottom:calc(var(--voll) - var(--sv) + 14px + var(--fh,88px)/2 - 22px + var(--hin,0px));color:#F7F2E7}
+}
+@media (max-aspect-ratio:9/10) and (max-height:700px){.hf-satz h1{--gr:min(calc((100vw - 2*var(--rand))/(var(--bs) + .3)),4.4rem)}.hf-satz h1 span{display:inline}}
+html:not(.js-on) .hf-brett{visibility:visible}
+html:not(.js-on) .hf-halt{display:none}
+/* ohne Bewegung: das Haus ist ein stehendes Bild */
+html:not(.flug) .sz-bar .sz-b{height:var(--sv);min-height:540px}
+html:not(.flug) .sz-bar .sz-bild{position:absolute;inset:0}
+html:not(.flug) .sz-bar .sz-f{position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;transform-origin:0 0}
+html:not(.flug) .sz-bar :is(.an-site,.fk,.sz-cv,.hf-halt){display:none}
+
+/* ---------- Was hinter der Tür liegt ---------- */
+.sz-f{position:relative;height:var(--sv);max-height:56.5vw;overflow:hidden}
+.sz-f img,.sz-f video,.sz-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.sz-bar .sz-f img,.sz-halle .sz-f img{object-position:50% 50%}
+.sz-f :is(video,canvas){visibility:hidden}
+.sz-f :is(video,canvas).sichtbar{visibility:visible}
+.sch h2:focus{outline:none}
+html:not(.flug) .sz-halle .sz-bild{display:none}
+
+/* ---------- Mit Bewegung: die Bühne steht, während man scrollt ---------- */
+.flug .sz{height:calc(var(--lesen) + var(--gang) + var(--halt) + 2*var(--voll));margin-top:calc(-1*var(--voll));background:none;pointer-events:none}
+.flug .sz-bar{height:calc(max(135vh,980px) + max(120vh,820px) + var(--halt) + 2*var(--voll));height:calc(max(135svh,980px) + max(120svh,820px) + var(--halt) + 2*var(--voll));margin-top:0} /* Anflug, Flug über den See, ansehen */
+.flug .sz-halle{height:calc(var(--lesen) + var(--gang) + max(130vh,900px) + 2*var(--voll));height:calc(var(--lesen) + var(--gang) + max(130svh,900px) + 2*var(--voll))}
+.flug .sz-b{position:sticky;top:0;height:var(--voll);pointer-events:auto}
+.flug .wa{position:absolute;inset:0;min-height:0}
+.flug .sz-bild{position:absolute;z-index:1;inset:0;clip-path:inset(100% 0 0 0)}
+.flug .sz-f{position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;transform-origin:0 0}
+.flug .geht :is(.wa,.sz-f){will-change:transform}
+.wa-t{transform-origin:0 0}.flug .geht .wa-t{will-change:transform,opacity}
+body:has(>.ew) .wa-fab{display:none!important} /* die WhatsApp-Taste wartet, bis das Beispiel ganz zu ist */
+.flug .geht .sz-bild{will-change:clip-path}
+
+/* kleine Taste unten rechts: hält den Film an, der Ring zeigt, wie weit er ist */
+.fk{position:absolute;z-index:6;right:20px;bottom:20px;display:flex;align-items:center;gap:.8rem;padding:5px 5px 5px 18px;border-radius:99px;background:rgba(7,22,29,.9);color:#fff;font-size:.95rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fk-n{padding:13px 18px}
+.fk:not(.fk-n){padding:4px}.fk:not(.fk-n) span{display:none} /* «Entwurf 1 von 5» steht schon auf der Wand davor */
+.flug .fk{bottom:calc(var(--voll) - var(--sv) + 20px);clip-path:inset(0 0 0 100% round 99px);visibility:hidden;transition:clip-path .2s ease,translate .3s ease,visibility 0s linear .2s}
+.flug.fab-da .fk{translate:-70px 0} /* macht dem WhatsApp-Knopf Platz, der beim Hochscrollen kommt */
+.flug .da .fk{clip-path:inset(0 round 99px);visibility:visible;transition:clip-path .5s .35s var(--weich),translate .3s ease,visibility 0s}
+.flug .sp .fk,.flug .sp.da .fk{visibility:visible}
+.bb-ctl{position:relative;display:none;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:background .25s ease}
+.js-on .bb-ctl{display:grid}
+.bb-ctl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--korall) calc(var(--p,0)*360deg),rgba(255,255,255,.34) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.4px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.4px))}
+.bb-ctl:hover{background:rgba(255,255,255,.18)}
+.bb-ctl:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:50%}
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+
+/* die Beispiel-Website der Bar: eigene Schrift, eigene Farben */
+.an-site{position:absolute;z-index:5;inset:0;color:#fff;font-family:"Bar",Futura,"Century Gothic",sans-serif;pointer-events:none}
+.an-site::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,14,34,.74) 0,rgba(38,14,34,.64) 72px,rgba(38,14,34,.26) 134px,rgba(38,14,34,0) 215px),linear-gradient(90deg,rgba(38,14,34,.40) 0,rgba(38,14,34,.26) 34%,rgba(38,14,34,0) 66%),linear-gradient(0deg,rgba(38,14,34,.74) 0,rgba(38,14,34,.48) 30%,rgba(38,14,34,.20) 50%,rgba(38,14,34,0) 66%);opacity:0;transition:opacity .5s ease}
+.da .an-site::before{opacity:1}
+@media (max-height:470px){.an-site::before{background:linear-gradient(180deg,rgba(38,14,34,.76) 0,rgba(38,14,34,.66) 66px,rgba(38,14,34,.46) 130px,rgba(38,14,34,.46) 60%,rgba(38,14,34,.7) 100%)}} /* Handy quer: Titel und Menü liegen dicht übereinander auf dem hellen Himmel */
+.an-site .r{clip-path:inset(0 -40px 100% -40px);transform:translate3d(0,-10px,0);transition:clip-path .18s ease,transform .18s ease}
+.da .an-site .r{clip-path:inset(-14px -40px -18px -40px);transform:none;transition:clip-path .6s var(--weich),transform .6s var(--weich)}
+.da .as-text div.r{transition-delay:.1s}
+.as-nav{position:relative;display:flex;align-items:center;gap:clamp(1.4rem,2.6vw,2.6rem);padding:26px clamp(1.5rem,5.6vw,7rem);font-weight:500;font-size:1.08rem}
+.as-nav b{margin-right:auto;font-weight:600;font-size:1.62rem;letter-spacing:.13em;text-transform:uppercase}
+.as-nav em,.as-k{font-style:normal;font-weight:600;border-radius:3px;background:#F4B9A7;color:#2B1220}
+.as-nav em{padding:.72rem 1.25rem}
+.as-text{position:absolute;left:clamp(1.5rem,5.6vw,7rem);right:clamp(1.5rem,5.6vw,7rem);bottom:calc(var(--voll) - var(--sv) + clamp(52px,9.4vh,104px))}
+.as-h{margin:0;max-width:11em;font-weight:500;font-size:clamp(3rem,min(7.3vw,14vh),7.6rem);line-height:.96;letter-spacing:-.03em;text-wrap:balance}
+.as-p{display:inline-block;margin:0 1.6rem 0 0;font-size:1.25rem;line-height:1.4}
+.as-k{display:inline-block;margin-top:1.5rem;padding:1rem 1.6rem;font-size:1.06rem}
+
+/* ---------- 4 Ihr Haus: dieselbe Hauswand wie im Einstieg, jetzt mit dem Namen des Besuchers (24.12.2026) ----------
+   Die Wand ist ein Bild aus Blender (ihr_haus.sh), Tür und Fenster sind durchsichtig. Dahinter liegen das Bild der Branche und die Beispiel-Website, davor das Schild als echter Text.
+   perspective und rotateY stellen die Kamera aus Blender nach. Alle Masse sind Meter an der Wand mal --e; masse.py rechnet sie aus und schreibt sie weiter unten hinein.
+   --gw Breite der Gruppe Tür und Fenster, --sw Breite der ganzen Szene, --bs Bodenstreifen */
+.ih{position:relative;z-index:1;color:var(--i);background:var(--w);overflow:hidden}
+.flug .ih{margin-top:calc(-1*var(--voll))}
+.ih-r{--bs:clamp(84px,17vh,200px);--bs:clamp(84px,17svh,200px);--pt:clamp(5.6rem,12vh,8rem);--gw:min(calc((100vw - 2*var(--rand))*.62 - 100px),calc((var(--sv) - var(--bs) - 84px)*var(--gb)/var(--gh)));--sw:calc(var(--gw)/var(--gb));
+ position:relative;isolation:isolate;box-sizing:border-box;min-height:var(--voll);padding:var(--pt) var(--rand) 2.2rem;
+ display:grid;grid-template-columns:minmax(0,1fr) var(--gw);grid-template-rows:auto auto auto 1fr;column-gap:clamp(2.4rem,4.4vw,5rem);align-items:start}
+.ih-r>:not(.ih-tuer){grid-column:1}
+.ih-kopf h2{margin:0;font-size:min(6vw,12.4vh,6.2rem);line-height:1.01}
+.ih-kopf p{margin:clamp(1rem,2.4vh,1.6rem) 0 0;max-width:27em;font-size:clamp(1.1rem,1.45vw,1.36rem);line-height:1.46;text-wrap:pretty}
+.ih-name{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:end;max-width:39rem;margin-top:clamp(1.3rem,3.2vh,2.2rem)}
+.ih .bk-name{display:block;margin:0;color:inherit;font-weight:600;font-size:1rem}
+.ih .bk-name input{display:block;box-sizing:border-box;width:100%;height:60px;margin:.45rem 0 0;padding:0 1.1rem;border:1.5px solid #6E8488;border-radius:12px;background:#fff;color:#0B2A2F;font:400 1.14rem/1.2 "Hanken Grotesk",sans-serif}
+.ih .bk-name input::placeholder{color:#5B7074;opacity:1}
+.ih .bk-name input:focus{outline:3px solid var(--petrol);outline-offset:1px;border-color:var(--petrol)}
+.ih-name .btn{height:60px;padding:0 1.6rem;font-size:1.06rem;white-space:nowrap}
+.ih-br{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.1rem;align-items:baseline;max-width:39rem;margin-top:1.3rem}
+.ih-br>span{font-weight:600}
+.ih-br .bk-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0}
+.ih .bk-chip{min-height:44px;padding:.5rem .95rem;border:1px solid #7C8C8C;border-radius:99px;background:#EAE3DA;color:#0B353B;font-weight:500}
+.ih .bk-chip:hover{border-color:#0B353B}
+.ih .bk-chip[aria-pressed="true"]{background:#0B353B;border-color:#0B353B;color:#fff}
+.ih.probe .bk-chip[aria-pressed="true"]:not(.zeigt){background:#EAE3DA;border-color:#7C8C8C;color:#0B353B}
+.ih.probe .bk-chip.zeigt{background:#0B353B;border-color:#0B353B;color:#fff}
+.ih-mehr{max-width:46rem;margin-top:.9rem}
+.ih-mehr>summary{list-style:none;display:inline-flex;align-items:center;gap:.7rem;min-height:48px;cursor:pointer;font-weight:600;color:var(--petrol)}
+.ih-mehr>summary::-webkit-details-marker{display:none}
+.ih-mehr>summary::after{content:"+";font:400 1.5rem/1 "Hanken Grotesk",sans-serif;color:var(--gold-t)}
+.ih-mehr[open]>summary::after{content:"–"}
+.ih :is(summary,.bk-chip,.bk-goal):focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.ih-ziele{display:grid;gap:1.3rem;padding:.4rem 0 1.4rem}
+.ih .bk-priv{margin:.7rem 0 0;font-size:.95rem;line-height:1.5;color:#2C4246}
+.ih .bk-goal{min-height:44px;border-color:#7C8C8C;background:#EAE3DA;color:#0B353B}
+.ih .bk-goal::before{border-color:#0F4A53}
+.ih .bk-goal[aria-pressed="true"]{border-color:#0B353B;background:#fff}
+.ih .bk-goal[aria-pressed="true"]::before{background:#0F4A53;box-shadow:inset 0 0 0 3px #fff}
+.ih .bk-result{border:0;background:#0B353B;color:#fff} /* Preiskarte dunkel wie auf der Hauptseite: ihre Schrift ist weiss und gold */
+.ih .bk-result :is(li,.bk-extra,.nh-mehr){color:#fff}
+.ih .bk-flash{display:none}
+.ih .nh-mehr{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--petrol);text-underline-offset:5px}
+.ih-tuer{grid-column:2;grid-row:1/5;position:relative;z-index:-1;align-self:start;height:calc(var(--gh)*var(--sw));margin-top:calc(var(--sv) - var(--bs) - var(--gh)*var(--sw) - var(--pt))}
+.hs{position:absolute;left:calc(-1*var(--gl)*var(--sw));top:calc(100% - var(--gy)*var(--sw));width:var(--sw);height:var(--bh);perspective:var(--bf);perspective-origin:var(--bx);transform-origin:calc(var(--tl) + var(--tb)*.5) calc(var(--tt) + var(--th)*.5);transition:transform .95s cubic-bezier(.6,0,.18,1)}
+.ew-open .hs{transform:scale(1.32)}
+.hs::before{content:"";position:absolute;left:-200vw;right:-200vw;top:calc(var(--gy)*var(--sw));height:300vh;background:var(--bo)}
+.hs-haus{position:absolute;z-index:2;inset:0;pointer-events:none}
+.hs-haus{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 94%,transparent 100%)}
+.hs-haus img{display:block;width:100%;height:100%}
+/*ihr-haus-vorschau*/.hs-haus{background:url(data:image/webp;base64,UklGRv4EAABXRUJQVlA4WAoAAAAQAAAAKwEAmAAAQUxQSKMAAAARb6CgbSQUvwBmiIiAJY6qXv1JhNta29YkuMs3An+N/wtgI2QAvKf6K3rvfATCAj5BPjbIvw3u/kX0fwIk+Z/8T+dcj/dsHDy7ZWHlhKlb5jlF/OZsEBGN+6HO2XYAgNr94FT2zt8PNvLfqweA8d49AKEkz6mVqmiMxtpiqaO8oUfpisZ4oi2XaMjbfZS78NkSBMZzaqUqGqP5/TBd6ijJ/5/NAFZQOCA0BAAAECIAnQEqLAGZAD8BgLpWKyg/raKTOePwIAlnbr3vwIBcNdWYVvXXBk6FRyN6AJHAA7yANU6PViqkdL1yQdRBTZBQWSYJKVljMdHlXJmggMzm99JVsVEAnmeWeSZM1R1NgF4bp2veaipJYyZrGScCIqrx0KWd/Ne4NuO/ZMaJC7ctWxpQEqi855YWsCjelk6l2qXiOo3LmnpfhCq9Xlg4lDYIhF/VEjeTnTWHEwlhm/jd24PQ4GAooKkCeOGueR5EMckM3H2QCs3E9vg850cCHTiC+rvuokp0DMHoRMmjbyPS6juOM/Tk7WX49ppqN41uOboUAWT5ckTY7+D3toviyl3CBg5HKShbA8OTDLxOpBBuaPVcIu9PnQAA/r8dXqurWkvjJ0QBJRNXKGgS05Y4PxfJngtRMFedNFpN1zpyhSszlYVXp3wyzjLiBiwBYgIMHCTwSAzELmYu+GbjpEMHVzqrgn8dgg+Zq+Rbhy3DTaZDA1ii+3I7boAtUOnmjmqAMUZOBBlItvDbGQ0f/xX7kWKastmWQfrzvd5cBT+dJtYW3Cyxat3rlGXqpLFnjWw4NNOXRSn1O+ruuHsLh+wTRdqXJy1s687NSPb03PE/E7GmEn604ILTfJMtKSnQVujiNmjTp5TbkcrzjLQ/tHvjWIzsEnv1Pt31qUbwc/NHqdpceuKyx6uuXbwE2BVxAj/+t/S9woIoOKpmsP35xuiZuZrRuoxhAN3lEqjCBtzbzKWXhMAIrMQbFTpXPOyQebqfix8N/SE9wyNKBkaxl33ol7wxZzdV+xMwGGvYFbYp47Ku/wv/uw99503rBywRzNbYiEVQAeRGZPo/X/Uanym7jKxUEZlN2IrvmX+Uoe3iQY9j6r3J0NQLGeE6WCggId3GPrjJq3wZtOnAocfgNIAAH2hiqfVZWOH8NhX1SEc816tSNicbNt6yERTN+w8Om01Hs2AIlECUXo1k5eqQSPcTrl6Kcrxj0sFEJj/0aBWJGDR6Rd9EqA3X4u1H2uPECchpIpt4wCyk1bNtHq2ZajH1Y81UuBpqWO3iL/IRjTD8AdDtXiv6YWxA6jdSTJXKNzaccyMYk3dMPftswXBVAgLW8Cm61LF3lSBWybbpkTh04MD0NvnXYb0/VTS5z4nFqzOJSkC4gXT7th2/CWJOrYY6wH5pmarkP43tFAPF5f1ICn8qAILxsMKr+oLSA3zk8EZKor/YS2sutLupvibblOzNQkOr00ewDsi8Bl8d7pAX0sYKq2pMneXC7V8aBD4CYhuhwjBP/kxVdWFxHKSwUQ/YCiPU0o9cLxCBrMP7TaLM4jjMk4hJTG6NZS6mfYMJQ8vcj/xqPmkV0EsXtpMmCpTo9B5AuTPUgjY1XsDkUdlcbGI+XUEzFEa9jOt99QSguW1ABmo8axa4b77VLwu9+y7ndS3gAAA=) 0 0/100% 100% no-repeat}@media (max-width:999px) and (max-aspect-ratio:1/1),(max-width:999px) and (min-height:601px){.hs-haus{background-image:url(data:image/webp;base64,UklGRuoDAABXRUJQVlA4WAoAAAAQAAAA0QAApQAAQUxQSJ0AAAARb6CgbRsWF8LdiYiAM0v2k54NbrP9UxO0895ZISNwjHCMYBM4tVubEXApSUtHNuAyDQ6xKvf7R/R/Agwp1O1yddYAHRBmF/Y9TCSJCoBCRUYcFWqgPyAVy5Uwj8CjL56sYyFzFLSOTuUhvy+xx8rzAnAxD0/j9UqZv8pImFbP9/bNtFLSf25O5JVEkihfMK/pgFQsV6QBVx0wPGUCAFZQOCAmAwAAUBsAnQEq0gCmAD8BgLdVKz+rqKW1WVPwIAlnbrvJjjZSg58eyYMhKEEdAuQnOXCfG+yo9aezHYfU4FJzH/pwQXWDnWa15Qli4bxwIpWA9/fkS8Ns4d8mDWO8ttXNcznfd4oQAUvDCRfCfxS+AgYlt1PXoantAM7puM5A2+W52IzVGUfC0Mxxci6M2TkVOCfI7oETLqMkqWBtmhRQdz2EfOxQX5bnxFKtQtyrvhE18eyk7UHWsrHldxIiyEr+Ms+iNdJ6VfTYwmHtyHeNYrdNVXzxdRmD0a+gWrsxPsezY9ejAAAA/uxKchf93o1iU/EOXu9estBDvwqn8AXJfDbLRSbRQ4zlagjwxm0ChksQ0hUm2/EuDsMk8I4ejiZF6/kYCmCm5wmlcYdqrmnl7fbMfdRHZTiBa3VMTcpwZW4sHfvz54CczkZZCZ/7tiJTEfqfh4brXDbWRbBqju49xZVWpzXGuseDb1mPpqAddr9+OZNE108DWXpgtwYIhfaDpNAkhtbi8dF+rRISjZ4xAbwWkRy7HsWuE6Pj4WkXUFPdXaocToDfXYfQK3JSPlFpMkeHzx7X/sZMAJgJO/ChF/jfeXwwcHy6MLKmvcoWurwAOTTj/y+MVQ0Fjng7w9wVCwAJ1/lBDyLC0zkXKsUBemd9wps9QruiQ/VbvUgH/Dq/C6EN/QizbZgB4GUOZOq+kXAK5jXTa1hIp7DVDq99i8IZR/JyUqskJg2t6Dm+xdCmVM0k6yxKfjQS/N5gdYWnT/YUhDESvrn030VWrQnCKI2aU/T5KJHFBgWk4Csb7EX1o/FnhHZr+j80as13oa+SPPzp8hi6mA2pozcoGSg4epsLu1GSxZWd5xDFMk/TArcLVo1W24tHPVW0css49LpUl7mcK0WZHX5+99rjBf/ryhDlusdJVKjmmSBLR8gc8ImAb/8NDv5MFVaK3i7GxOvN1MV7+noLDrENiPS1XNnAznUlOfbRSevJ82Skyj4xhE2Pk55740XZZeB6+SDukBsAHMNqtu19t7milCwlaXMRljPCx/ItynXwHEysGRt/n3BpLKrQ57SJIAA=)}}@media (max-width:999px) and (max-aspect-ratio:59/100){.hs-haus{background-image:url(data:image/webp;base64,UklGRrgDAABXRUJQVlA4WAoAAAAQAAAAdwAA4AAAQUxQSLcAAAARb6CgjSQ1dQIYnz8iArxU9sCv2pkGt7W2PQm6QVzAEbTMaYQ4AZ2hgso62+dUkhYANwBas9uQqcXvjej/BHwjK/faxHI8TYENiVA10g2iT0AOjIcJAFnK5RtNtIlY8DSZYkOC+HHV98LHS6iqkcTGoTIzCYcx30auYBoOr5pD0XZjObV+uov0KInYbpxPAbwDUmC8vQXDjHt0D8aBCdPqT5NEQJQmWm1iwfE0xXojiFA10o3vz1sAVlA4INoCAAAQFwCdASp4AOEAPwF8uVQrP7ikJfOqW/AgCWdu3V4LfKi2WZ2/8pl90VuprJQ8kDfjKgkFZD6UT2SJ7DUYdsBVef/26xZsjbQajAg55XOnHdVW1Uxbjzn/plSqAiZIY9V+KFAc/zKz5TsWPfQ5coxafOUvNtOl4IP409IpAZP8m/wcJPa46yehye+lOIalN1/Q4hVmRatJK4SoD3uNsFHL78SFoo7+bVveH2ndvFICfLzX5ojZoVSddYkQ08QgcRoAAP7uJ9dT/Gt6L6qrANt/1WBoRkkxYB45shMwtLNXc7R4o+XFZeTFqDi+jzKYD4OUWyE4mWUCCMcQtIZZZnEhd1y8U5/Z3nwDlsO43WH+AH1u2nikpmc5gA3Sunxu0gVWbjZlGq/CtL/i6uOrbzE56qI86LcT/tSPfquwhGQMPqJ+ZPI8lQOFX9Ac0Aa4jg2nA4b85loLD7VqWf/ee7Q12BGLH/NfN5J/qfSbH8GnDeidE9bHl80GVyF6IaNtwJdUlci/7IOwpjumt9QJRBh8GyS7qQWTfJSxzi85mZQBF4vBFJhASOKfTjjEJ8GTgH8rcR/2iRU4y2aZW0PKhK9iGbejpH6xEhydCdCwEXE0hYSWhnRXq92JgJbvdmHq5L18DJCDbXEH+VcDKr83tJIbkCCTrPEtb+PPs2m5jySFwt4Qq8wpO6XQcgKKiaF/Ec95JA0MPrXHqxgk+s1aNj/MktCBu6R0uIxoRCK9XPQbVt7xy9uBlNnsQ2nPOLIKXbm6SZtpvUqUgrg2m4Gj4K8ZeGVEqQU7Rtckwubfefal1v2Ja//6jjqtfXKx3qrgPJoSbUpW/ZIPlPz0cPFZHYdJWhIQOON3mEsSL9MHpQapXFqV48Tqn8VEyarKFzXn6MBrVlybMuvaaAlmbsrSTRgXKoxB4PXxT7cIL2uHAr8So/gRXe8oyyjjBXIGkcnrBz71vLFpY6xbkAAA)}}/*vorschau-ende*/
+.hs-haus.da{background-image:none!important}
+/* hinter der Tür: der Betrieb */
+.hs-innen{position:absolute;z-index:1;left:var(--tl);top:var(--tt);width:var(--tb);height:var(--th);overflow:hidden;background:#8C8377;cursor:pointer}
+.nv-bild{position:absolute;inset:0}
+.nv-bild>*{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .75s var(--weich)}
+.nv-bild::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(26,18,10,.34),rgba(26,18,10,0) 16%),linear-gradient(180deg,rgba(26,18,10,.36),rgba(26,18,10,0) 14%)}
+.nv-bild .sichtbar,.hs-s.sichtbar{clip-path:inset(0)}
+.hs-auf{display:none}
+/* im Fenster: die Beispiel-Website; --z ist ein Hundertstel der Fensterbreite, --k macht die Schrift in kleinen Fenstern grösser.
+   Kein overflow:hidden auf .hs-fen und .hs-s: Läuft darin ein Film, zeichnet Chrome die schräge Fläche sonst nur in einfacher Auflösung, und die Schrift wird am Handy grob. Abgeschnitten wird mit clip-path. */
+.hs-fen{--z:calc(var(--e)*var(--fb)/100);--k:1;position:absolute;z-index:1;left:0;top:0;width:calc(var(--e)*var(--fb));height:calc(var(--e)*var(--fh));transform-origin:0 0;transform:var(--T) translate3d(calc(var(--e)*var(--fx)),calc(var(--e)*var(--fz)),0);background:#E9E5DC;cursor:pointer}
+.hs-s{--b:#F2F0EC;--c:#1D2023;--a:#E2B13C;--d:#1D2023;--f:"Hanken Grotesk",sans-serif;--g:600;--r:.5;position:absolute;inset:0;background:var(--b);color:var(--c);font:500 calc(var(--z)*2.4*var(--k))/1.36 "Hanken Grotesk",sans-serif;clip-path:inset(0 0 100% 0);transition:clip-path .75s var(--weich)}
+.hs-s[data-b="gastro"]{--b:#1F3A2E;--c:#F6F1E7;--a:#F6F1E7;--d:#1F3A2E;--f:var(--serif);--g:500;--r:9}
+.hs-s[data-b="immo"]{--b:#fff;--c:#1C2A44;--a:#1C2A44;--d:#fff;--f:var(--serif);--g:500;--r:.2}
+.hs-s[data-b="praxis"]{--b:#F3F6F4;--c:#1E2D28;--a:#3F6B5A;--d:#fff;--g:500;--r:9}
+.hs-s[data-b="industrie"]{--b:#121417;--c:#F4F5F6;--a:#E0692B;--d:#121417;--r:0}
+.hs-s[data-b="andere"]{--b:#0B353B;--c:#fff;--a:#E6D3A3;--d:#0B353B;--f:var(--serif);--g:500;--r:9}
+.hs-k{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(var(--z)*9.6);padding:0 calc(var(--z)*4.4);display:flex;align-items:center;gap:calc(var(--z)*2.6);white-space:nowrap}
+.hs-k b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:var(--g) calc(var(--z)*3.3*var(--k))/1.3 var(--f)}
+.hs-k span{font-size:calc(var(--z)*2.1)}
+.hs-k em,.hs-t u{flex:none;border-radius:calc(var(--z)*var(--r));background:var(--a);color:var(--d);font-style:normal;font-weight:600;text-decoration:none;white-space:nowrap}
+.hs-k em{padding:.62em 1em;font-size:calc(var(--z)*2.1*var(--k))}
+.hs-m{position:absolute;z-index:0;inset:calc(var(--z)*9.6) 0 0 47%;overflow:hidden;border-left:calc(var(--z)*1) solid var(--a);box-sizing:border-box}
+.hs-m :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.hs-m video{opacity:0;transition:opacity .4s}.hs-m video.sichtbar{opacity:1}
+.hs-t{position:absolute;z-index:1;left:calc(var(--z)*4.4);top:calc(var(--z)*9.6);bottom:0;width:calc(var(--z)*40);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hs-t i{font:italic 500 calc(var(--z)*2.6*var(--k))/1.3 var(--serif);opacity:.82}
+.hs-t strong{margin-top:calc(var(--z)*.7);font:var(--g) calc(var(--z)*6*var(--k))/1.03 var(--f);letter-spacing:-.022em;text-wrap:balance}
+.hs-t p{margin:calc(var(--z)*2) 0 0;font-size:calc(var(--z)*2.2);line-height:1.42}
+.hs-t u{margin-top:calc(var(--z)*2.8);padding:.78em 1.25em;font-size:calc(var(--z)*2.3*var(--k))}
+.hs-s:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .hs-m{inset:0;border:0}
+.hs-s:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .hs-m::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(9,20,18,.72),rgba(9,20,18,.36) 34%,rgba(9,20,18,.8))}
+.hs-s[data-b="gastro"] .hs-t{left:9%;right:9%;width:auto;align-items:center;text-align:center}
+.hs-s[data-b="gastro"] .hs-t strong{font-style:italic;font-size:calc(var(--z)*7*var(--k))}
+.hs-s:is([data-b="industrie"],[data-b="andere"]) .hs-t{width:62%;justify-content:flex-end;bottom:calc(var(--z)*5)}
+.hs-s[data-b="immo"] .hs-m{inset:calc(var(--z)*9.6) 0 18% 0;border:0}
+.hs-s[data-b="immo"] .hs-t{top:auto;bottom:0;box-sizing:border-box;width:calc(var(--z)*46);padding:calc(var(--z)*3.4) calc(var(--z)*4) calc(var(--z)*4);background:#fff}
+.hs-s[data-b="immo"] .hs-t u{display:none}
+.hs-s[data-b="praxis"] .hs-m{inset:calc(var(--z)*9.6) calc(var(--z)*2.6) calc(var(--z)*2.6) 48%;border:0;border-radius:calc(var(--z)*2.6)}
+.nv-lauf{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:var(--korall);transform:scaleX(0);transform-origin:0 50%}
+.nv-lauf.laeuft{animation:nvlauf .8s var(--weich)}
+@keyframes nvlauf{0%{transform:scaleX(0);opacity:1}86%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+/* Adresse auf dem Türrahmen und Name auf der Wand */
+.hs-adr{position:absolute;z-index:3;left:0;top:0;width:calc(var(--e)*2.15);height:calc(var(--e)*.34);padding-left:calc(var(--e)*.02);transform-origin:0 0;transform:var(--T) translate3d(calc(var(--e)*-.74),calc(var(--e)*-4.2),calc(var(--e)*.365));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;color:#E3BE7C;font:500 calc(var(--e)*.165)/calc(var(--e)*.34) "Hanken Grotesk",sans-serif;letter-spacing:.01em}
+.ih-schild{position:absolute;z-index:3;left:0;top:0;width:calc(var(--e)*var(--sb));height:calc(var(--e)*var(--sh));margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transform-origin:0 0;transform:var(--T) translate3d(calc(var(--e)*var(--sx)),calc(var(--e)*var(--sz)),calc(var(--e)*.075));pointer-events:none;text-align:center;color:#0A2B30}
+.ih-schild b{display:block;max-width:100%;font:600 calc(var(--e)*var(--n,.9))/1.02 var(--serif);letter-spacing:-.012em;white-space:nowrap;transition:font-size .28s var(--weich);text-shadow:-.018em .02em .004em #F0CFA9,-.034em .04em .02em rgba(214,164,118,.85),-.07em .085em .06em rgba(84,58,36,.42)}
+.ih-schild.zwei b{white-space:normal;text-wrap:balance}
+.ih-schild small{display:block;margin-top:calc(var(--e)*.12);font:600 calc(var(--e)*.24)/1 "Hanken Grotesk",sans-serif;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;text-shadow:-.05em .06em .06em rgba(122,84,52,.6)}
+.ih-schild small:empty{display:none}
+.ih-schild.neu b{animation:schild .6s var(--weich)}
+@keyframes schild{0%{clip-path:inset(-20% 100% -20% -10%)}100%{clip-path:inset(-20% -10% -20% -10%)}}
+/*ihr-haus-masse*/
+.ih-r{--gb:0.3228;--gh:0.2234;--gl:0.50045;--gy:0.41389;--e:calc(var(--sw)*0.03704);--bf:calc(var(--sw)*0.66679);--bh:calc(var(--sw)*0.51071);--T:translate3d(calc(var(--sw)*0.56786),calc(var(--sw)*0.24714),calc(var(--sw)*0.66679)) rotateY(9deg) translate3d(calc(var(--e)*2.6),calc(var(--e)*4.4),calc(var(--e)*-18));--bx:56.78571% 48.39161%;--fx:2.125;--fz:-4.175;--fb:5.55;--fh:3.55;--sx:-1.6;--sz:-6.25;--sb:9.4;--sh:1.79;--tl:50.60429%;--tt:51.7986%;--tb:9.43429%;--th:26.47273%}
+@media (max-width:999px) and (max-aspect-ratio:1/1),(max-width:999px) and (min-height:601px){.ih-r{--gb:0.31832;--gh:0.564;--gl:0.34003;--gy:0.71472;--e:calc(var(--sw)*0.06118);--bf:calc(var(--sw)*1.10131);--bh:calc(var(--sw)*0.78987);--T:translate3d(calc(var(--sw)*0.48546),calc(var(--sw)*0.42683),calc(var(--sw)*1.10131)) rotateY(4deg) translate3d(calc(var(--e)*1.5),calc(var(--e)*4.6),calc(var(--e)*-18));--bx:48.54597% 54.038%;--fx:-2.575;--fz:-9.025;--fb:5.15;--fh:3.05;--sx:-2.75;--sz:-5.78;--sb:5.5;--sh:1.36;--tl:41.10038%;--tt:59.31591%;--tb:16.43902%;--th:28.16152%}}
+/*ende*/
+html:not(.js-on) .ih{display:none}
+/* Direktlink #haus=Name: der Einstieg blitzt nicht auf, bevor die Seite vor dem Haus steht (spätestens nach 3 Sekunden ist alles sichtbar) */
+.direkt body{background:#D9CFC4}
+.direkt .sch{animation:warten 3s step-end}
+@keyframes warten{0%{visibility:hidden}100%{visibility:visible}}
+/* die grosse Vorschau wächst aus der Tür */
+.sch~.ew{clip-path:inset(var(--dt,60vh) var(--dr,30vw) var(--db,0px) var(--dl,30vw) round 8px 8px 0 0);transition:clip-path .34s ease}
+.sch~.ew.on{clip-path:inset(0 0 0 0 round 0 0 0 0);transition:clip-path .95s cubic-bezier(.6,0,.18,1)}
+@media (prefers-reduced-motion:reduce){.sch~.ew{clip-path:none;transition:none}}
+html:not(.js-on) .top{position:absolute}
+
+/* ---------- 5 Kontakt: Christ und Nebo, jeder in seiner Tür ---------- */
+.contact{position:relative;padding-top:clamp(5rem,8vw,7rem)}
+.contact>.wrap{position:relative;z-index:1}
+.contact .side h2{font-size:clamp(2.3rem,3.9vw,3.5rem);line-height:1;letter-spacing:-.025em}
+.contact .side p{line-height:1.6}
+.contact .side .k-preise{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:.45rem;color:#fff;font-weight:600} /* Kosten zuerst: Leistungen und Preise stehen nur auf der Hauptseite (Rat von Gemini im Vergleich beider Seiten, 24.12.2026) */
+.k-duo{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1rem,2.2vw,1.8rem);max-width:27rem;margin:2.2rem 0 1.6rem;padding:0}
+.k-duo li{display:grid;grid-template-rows:auto auto 1fr;border-top:0}
+.k-bogen{aspect-ratio:4/4.9;overflow:hidden;border-radius:999px 999px 0 0;border-bottom:3px solid var(--gold);background:#DAD8D3}
+.k-bogen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.k-duo b{margin-top:.95rem;font:500 1.42rem/1.15 var(--serif);color:#fff}
+.k-duo span{margin-top:.3rem;font-size:1rem;line-height:1.42;color:rgba(255,255,255,.88)}
+.contact .side .phone a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Menüpunkt «Schaufenster»: hier bin ich */
+@media (min-width:901px){#menu>a[aria-current="page"]{position:relative}#menu>a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:-9px;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:currentColor}}
+
+@media (max-aspect-ratio:1/1){.wa-b img{object-position:50% 60%}}
+/* Einstieg hochkant: die Überschrift steht über dem Messingschild */
+/* ---------- Hochkant (Handy und Tablet): der Satz oben, die Tür darunter auf dem Boden ---------- */
+@media (max-aspect-ratio:1/1){
+ .sch .wa{--yb:calc(var(--sv) - max(34px,6vh));--lb:9px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:clamp(5.4rem,11vh,7.4rem) var(--rand) calc(var(--voll) - var(--sv) + max(34px,6vh))}
+ .sch .wa-t{position:static;align-self:stretch;flex:none}
+ .sch .wa-hof{position:relative;left:auto;top:auto;flex:1 1 auto;min-height:0;width:auto;height:auto;max-width:min(100%,86vw);aspect-ratio:.74;margin-top:clamp(1.1rem,2.8vh,2rem)}
+ .sch .wa-licht{height:calc(var(--voll) - var(--sv) + max(34px,6vh) + 2px)}
+ .sch .breit .wa-hof{aspect-ratio:1.02;max-width:100%}
+ .sch .hoch .wa-hof{aspect-ratio:.7}
+ /* Halle: breite Öffnung über den ganzen Bildschirm, darin läuft der Flug quer und scharf */
+ .sch .sz-halle .wa-hof{flex:0 1 auto;align-self:stretch;width:auto;max-width:none;margin:auto calc(-1*var(--rand)) 0;aspect-ratio:1.25;min-height:0}
+ .sz-halle .wa-b{inset:0}
+ .sz-halle .wa-b img{object-position:50% 50%}
+ .flug .sz-halle{height:calc(var(--lesen) + var(--gang) + max(70vh,480px) + 2*var(--voll));height:calc(var(--lesen) + var(--gang) + max(70svh,480px) + 2*var(--voll))}
+ .wa-t h2{font-size:min(12.4vw,9vh,6.4rem);line-height:.97}
+ .wa-t p{margin-top:.8rem;font-size:clamp(1.06rem,2.5vw,1.5rem)}
+ .wa-t small{margin-top:.6rem;font-size:.9rem;line-height:1.42}
+ .sz-f{max-height:none;height:175vw;max-height:var(--sv)}
+}
+@media (min-width:1000px) and (max-width:1199px){.ih .bk-name input{padding:0 .9rem;font-size:1.06rem}.ih-name{gap:.6rem}.ih-name .btn{padding:0 1.15rem;font-size:1rem}}
+/* ---------- Schmal: Ihre Tür untereinander, erst der Name, direkt darunter das Schild ---------- */
+@media (max-width:999px) and (max-aspect-ratio:1/1),(max-width:999px) and (min-height:601px){
+ .ih-r{--bs:4.6rem;--gw:min(calc(100vw - 2*var(--rand)),calc(.92*var(--sv)*var(--gb)/var(--gh)));grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-bottom:2.6rem}
+ .ih-r>*{grid-column:1!important;grid-row:auto!important}
+ .ih-tuer{justify-self:center;width:var(--gw);margin:2.6rem 0 var(--bs)}
+ .hs-fen{--k:1.24}
+ .ih-kopf h2{font-size:min(9vw,8vh,5.2rem)}
+ .hs-k span,.hs-t p{display:none}
+ .hs-auf{display:block;position:absolute;z-index:2;left:50%;bottom:7%;transform:translateX(-50%);padding:.72rem 1.15rem;border-radius:99px;background:var(--petrol);color:#fff;font:600 clamp(.84rem,calc(var(--e)*.25),1rem)/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap;box-shadow:0 3px 14px rgba(20,14,8,.34)} /* hochkant steht der grosse Knopf über dem Haus: hier noch einmal an der Tür */
+ .ih-br{margin-top:0}
+ .ih-kopf{order:1}.ih-name{order:2}.ih-tuer{order:3}.ih-br{order:4}.ih-mehr{order:5}
+}
+/* Handy hochkant: ausgeschnittene Fassade (handy.webp) */
+@media (max-width:999px) and (max-aspect-ratio:59/100){.hs-haus{left:28.893%;right:28.893%}}
+@media (max-width:700px){
+ :root{--rand:20px}
+ .fk{right:14px;padding:4px;background:rgba(7,22,29,.86)}
+ .fk-n{padding:9px 14px;font-size:.9rem}
+ .flug .fk{bottom:calc(var(--voll) - var(--sv) + 14px)}
+ .top .wrap{height:66px}
+ .top-tel{display:none!important}
+ .spr-m{margin-left:auto}
+ .as-nav{padding:20px;gap:1rem}
+ .as-nav span{display:none}
+ .as-nav b{font-size:1.24rem}
+ .as-nav em{padding:.6rem .95rem;font-size:.96rem}
+ .as-text{left:20px;right:20px;bottom:calc(var(--voll) - var(--sv) + 78px)}
+ .as-h{font-size:clamp(2.8rem,14vw,4rem);line-height:.98}
+ .as-p{display:none}
+ .as-k{margin-top:1.1rem;padding:.85rem 1.25rem;font-size:1rem}
+ .ih-r{--pt:3.6rem}
+ .ih-kopf h2{font-size:clamp(2.6rem,12.4vw,3.6rem)}
+ .ih-name{grid-template-columns:1fr}
+ .ih-name .btn{width:100%;justify-content:center;box-sizing:border-box}
+ .ih-br{grid-template-columns:1fr}
+ .k-duo{margin-top:1.6rem}
+}
+/* kleines, niedriges Handy: die Quelle weicht, damit die Tür gross genug bleibt */
+@media (max-aspect-ratio:1/1) and (max-height:600px){.sz-halle .wa-t small{display:none}}
+/* ---------- Niedrige Fenster und Handy quer ---------- */
+@media (min-aspect-ratio:1/1) and (max-height:600px){
+ .wa{--hd:calc(.885*var(--sv) - 74px)}.breit{--hd:min(calc(.66*var(--sv)),calc(.885*var(--sv) - 74px))}
+ .wa-t p{margin-top:.8rem;font-size:1.08rem;line-height:1.4}
+ .wa-t small{margin-top:.6rem;font-size:.88rem;line-height:1.4}
+ .ih-r{--pt:4.4rem;--bs:clamp(64px,15vh,84px);padding-bottom:1.2rem}
+ .ih-name .btn{font-size:1rem;padding:0 1.2rem}
+ .hs-fen{--k:1.2}.hs-k span,.hs-t p{display:none}
+ .ih-kopf h2{font-size:min(5.4vw,11.6vh)}
+ .ih-kopf p{margin-top:.6rem;font-size:1.04rem}
+ .ih-name{margin-top:.9rem}.ih-br{margin-top:.8rem}.ih-mehr{margin-top:.3rem}
+ .ih .bk-name input,.ih-name .btn{height:52px}
+}
+@media (min-aspect-ratio:1/1) and (max-width:900px){
+ .ih-r{--gw:min(calc((100vw - 2*var(--rand))*.5),calc((var(--sv) - var(--bs) - 84px)*var(--gb)/var(--gh)));column-gap:1.6rem}
+ .ih-br{grid-template-columns:1fr}
+ .wa-t h2{font-size:min(7vw,15vh)}
+ .wa-t small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.top,.hs,.hs-s,.nv-bild>*,.ih-schild b{transition:none}.ew-open .hs{transform:none}.ih-schild.neu b{animation:none}}
+/* geöffnetes Beispiel: feiner Tastaturrahmen statt eines dicken Kastens um «Schliessen» */
+.ew .ew-x:focus-visible{outline:2px solid #0B353B;outline-offset:-3px;border-radius:99px;box-shadow:none}
+
+.ew-copy p{text-wrap:pretty}.ew-site[data-b="gastro"] .ew-copy p{text-wrap:balance} /* kein einzelnes Wort auf der letzten Zeile */

@@ -1,0 +1,56 @@
+/* Sprachknöpfe und Sprachhinweis (22.12.2026): gewählte Sprache in feinen Goldecken wie im Logo */
+.spr{display:inline-flex;gap:3px;align-items:center;flex:none}
+.top .menu .spr a,.spr-m>div a b{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;font:600 .82rem/1 "Hanken Grotesk",sans-serif;letter-spacing:.04em;opacity:1}
+/* Zeichen der gewählten Sprache: vier feine Goldecken wie um das CK im Logo (22.12.2026, vorher Ring) */
+.top .menu .spr a::after,.spr-m>div a b::after,.spr-m summary::after{content:"";position:absolute;inset:3px;pointer-events:none;--g:#DDBF7F;--l:8px;--d:1.5px;
+ background:linear-gradient(var(--g) 0 0) 0 0/var(--l) var(--d),linear-gradient(var(--g) 0 0) 0 0/var(--d) var(--l),
+  linear-gradient(var(--g) 0 0) 100% 0/var(--l) var(--d),linear-gradient(var(--g) 0 0) 100% 0/var(--d) var(--l),
+  linear-gradient(var(--g) 0 0) 0 100%/var(--l) var(--d),linear-gradient(var(--g) 0 0) 0 100%/var(--d) var(--l),
+  linear-gradient(var(--g) 0 0) 100% 100%/var(--l) var(--d),linear-gradient(var(--g) 0 0) 100% 100%/var(--d) var(--l);background-repeat:no-repeat}
+.top .menu .spr a::after,.spr-m>div a b::after{opacity:0;transform:scale(1.18);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.top .menu .spr a:hover::after,.spr-m>div a:hover b::after{opacity:.55;transform:none}
+.top .menu .spr a[aria-current]::after,.spr-m>div a[aria-current] b::after{opacity:1;transform:none}
+.top.solid .menu .spr a::after,.spr-m>div a b::after,.top.solid .spr-m summary::after{--g:#A98239}
+@media (prefers-reduced-motion:reduce){.top .menu .spr a::after,.spr-m>div a b::after{transition:none}}
+.spr-m{display:none}
+/* Computer: vier Knöpfe, dafür steht die Telefonnummer als Symbol */
+@media (min-width:901px){
+ .top .menu>a{white-space:nowrap}
+ .top .menu{gap:1.15rem}
+ .top .menu .menu-tel{width:44px;height:44px;justify-content:center;padding:0!important}
+ .top .menu .menu-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+/* schmaler und Handy: ein Knopf, der die vier Sprachen aufklappt */
+@media (max-width:1180px){
+ .menu .spr{display:none}
+ .spr-m{display:block;position:relative;margin-left:.6rem;flex:none;z-index:2}
+ .spr-m summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;cursor:pointer;color:#fff;font:600 .95rem/1 "Hanken Grotesk",sans-serif;position:relative;-webkit-tap-highlight-color:transparent}
+ .spr-m summary::-webkit-details-marker{display:none}
+ .spr-m summary::after{inset:7px}
+ .top.solid .spr-m summary{color:var(--ink)}
+ .spr-m>div{position:absolute;right:0;top:52px;background:#fff;border-radius:14px;padding:.4rem;box-shadow:0 18px 40px rgba(4,20,23,.28);display:grid;min-width:168px}
+ .spr-m>div a{display:flex;align-items:center;gap:.7rem;min-height:46px;padding:0 1rem 0 .5rem;border-radius:12px;color:#0b2b31;text-decoration:none;font:500 1rem/1.2 "Hanken Grotesk",sans-serif}
+ .spr-m>div a:hover{background:#f1f2f2}
+ .spr-m>div a[aria-current]{font-weight:600}
+}
+@media (min-width:901px) and (max-width:1000px){.top .menu{gap:.72rem}.top .menu a{font-size:.88rem}.top .menu .btn{padding:.6rem .75rem}}
+@media (max-width:900px){
+ .spr-m{margin-left:auto}
+ .spr-m+.top-tel{margin-left:0}
+ body.open .spr-m{visibility:hidden}
+ .menu{overflow-y:auto}
+}
+@media (max-width:900px) and (max-height:640px){.top .menu{gap:.7rem;padding-top:84px}}
+/* Hinweis «Diese Seite gibt es auch auf …»: schmale Zeile ganz oben, scrollt mit der Seite weg */
+.spr-tipp{position:absolute;top:0;left:0;right:0;z-index:55;height:48px;display:flex;align-items:center;justify-content:center;background:#F3EBDD;color:#0b2b31;font:500 .95rem/1.2 "Hanken Grotesk",sans-serif}
+.spr-tipp a{display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;color:inherit;text-underline-offset:3px}
+.spr-tipp button{position:absolute;right:4px;top:2px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+@media (max-width:480px){.spr-tipp{justify-content:flex-start;padding:0 50px 0 14px;font-size:.92rem}}
+.spr-da body{padding-top:48px}
+.spr-da .top{top:48px} /* bis sprachen.js übernimmt: Kopfzeile steht von Anfang an unter dem Hinweis */
+body.open .spr-tipp{display:none}
+/* Band «Kinshasa» unter den Preiskarten (nur französische Seite) */
+#preise .preis-cards + .promo-band{margin:1.6rem 0 0}
+
+/* 23.12.2026: «Schaufenster» ist länger als «Branchen»: etwas engere Abstände, damit das Menü Luft zum Logo hat */
+@media (min-width:1181px){.top .menu{gap:.92rem}.top .menu>a:not(.btn){font-size:.93rem}}
