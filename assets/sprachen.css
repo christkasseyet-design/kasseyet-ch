@@ -54,3 +54,12 @@ body.open .spr-tipp{display:none}
 
 /* 23.12.2026: «Schaufenster» ist länger als «Branchen»: etwas engere Abstände, damit das Menü Luft zum Logo hat */
 @media (min-width:1181px){.top .menu{gap:.92rem}.top .menu>a:not(.btn){font-size:.93rem}}
+
+/* 28.12.2026 Lesbarkeit im grossen Beispiel (gemessen mit lesbar.py): Text auf hellen Fotos bekommt einen weichen dunklen Grund, das Schild «Beispielbild» ein dunkles Feld */
+.ew-site[data-b="gastro"] .ew-media::after{background:linear-gradient(180deg,rgba(14,28,22,.58),rgba(14,28,22,.3) 40%,rgba(14,28,22,.7))}
+.ew-site[data-b="gastro"] .ew-copy :is(i,h1,p){position:relative}
+.ew-site[data-b="gastro"]:has(.ew-media img[src*="branche-"]) .ew-copy :is(i,h1,p)::before{content:"";position:absolute;z-index:-1;inset:-18px -44px;border-radius:40px;background:rgba(10,20,16,.6);filter:blur(30px);pointer-events:none}
+.ew-site .ew-lab{padding:.24em .62em;border-radius:99px;background:rgba(9,24,27,.82);color:#fff;text-shadow:none}
+.ew-site:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .ew-nav{isolation:isolate}
+.ew-site:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .ew-nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -45% 0;background:linear-gradient(180deg,rgba(9,20,22,.6),rgba(9,20,22,.36) 62%,rgba(9,20,22,0));pointer-events:none}
+@media (max-width:700px){.ew-site[data-b="industrie"] .ew-media::after{background:linear-gradient(0deg,rgba(18,20,23,.95),rgba(18,20,23,.5) 55%,rgba(18,20,23,.58))}}

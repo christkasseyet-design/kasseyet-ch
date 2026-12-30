@@ -73,37 +73,64 @@ function Takt(stand,setze){
 /* ---- Eine Tür: messen und hindurchgehen ---- */
 var flug=!ruhig&&!!(w.CSS&&CSS.supports&&CSS.supports("clip-path","inset(1px round 9px 9px 0 0)")),ZU="inset(100% 0 0 0)";
 if(!flug)root.classList.remove("flug");else root.classList.add("flug");
+/* Mitte und Breite der freigestellten Bilder ding-eis.webp und ding-cafe.webp im ersten Bild der Filme (Anteile), gemessen mit ding_messen.py; FM: Bildgrösse je Format */
+var DING={"eis":{"handy768":[0.4986,0.2915,0.186],"handy682":[0.4986,0.3239,0.186],"handy604":[0.498,0.3608,0.186],"pc1016":[0.7083,0.2399,0.1056],"pc904":[0.7083,0.2635,0.105],"pc800":[0.6911,0.2872,0.1024],"pc680":[0.5944,0.3042,0.0868]},"cafe":{"handy768":[0.6705,0.4668,0.8026],"handy682":[0.701,0.4749,0.7114],"handy604":[0.7308,0.447,0.6308],"pc1016":[0.755,0.3858,0.36],"pc904":[0.7548,0.3775,0.3272],"pc800":[0.7548,0.3928,0.289],"pc680":[0.755,0.4088,0.2475]}},FM={handy768:[780,1536],handy682:[780,1364],handy604:[780,1208],pc1016:[1600,1016],pc904:[1600,904],pc800:[1600,800],pc680:[1600,680]};
 function Tuer(el){
   var s=this,q=function(x){return el.querySelector(x)},zahl=function(n,v){var a=el.getAttribute("data-"+n);return a===null?v:+a;};
-  s.el=el;s.b=q(".sz-b");s.wa=q(".wa");s.satz=q(".wa-t");s.oeff=q(".wa-b");s.im=s.oeff.querySelector("img");s.bild=q(".sz-bild");s.f=q(".sz-f");s.film=!!q(".sz-cv");s.e=-1;s.y=0;s.L=0;s.F=1;s.M=1;
+  s.el=el;s.b=q(".sz-b");s.wa=q(".wa");s.satz=q(".wa-t");s.oeff=q(".wa-b");s.im=s.oeff.querySelector("img");s.bild=q(".sz-bild");s.f=q(".sz-f");s.film=!!q(".sz-cv");s.kg=q(".kg");s.lb=q(".lb");s.e=-1;s.y=0;s.L=0;s.F=1;s.M=1;
   /* Geometrie: W, H Bühne; x, y0, w, h Türöffnung; P Bild in voller Grösse (Film: ganzes Bild, auch was neben dem Bildschirm liegt); k0, X0, Y0 seine Lage, solange man davor steht; S Massstab der Wand, wenn man durch ist */
   s.messe=function(){
-    var W=s.b.clientWidth,H=s.b.clientHeight,x=0,y=0,e=s.oeff,hoch=H>=W,u=zahl("u",0),fx=hoch?zahl("ox",.5):zahl("fx",.5),fy=zahl(hoch?"oy":"fy",.5),v=s.film?(hoch?1:16/9):0,P={w:W,h:H,x:0,y:0};
+    var W=s.b.clientWidth,H=s.b.clientHeight,x=0,y=0,e=s.oeff,hoch=H>=W,halle=el.getAttribute("data-art")==="halle",u=zahl("u",0),fx=hoch?zahl("ox",.5):zahl("fx",.5),fy=zahl(hoch?"oy":"fy",.5),v=s.film?(hoch?(halle?9/16:1):16/9):0,U=s.lb?s.lb.offsetHeight:0,P={w:W,h:H-U,x:0,y:0},bl=hoch&&halle?zahl("wl",0):0,br=hoch&&halle?zahl("wr",0):0,B=1+bl+br;
+    /* Halle am Handy: Der Film ist hochkant (720 × 1280) und folgt dem Ball. Im Tor steht ein weites Bild (ganzer Ball, ganzes Tor); es ragt links um bl und rechts um br Filmbreiten über den Film hinaus. Beim Gang fährt die Kamera auf den Ball zu, bis der hohe Film den Bildschirm füllt */
     while(e&&e!==s.b){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}
-    if(v){P.w=Math.max(W,H*v);P.h=P.w/v;P.x=(W-P.w)/2;P.y=(H-P.h)*(el.getAttribute("data-art")==="halle"&&!hoch?.82:.5);} /* Halle: in niedrigen Fenstern steht zuerst der Ball ganz im Bild */
-    var bw=s.oeff.offsetWidth,bh=s.oeff.offsetHeight,k=Math.min(1,Math.max(bw/P.w,bh/(P.h*(1-u)),zahl(hoch&&el.hasAttribute("data-zo")?"zo":"z",0))); /* z: Das Bild ist grösser als die Tür. Man sieht wie im echten Leben nur einen Teil des Raums, bis man drin ist */
+    if(v){P.w=Math.max(W,H*v);P.h=P.w/v;P.x=(W-P.w)/2;P.y=(H-P.h)*(halle?.82:.5);} /* Halle: in niedrigen Fenstern steht zuerst der Ball ganz im Bild */
+    var bw=s.oeff.offsetWidth,bh=s.oeff.offsetHeight,k=Math.min(1,Math.max(bw/(P.w*B),bh/(P.h*(1-u)),zahl(hoch&&el.hasAttribute("data-zo")?"zo":"z",0))); /* z: Das Bild ist grösser als die Tür. Man sieht wie im echten Leben nur einen Teil des Raums, bis man drin ist */
     if(s.satz){s.ta=s.satz.offsetLeft;s.tb=s.satz.offsetTop;}
-    s.W=W;s.H=H;s.P=P;s.x=x;s.y0=y;s.w=bw;s.h=bh;s.k0=k;s.fx=fx;s.fy=fy;
-    s.kino=hoch&&el.getAttribute("data-art")==="halle"; /* Halle am Handy: kein Gang durch die Tür. Der Flug läuft quer und scharf in der breiten Öffnung, der Satz bleibt stehen (ein hochkanter Ausschnitt war zu weich und schnitt die Spieler ab) */
-    if(s.kino){P.w=bw;P.h=bh;P.x=x;P.y=y;s.k0=1;s.X0=x;s.Y0=y;s.S=1;s.f.style.width=bw+"px";s.f.style.height=bh+"px";s.f.style.transform="translate3d("+x+"px,"+y+"px,0)";s.wa.style.transform="none";if(s.im)s.im.removeAttribute("style");s.e=-1;return;}
+    s.W=W;s.H=H;s.U=U;s.P=P;s.x=x;s.y0=y;s.w=bw;s.h=bh;s.k0=k;s.fx=fx;s.fy=fy;s.bl=bl;s.br=br;
    s.zx=x+bw/2;s.zy=y+.52*bh;
-    s.X0=zw(x+bw/2-fx*P.w*k,x+bw-P.w*k,x);s.Y0=zw(y+bh/2-fy*P.h*k,y+bh-P.h*(1-u)*k,y);
+    s.X0=zw(x+bw/2-fx*P.w*k,x+bw-(1+br)*P.w*k,x+bl*P.w*k);s.Y0=zw(y+bh/2-fy*P.h*k,y+bh-P.h*(1-u)*k,y);
     s.f.style.width=P.w.toFixed(2)+"px";s.f.style.height=P.h.toFixed(2)+"px";
-    if(s.im){var c=s.im.style;c.width=(P.w*k).toFixed(2)+"px";c.height=(P.h*k).toFixed(2)+"px";c.left=(s.X0-x).toFixed(2)+"px";c.top=(s.Y0-y).toFixed(2)+"px";c.objectPosition=v?"50% 50%":"50% 0";}
+    if(s.im){var c=s.im.style;c.width=(P.w*B*k).toFixed(2)+"px";c.height=(P.h*k).toFixed(2)+"px";c.left=(s.X0-x-bl*P.w*k).toFixed(2)+"px";c.top=(s.Y0-y).toFixed(2)+"px";c.objectPosition=v?"50% 50%":"50% "+OY*100+"%";}
     s.r=Math.min(parseFloat(getComputedStyle(s.oeff).borderTopLeftRadius)||0,bw/2);
     for(s.S=1.05;s.S<40;s.S*=1.02){var r=s.r*s.S,a=W/2-bw*s.S/2,t=H/2-(s.zy-y)*s.S;if(a<=0&&t<=0&&(-a>=r||-t>=r||(r+a)*(r+a)+(r+t)*(r+t)<=r*r)&&H/2+(y+bh-s.zy)*s.S>=H)break;}s.S*=1.03;
-    s.wa.style.transformOrigin=s.zx.toFixed(1)+"px "+s.zy.toFixed(1)+"px";s.e=-1;
+    s.wa.style.transformOrigin=s.zx.toFixed(1)+"px "+s.zy.toFixed(1)+"px";s.e=-1;if(s.kg)s.ziel();
+  };
+  /* 30.12.2026 (Astra: zwei Türen streichen): Beim Glace liegt eine grosse Kugel an der Wand, beim Kaffee eine Tasse, grösser als der Bildschirm. Beim Scrollen fliegen sie genau an ihren Platz in der Website (DING, gemessen im ersten Bild des Films), und von ihnen aus öffnet sich die Seite im Kreis.
+     Anfang: immer im freien Platz neben oder unter dem Satz, darum überdeckt nie ein Bild den Text */
+  s.ziel=function(){
+    var W=s.W,H=s.H-s.U,ku=el.getAttribute("data-ohne")==="kugel",c=ku?[.5075,.5046,.9036]:[.4582,.4582,.7018],f=form(),m=DING[el.getAttribute("data-k")][f],a=FM[f],k=Math.max(W/a[0],H/a[1]),b=m[2]*a[0]*k,t=s.satz,spalte=getComputedStyle(t).position==="static",
+        pr=d.createElement("i"),sv,x,y,g,u;
+    pr.style.cssText="position:absolute;visibility:hidden;width:0;height:var(--sv)";s.wa.appendChild(pr);sv=pr.offsetHeight||H;pr.remove();
+    if(spalte){u=t.offsetTop+t.offsetHeight+Math.max(18,.03*sv);var frei=sv-u-Math.max(18,.03*sv);
+      if(ku){g=Math.min(.78*W,frei);x=W/2;y=u+frei/2;}else{g=Math.min(1.24*W,frei/.6);x=.56*W;y=u+g/2;}}
+    else if(ku){var li=t.offsetLeft+t.offsetWidth+.025*W,re=W-Math.max(24,.04*W);g=Math.min(.7*sv,re-li);x=(li+re)/2;y=.5*sv;}
+    else{var gr=t.offsetLeft-.035*W;g=Math.min(1.16*sv,2*(gr-.13*W));x=gr-g/2;y=.5*sv;}
+    s.D={x0:x,y0:y,d0:g,x1:(W-a[0]*k)/2+m[0]*a[0]*k+(c[0]-.5)*b,y1:(H-a[1]*k)*OY+m[1]*a[1]*k+(c[1]-.5)*b,d1:c[2]*b,c:c,B:g/c[2],rot:ku?-64:-28,bogen:ku?.07*H:0};
+    var z=s.kg.style;z.width=z.height=s.D.B.toFixed(1)+"px";z.transformOrigin=100*c[0]+"% "+100*c[1]+"%";s.kg.firstElementChild.style.transformOrigin=z.transformOrigin;
+    s.wa.style.setProperty("--kx",x.toFixed(0)+"px");s.wa.style.setProperty("--ky",y.toFixed(0)+"px");s.wa.style.setProperty("--kr",(g*.95).toFixed(0)+"px");
+  };
+  s.fliege=function(e){
+    var D=s.D,W=s.W,H=s.H-s.U,q=weich(.03,.92,e),g=Math.pow(D.d1/D.d0,q),v=1-Math.pow(1-q,1.6),x=D.x0+(D.x1-D.x0)*v,y=D.y0+(D.y1-D.y0)*v-D.bogen*Math.sin(Math.PI*v),o=weich(.12,1,e),r=.42*D.d0*g*(1-o)+Math.hypot(Math.max(x,W-x),Math.max(y,s.H-y))*Math.pow(o,1.4),da=e>=.97,
+        z=Math.max(D.d0*g/D.d1,Math.min(r,W-x)/(W-D.x1),Math.min(r,x)/D.x1,Math.min(r,H-y)/(H-D.y1),Math.min(r,y)/D.y1); /* Der Film hängt an Kugel oder Tasse: Seine eigene liegt immer genau unter der fliegenden, darum sieht man nie zwei. Er ist so gross, dass er den Kreis immer füllt, und kommt mit ihr zur Ruhe */
+    s.f.style.transform=e>=1||e<=0?"none":"translate3d("+(x-D.x1*z).toFixed(2)+"px,"+(y-D.y1*z).toFixed(2)+"px,0) scale("+z.toFixed(4)+")";
+    s.satz.style.opacity=e<=.02?"":(1-weich(.02,.2,e)).toFixed(3);
+    s.bild.style.clipPath=e<=0?ZU:e>=1?"none":"circle("+r.toFixed(1)+"px at "+x.toFixed(1)+"px "+y.toFixed(1)+"px)";
+    s.kg.style.transform="translate3d("+(x-D.c[0]*D.B).toFixed(2)+"px,"+(y-D.c[1]*D.B).toFixed(2)+"px,0) scale("+g.toFixed(4)+")";
+    s.kg.style.opacity=(1-weich(.93,.99,e)).toFixed(3);s.kg.style.visibility=e>=.99?"hidden":"";s.kg.style.setProperty("--s",(1-q).toFixed(3));
+    s.kg.firstElementChild.style.transform="rotate("+(D.rot*(1-q)).toFixed(2)+"deg)";
+    if(da!==s.da){s.da=da;s.el.classList.toggle("da",da);if(!da){var fi=s.f.querySelector("video");if(fi&&fi.readyState){try{fi.currentTime=0}catch(x2){}}}} /* zurück an der Wand: Der Film steht wieder am Anfang, sonst wären zwei Kugeln zu sehen */
   };
   /* Die Wand wächst pro Scrollschritt immer um denselben Faktor. Mit 1 durch Abstand (wie eine echte Kamera) schoss der Rahmen am Schluss weg und wirkte wie ein Sprung. Das Bild dahinter bleibt fast stehen und rückt nur so weit nach, dass die Öffnung immer ganz gefüllt ist */
   s.lage=function(e){
     var g=Math.pow(s.S,e),W=s.W,H=s.H,P=s.P,cx=s.zx+(W/2-s.zx)*e,cy=s.zy+(H/2-s.zy)*e,l=cx-(s.zx-s.x)*g,t=cy-(s.zy-s.y0)*g,w=s.w*g,u=cy+(s.y0+s.h-s.zy)*g,
-        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H,u),q=e*e*(3-2*e),k=Math.max(s.k0+(1-s.k0)*q,(re-li)/P.w,(un-ob)/P.h);
-    return {g:g,tx:cx-s.zx,ty:cy-s.zy,l:l,t:t,w:w,u:u,k:k,X:zw((cx-s.fx*P.w*k)*(1-q)+P.x*q,re-P.w*k,li),Y:zw(((t+u)/2-s.fy*P.h*k)*(1-q)+P.y*q,un-P.h*k,ob)}; /* der Gegenstand (fx, fy) bleibt in der Mitte der Tür, bis man fast drin ist */
+        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H-s.U*weich(0,.7,e),u),q=e*e*(3-2*e),k=Math.max(s.k0+(1-s.k0)*q,(re-li)/(P.w*(1+s.bl+s.br)),(un-ob)/P.h);
+    return {g:g,tx:cx-s.zx,ty:cy-s.zy,l:l,t:t,w:w,u:u,k:k,X:zw((cx-s.fx*P.w*k)*(1-q)+P.x*q,re-(1+s.br)*P.w*k,li+s.bl*P.w*k),Y:zw(((t+u)/2-s.fy*P.h*k)*(1-q)+P.y*q,un-P.h*k,ob)}; /* der Gegenstand (fx, fy) bleibt in der Mitte der Tür, bis man fast drin ist */
   };
   /* e: 0 vor der Tür, 1 hindurch */
   s.geh=function(e){
-    if(s.kino){e=e>0?1:0;if(e!==s.e){s.e=e;s.el.classList.remove("geht");s.satz.style.opacity="";s.bild.style.clipPath=e?"inset("+s.y0+"px "+(s.W-s.x-s.w)+"px "+(s.H-s.y0-s.h)+"px "+s.x+"px)":ZU;}return;}
-    if(e===s.e)return;s.e=e;s.el.classList.toggle("geht",e>0&&e<1);
+    if(e===s.e)return;s.e=e;
+    if(s.kg){s.fliege(e);return;}
+    s.el.classList.toggle("geht",e>0&&e<1);
     if(s.satz){s.satz.style.opacity=e<=.02?"":(1-weich(.02,.2,e)).toFixed(3);if(e<=0||e>.22)s.satz.style.transform="";}
     if(e<=0||e>=1){s.wa.style.transform="none";s.f.style.transform=s.P?"translate3d("+s.P.x.toFixed(2)+"px,"+s.P.y.toFixed(2)+"px,0)":"none";s.bild.style.clipPath=e<=0?ZU:"none";}
     else{var a=s.lage(e),r=s.r*a.g;
@@ -126,14 +153,20 @@ function um3(m){var a=m[0],b=m[1],c=m[2],e=m[3],f=m[4],g=m[5],h=m[6],i=m[7],j=m[
 function punkt(m,x,y){var w=m[6]*x+m[7]*y+m[8];return [(m[0]*x+m[1]*y+m[2])/w,(m[3]*x+m[4]*y+m[5])/w];}
 function stil(m){return "matrix3d("+[m[0],m[3],0,m[6],m[1],m[4],0,m[7],0,0,1,0,m[2],m[5],0,m[8]].map(function(v){return +v.toPrecision(9)}).join(",")+")";}
 function buehne(Q){return [Q.S,0,Q.ox,0,Q.S,Q.oy,0,0,1];}
+var HM=null; /* Handy: Anfang des Hauses, gemessen aus schau.css (--S0, --ox0, --oy0). Dort steht die Rechnung, damit das stehende erste Bild ohne Skript genau gleich liegt */
 function quadrat(W,H,satz,e){ /* Lage des ganzen Quadrats auf der Bühne. In niedrigen Fenstern rückt der Ausschnitt so, dass die oberen Fenster unter der Kopfzeile und die Schwelle der Tür zu sehen sind.
-     Reicht die Höhe nicht, bleiben die Fenster ganz und die Schwelle liegt knapp unter dem Rand (Christs Laptop: 1220 × 497). Erst bei sehr flachen Fenstern (tief) bekommt die Kopfzeile einen festen Grund */
-  var S=1024*(satz==="m"?Math.max(W/768,H/1024):Math.max(W/1024,H/768)),f=H/S,mitte=(1-f)/2,vt=mitte,tief=false;
+     Reicht die Höhe nicht, bleiben die Fenster ganz und die Schwelle liegt knapp unter dem Rand (Christs Laptop: 1220 × 497). Erst bei sehr flachen Fenstern (tief) bekommt die Kopfzeile einen festen Grund.
+     Hochkant (29.12.2026): Am Anfang ist die ganze Wand zu sehen, vom Schild bis zum rechten Bildschirm. Dafür ist das Quadrat kleiner als die Bühne (HM.S), oben und unten decken zwei weiche Ränder ab.
+     Beim Anflug wächst es bis zur vollen Grösse (b: 0 am Anfang, 1 ab einem Drittel des Wegs) */
+  var m=satz==="m",Sc=1024*(m?Math.max(W/768,H/1024):Math.max(W/1024,H/768)),b=m?weich(0,.34,e):1,S=m&&HM?HM.S+(Sc-HM.S)*b:Sc,f=H/S,mitte=(1-f)/2,vt=mitte,tief=false;
   if(f<1&&satz==="d"){var kopf=84/S;vt=Math.min(mitte,.318-kopf);if(vt+f<.705){vt=Math.min(mitte,.318-72/S);if(vt+f<.64){vt=Math.min(.705-f,mitte+.02);tief=vt+kopf>.322;}}vt=zw(vt,0,1-f);}
-  var ox=(W-S)/2;
-  if(satz==="m"){ /* hochkant folgt der Ausschnitt unserem Schild: Es beginnt dort, wo auch die Überschrift beginnt, bleibt beim Anflug ganz im Bild, und rechts haben die Fenster mehr Platz (Anfang gleich in schau.css bei .hf-0 img) */
-    var sl=ox+S*punkt(misch(BAHN,e*(NH-1)),482,160)[0]-Math.max(20,.05*W),raum=(.75*S-W)/2;ox-=zw(sl,-raum,raum)*(sl<0?1-weich(.35,.6,e):1);}
-  vt=mitte+(vt-mitte)*(1-weich(.15,.7,e));return {S:S,ox:ox,oy:-vt*S,tief:tief};
+  var ox=(W-S)/2,oy;
+  if(m){ /* hochkant folgt der Ausschnitt unserem Schild: Es beginnt dort, wo auch die Überschrift beginnt, bleibt beim Anflug ganz im Bild, und rechts haben die Fenster mehr Platz (Anfang gleich in schau.css bei .hf).
+            Die Bilder reichen von 0.125 bis 0.96875 des Quadrats; ganz rechts (über 0.875) schaut man nur am Anfang hin */
+    var R=.875+.09375*(1-b),lo=W-R*S,hi=-.125*S,sl=ox+S*punkt(misch(BAHN,e*(NH-1)),482,160)[0]-Math.max(20,.05*W);ox-=zw(sl,ox-hi,ox-lo)*(sl<0?1-weich(.35,.6,e):1);
+    oy=-(Sc-H)/2;if(HM)oy=HM.oy+(oy-HM.oy)*b;}
+  else{vt=mitte+(vt-mitte)*(1-weich(.15,.7,e));oy=-vt*S;}
+  return {S:S,ox:ox,oy:oy,tief:tief,b:b};
 }
 function Haus(el,still){
   var s=this,q=function(x){return el.querySelector(x)},cv=q(".hf-cv"),brett=q(".hf-brett"),live=q(".hf-live"),im=q(".hf-0 img"),halt1=q(".hf-halt"),G=still?null:new Folge(cv,"haus",NH,[],true),satz="d",
@@ -146,10 +179,11 @@ function Haus(el,still){
   s.messe=function(){
     var W=s.b.clientWidth,H=s.b.clientHeight,v=H>=W?.8:16/9,P={};P.w=Math.max(W,H*v);P.h=P.w/v;P.x=(W-P.w)/2;P.y=(H-P.h)/2;s.W=W;s.H=H;s.P=P;s.v=v;
     s.f.style.width=P.w.toFixed(2)+"px";s.f.style.height=P.h.toFixed(2)+"px";s.bild.style.clipPath="none";
-    satz=W/H<.9?"m":"d";
+    satz=W/H<.9?"m":"d";HM=null;
+    if(satz==="m"){var pr=d.createElement("i");pr.style.cssText="position:absolute;visibility:hidden;left:var(--ox0);top:var(--oy0);width:var(--S0);height:0";s.wa.appendChild(pr);
+      var r1=pr.getBoundingClientRect(),r0=s.wa.getBoundingClientRect();if(r1.width>1)HM={S:r1.width,ox:r1.left-r0.left,oy:r1.top-r0.top};pr.remove();}
     var Q=quadrat(W,H,satz,0),bh=(satz==="m"?1:.75)*Q.S,y0=Q.oy+(satz==="m"?0:.125*Q.S);root.classList.toggle("tief",Q.tief); /* das stehende erste Bild liegt genau wie die Bildfolge */
-    var bw=(satz==="m"?.75:1)*Q.S;im.style.objectPosition=(Math.abs(W-bw)<.5?50:zw(100*(Q.ox+(satz==="m"?.125*Q.S:0))/(W-bw),0,100)).toFixed(2)+"% "+(Math.abs(H-bh)<.5?50:zw(100*y0/(H-bh),0,100)).toFixed(2)+"%";
-    var fu=q(".hf-fuss");s.wa.style.setProperty("--fh",(fu.offsetHeight||88)+"px");
+    var bw=(satz==="m"?.84375:1)*Q.S;im.style.objectPosition=HM?"":(Math.abs(W-bw)<.5?50:zw(100*(Q.ox+(satz==="m"?.125*Q.S:0))/(W-bw),0,100)).toFixed(2)+"% "+(Math.abs(H-bh)<.5?50:zw(100*y0/(H-bh),0,100)).toFixed(2)+"%"; /* hochkant legt schau.css das Bild selbst (HM) */
     if(G){s.k=G.flaeche(satz,W,H,satz==="m"?1280:1600);G.lade();A5.forEach(function(x){var r=x.el,l=parseFloat(r.style.left),t=parseFloat(r.style.top),m=mal3(buehne(Q),SCHIRM[0]),c=punkt(m,l,t),d1=punkt(m,l+parseFloat(r.style.width),t+parseFloat(r.style.height));x.sicht=c[0]<W-8&&d1[0]>8&&d1[1]>0;});}
     s.e=-1;if(still)s.geh(0);
   };
@@ -165,10 +199,11 @@ function Haus(el,still){
     if(e===s.e)return;s.e=e;var durchs=e>=1;el.classList.toggle("geht",e>0&&e<1);el.classList.toggle("weg",e>.05);
     s.wa.style.visibility=durchs?"hidden":"visible";spiel();if(durchs){steht();return;}
     var Q=quadrat(s.W,s.H,satz,e),k=s.k,f=e*(NH-1),da=false,B=buehne(Q);
-    if(G){G.rahmen=satz==="m"?{x:(Q.ox+.125*Q.S)*k,y:Q.oy*k,w:.75*Q.S*k,h:Q.S*k}:{x:Q.ox*k,y:(Q.oy+.125*Q.S)*k,w:Q.S*k,h:.75*Q.S*k};
+    if(G){G.rahmen=satz==="m"?{x:(Q.ox+.125*Q.S)*k,y:Q.oy*k,w:.84375*Q.S*k,h:Q.S*k}:{x:Q.ox*k,y:(Q.oy+.125*Q.S)*k,w:Q.S*k,h:.75*Q.S*k};
       da=G.zeichne(1+Math.floor(f+1e-6),1,.5,.5);if(da&&bereit&&!s.laeuft){s.laeuft=true;s.wa.classList.add("laeuft");spiel();}}
     if(!s.laeuft){f=0;Q=quadrat(s.W,s.H,satz,0);B=buehne(Q);}
     else{var n=G.ist-1;cv.style.transform=Math.abs(f-n)<1e-4?"none":stil(mal3(mal3(B,mal3(misch(BAHN,f),um3(BAHN[n]))),um3(B)));live.style.transform=stil(mal3(B,misch(SCHIRM,f)));}
+    var ra=HM?Q.b.toFixed(4):"0";if(ra!==s.ra){s.ra=ra;s.wa.style.setProperty("--a",ra);} /* die Ränder oben und unten (hf-r) schrumpfen mit dem Wachsen des Quadrats */
     /* die Überschrift bleibt stehen und ist weg, bevor unser Schild bei ihr ankommt; mitgezogen war sie links angeschnitten («reten ie ein.») */
     brett.style.opacity=e<=.015?"":(1-weich(.015,.1,e)).toFixed(3);brett.style.visibility=e>=.1?"hidden":"";film(f,Q);
   };
@@ -182,9 +217,9 @@ function Haus(el,still){
     if(halt1)halt1.addEventListener("click",function(){halt=!halt;knoepfe();bilder();if(halt)P.forEach(function(x){x.v.pause()});else{jetzt=-1;welche();}spiel();});}
   s.halt1=halt1;
 }
-/* der Weg der Szenen in Pixeln: gleiche Masse wie in schau.css */
-function wege(){var v=innerHeight,p=d.createElement("i");p.style.cssText="position:fixed;left:0;top:0;width:0;visibility:hidden;height:100vh;height:100svh";d.body.appendChild(p);v=p.offsetHeight||v;p.remove();
-  return {sv:v,lesen:Math.max(.22*v,170),gang:Math.max(.78*v,520),anflug:Math.max(1.35*v,980),bar:Math.max(1.2*v,820),halle:innerHeight>=root.clientWidth?Math.max(.7*v,480):Math.max(1.3*v,900)};}
+/* der Weg der Szenen in Pixeln: direkt aus schau.css gemessen, die Zahlen stehen nur dort */
+function wege(wo){var p=d.createElement("i"),g={};p.style.cssText="position:fixed;left:0;top:0;width:0;visibility:hidden";wo.appendChild(p); /* pro Szene gemessen: ab der dritten Tür ist der Gang kürzer (--gf) */
+  ["lesen","gang","anflug","bar","halle"].forEach(function(n){p.style.height=n==="gang"?"calc(var(--gf,1)*var(--gang))":"var(--"+n+")";g[n]=p.getBoundingClientRect().height;});p.remove();return g;}
 var halt=ruhig||sparen,jetzt=-1,P=[],T=flug?[].slice.call(d.querySelectorAll(".sz")).map(function(e){return e.getAttribute("data-art")==="bar"?new Haus(e):new Tuer(e)}):[],Z=[],
     fest=!flug&&d.querySelector(".sz-bar")?new Haus(d.querySelector(".sz-bar"),true):null; /* ohne Bewegung: das Haus steht, die Schrift klebt trotzdem auf der Wand */
 
@@ -198,15 +233,14 @@ T.forEach(function(s,nr){
   }
   s.setze=function(y){
     s.y=y;var e=klemm((y-s.L)/s.F),p=klemm((y-s.L-s.F)/s.M);
-    if(F&&s.kino){var k=klemm((y-.4*s.L)/(.6*s.L+s.F+.94*s.M));if(F.zeichne(1+71*k)&&!F.sicht){F.sicht=true;s.f.lastElementChild.classList.add("sichtbar");}F.ruhe(y>s.L+s.F+s.M+innerHeight*1.2);e=k;}
-    else if(F){
+    if(F){
       var N=art==="bar"?64:72,vor=art==="bar"?7:1,f=e<1?1+vor*e*e:1+vor+(N-1-vor)*gerade(0,art==="bar"?.86:1,p),da=F.zeichne(f,art==="bar"?1+.26*Math.pow(gerade(.6,.86,p),2):1,.62,.42);
       if(da&&!F.sicht){F.sicht=true;s.f.lastElementChild.classList.add("sichtbar");} /* bis dahin steht das erste Bild des Films da */
       if(s.spaet){var z=p>.8;if(z!==auf){auf=z;s.el.classList.toggle("da",z);}}
       F.ruhe(y>s.L+s.F+s.M+innerHeight*1.2);
     }
     s.geh(e);
-    if(art==="halle"&&!s.kino&&e>=1&&s.P.h>s.H+4)s.f.style.transform="translate3d("+s.P.x.toFixed(2)+"px,"+((s.H-s.P.h)*(.82*(1-weich(.16,.38,p))+.5*weich(.70,.82,p))).toFixed(2)+"px,0)"; /* niedriges Fenster: Die Kamera schaut dem Ball nach oben nach */
+    if(art==="halle"&&e>=1&&s.P.h>s.H+4)s.f.style.transform="translate3d("+s.P.x.toFixed(2)+"px,"+((s.H-s.P.h)*(.82*(1-weich(.16,.38,p))+.5*weich(.70,.82,p))).toFixed(2)+"px,0)"; /* niedriges Fenster: Die Kamera schaut dem Ball nach oben nach */
     welche();
   };
   if(F)F.neu=function(){s.t.nochmal()};
@@ -214,7 +248,7 @@ T.forEach(function(s,nr){
 });
 
 /* ---- Entwürfe: Es läuft immer nur der Film, der gerade den Bildschirm füllt ---- */
-var P=[].slice.call(d.querySelectorAll(".sp")).map(function(el){return {el:el,v:el.querySelector("video"),c:el.querySelector(".bb-ctl"),s:T.filter(function(t){return t.el===el})[0],ersatz:false};}),W=0,H=0;
+var P=[].slice.call(d.querySelectorAll(".sp")).map(function(el){return {el:el,v:el.querySelector("video"),c:el.querySelector(".bb-ctl"),s:T.filter(function(t){return t.el===el})[0],ersatz:false};}),W=0,H=0,LH=0,OY=0; /* OY: Tablet hochkant, der Film ist höher als der Platz. Dort steht seine Mitte im Bild (.5), sonst sein Anfang (0) */ /* LH: Höhe der Leiste unter dem Beispiel; der Film hat den Platz darüber */
 P.forEach(function(p){
   p.v.addEventListener("playing",function(){p.v.classList.add("sichtbar")});
   p.v.addEventListener("timeupdate",function(){if(p.v.duration)p.c.style.setProperty("--p",(p.v.currentTime/p.v.duration).toFixed(3))});
@@ -223,7 +257,7 @@ P.forEach(function(p){
 });
 function knoepfe(){P.map(function(p){return p.c}).concat(T[0]&&T[0].halt1||[]).forEach(function(c){c.firstElementChild.innerHTML=halt?PLAY:PAUSE;c.setAttribute("aria-label",c.getAttribute(halt?"data-aus":"data-an"));});}
 /* Für jede Bildschirmform gibt es eine eigene Aufnahme: Der Entwurf füllt den Bildschirm, nichts wird abgeschnitten */
-function form(){var v=W/Math.max(1,H);return v<.539?"handy768":v<.607?"handy682":v<1?"handy604":v<1.67?"pc1016":v<1.88?"pc904":v<2.17?"pc800":"pc680";}
+function form(){var v=W/Math.max(1,H-LH);return v<.539?"handy768":v<.607?"handy682":v<1?"handy604":v<1.67?"pc1016":v<1.88?"pc904":v<2.17?"pc800":"pc680";}
 function url(p,x){return A+"ev-"+p.el.getAttribute("data-k")+"-"+form()+x+V;}
 function setzeBild(pic,u){[].forEach.call(pic.querySelectorAll("source,img"),function(e){var a=e.tagName==="IMG"?"src":"srcset";if(e.getAttribute(a)!==u)e.setAttribute(a,u);});}
 /* In der Tür steht nur das Bild des Betriebs; beim Durchgehen dasselbe, dann startet der Film mit der Website. Ohne Film (angehalten, Datensparen) gleich die ganze Website */
@@ -238,16 +272,19 @@ function welche(){
   if(!halt)P.forEach(function(p,i){var t=p.el.getBoundingClientRect();if(flug?t.top<h*1.6&&t.bottom>0:i===neu)quelle(p);});
   if(neu===jetzt)return;
   if(jetzt>=0)P[jetzt].v.pause();
-  var ab=neu>jetzt||jetzt<0;jetzt=neu;if(neu<0||halt)return;
+  var ab=neu>jetzt||jetzt<0;jetzt=neu;if(neu<0||halt||P[neu].demo)return;
   var q=P[neu],v=q.v;if(ab){try{v.currentTime=0}catch(e){}}var r=v.play();if(r&&r.catch)r.catch(function(e){var n=e&&e.name;if(n==="NotAllowedError"){if(!halt){halt=true;knoepfe();bilder();}}else if(n!=="AbortError")ersatz(q)}); /* gesperrt (iPhone im Stromsparmodus): Taste zeigt «Abspielen», ein Tippen startet den Film */
-  setTimeout(function(){if(jetzt===neu&&!halt)ersatz(q)},2800);
+  setTimeout(function(){if(jetzt===neu&&!halt&&!q.demo)ersatz(q)},2800);
 }
-d.addEventListener("visibilitychange",function(){if(jetzt>=0&&!halt){if(d.hidden)P[jetzt].v.pause();else P[jetzt].v.play().catch(function(){});}});
+/* 30.12.2026 Astra: Solange eine Demo offen ist, steht der Film dahinter still. Beim Schliessen läuft er weiter, ausser man hat ihn selbst angehalten */
+d.addEventListener("demo",function(ev){var p=P.filter(function(x){return x.el.contains(ev.target)})[0];if(!p)return;p.demo=ev.detail;
+  if(p.demo)p.v.pause();else if(!halt&&P[jetzt]===p){var r=p.v.play();if(r&&r.catch)r.catch(function(){});}});
+d.addEventListener("visibilitychange",function(){if(jetzt>=0&&!halt){if(d.hidden)P[jetzt].v.pause();else if(!P[jetzt].demo)P[jetzt].v.play().catch(function(){});}});
 
 function messe(){
-  var g=wege(),b=d.querySelector(".sz-b");W=b.clientWidth;H=flug?b.clientHeight:P.length?P[0].el.querySelector(".sz-f").clientHeight:1;bilder();
+  var b=d.querySelector(".sz-b");W=b.clientWidth;H=flug?b.clientHeight:P.length?P[0].el.querySelector(".sz-f").clientHeight:1;LH=flug&&P.length?P[0].el.querySelector(".lb").offsetHeight:0;OY=flug&&W<H&&W/(H-LH)>.7?.5:0;root.style.setProperty("--oy",OY*100+"%");bilder();
   if(fest)fest.messe();
-  T.forEach(function(s){var a=s.el.getAttribute("data-art");s.L=a==="bar"?0:g.lesen;s.F=a==="bar"?g.anflug:g.gang;s.M=a==="bar"?g.bar:a==="halle"?g.halle:1;s.messe();if(s.F0)s.F0.groesse(s.H>=s.W,s.P.w,s.P.w/s.P.h);});
+  T.forEach(function(s){var a=s.el.getAttribute("data-art"),g=wege(s.el);s.L=a==="bar"?0:g.lesen;s.F=a==="bar"?g.anflug:g.gang;s.M=a==="bar"?g.bar:a==="halle"?g.halle:1;s.el.weg=[s.L,s.F,s.M];s.messe();if(s.F0)s.F0.groesse(s.H>=s.W,s.P.w,s.P.w/s.P.h);});
 }
 function hin(s){scrollTo({behavior:"instant",top:Math.round(s.el.getBoundingClientRect().top+scrollY+s.L+s.F+(s.spaet?s.M*.95:6))});}
 function alle(sofort){if(!flug){welche();return;}T.forEach(function(s){s.t.los(sofort===true)});}
@@ -257,7 +294,7 @@ if(P.length){
   addEventListener("scroll",function(){alle()},{passive:true});addEventListener("resize",neu);addEventListener("load",neu);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(neu);
   /* Links zu weit entfernten Abschnitten springen direkt hin, statt durch alle Türen zu rasen */
   /* Fenster am Haus: ein Klick führt durch die Tür direkt in den Entwurf, ohne den ganzen Weg zu scrollen */
-  [].forEach.call(d.querySelectorAll(".anz"),function(a){a.addEventListener("click",function(e){
+  [].forEach.call(d.querySelectorAll(".anz,.ub-k"),function(a){a.addEventListener("click",function(e){
     var z=T.filter(function(s){return s.el.getAttribute("data-k")===a.getAttribute("data-k")})[0];if(!z)return;e.preventDefault();
     scrollTo({top:Math.round(z.el.getBoundingClientRect().top+scrollY+z.L+z.F+12),behavior:"instant"});history.replaceState(null,"",a.hash);var h=z.el.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}});});
   d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'),z=a&&a.hash.length>1&&d.getElementById(a.hash.slice(1));if(!z||e.defaultPrevented)return;var y=z.getBoundingClientRect().top;
@@ -353,13 +390,21 @@ if(vf&&KV)(function(){
   if(schmal.addEventListener)schmal.addEventListener("change",neuMessen);if(d.fonts&&d.fonts.load)d.fonts.load("600 100px Newsreader").then(neuMessen,function(){});
   var chips=[].slice.call(ab.querySelectorAll(".bk-chip")),selbst=false;
   /* Die Branche, die am Namen erkannt ist, steht auch bei den Knöpfen, solange man nicht selbst wählt */
-  function branche(s){if(!selbst&&feld.value.trim())chips.forEach(function(c){c.setAttribute("aria-pressed",String(c.getAttribute("data-b")===s.b))});}
-  function eigen(){clearTimeout(tm);tm=0;var s=KV.state();branche(s);zeichne(s,name()?s.name:leer);}
-  function weiter(){var z=demo[di%demo.length],s=KV.state(z[0]);di++;ab.classList.add("probe");chips.forEach(function(c){c.classList.toggle("zeigt",c.getAttribute("data-b")===s.b)});zeichne(s,z[1],true);}
+  function branche(s){if(!selbst&&feld.value.trim())chips.forEach(function(c){c.setAttribute("aria-pressed",String(c.getAttribute("data-b")===s.b))});if(!selbst)rueck('[aria-pressed="true"]');}
+  /* Am Handy ist die Branche eine Zeile zum Wischen: die gewählte rückt ins Bild */
+  function rueck(k){var z=ab.querySelector(".bk-chips"),c=z.querySelector(k);if(!c||z.scrollWidth<=z.clientWidth+2)return;var a=z.getBoundingClientRect(),q=c.getBoundingClientRect();z.scrollTo({left:Math.max(0,z.scrollLeft+q.left-a.left-6),behavior:ruhig?"auto":"smooth"});}
+  /* 30.12.2026 Astra: Name und Branche stehen gleich auch im Kontaktformular, solange dort niemand selbst etwas eingetragen hat. Eine nicht erkannte Branche bleibt auf «Bitte wählen» */
+  var ff=d.getElementById("f-firma"),fb=d.getElementById("f-branche"),ffs=false,fbs=false;
+  if(ff)ff.addEventListener("input",function(){ffs=true});if(fb)fb.addEventListener("change",function(){fbs=true});
+  function formular(s){if(!echt)return;if(ff&&!ffs)ff.value=name();
+    if(fb&&!fbs&&fb.options.length===chips.length+1){var i=chips.map(function(c){return c.getAttribute("data-b")}).indexOf(s.b);fb.selectedIndex=name()&&(selbst||s.b!=="andere")?i+1:0;}}
+  var letzte=null; /* zuletzt erkannte Branche: das Seitenskript stellt bei jedem Buchstaben auf seine eigene zurück */
+  function eigen(){clearTimeout(tm);tm=0;var s=letzte=KV.state();branche(s);formular(s);zeichne(s,name()?s.name:leer);}
+  function weiter(){var z=demo[di%demo.length],s=KV.state(z[0]);di++;ab.classList.add("probe");chips.forEach(function(c){c.classList.toggle("zeigt",c.getAttribute("data-b")===s.b)});rueck(".zeigt");zeichne(s,z[1],true);}
   function schluss(){if(echt)return;echt=true;clearInterval(iv);iv=0;ab.classList.remove("probe");}
   function neutral(){if(feld.value.trim())return;schluss();zeichne(KV.state("-"),leer);}
   feld.addEventListener("focus",neutral);
-  feld.addEventListener("input",function(){schluss();var s=KV.state(),t=name()||leer;schreib(t);marke(t);clearTimeout(tm);branche(s);tm=setTimeout(eigen,s.b==="andere"?420:120);});
+  feld.addEventListener("input",function(){schluss();var t=name()||leer;schreib(t);marke(t);clearTimeout(tm);if(letzte)branche(letzte);tm=setTimeout(eigen,400);}); /* Branche und Bild erst nach einer kurzen Pause, sonst springt die Auswahl beim Tippen */
   feld.addEventListener("change",function(){if(echt)eigen();});
   /* Eingabetaste: am Computer geht die Tür auf; hochkant geht zuerst die Tastatur zu und man sieht das ganze Haus mit dem eigenen Namen */
   feld.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();
@@ -385,4 +430,22 @@ if(vf&&KV)(function(){
     takt();
   },{rootMargin:"0px 0px 220px 0px"});
 })();
+})();
+
+/* 30.12.2026 Demo zum Bedienen in drei Beispielen: zwei Fragen, dann die Zusammenfassung, wie sie beim Betrieb ankäme. Es wird nichts gesendet und nichts gespeichert */
+(function(){
+  document.addEventListener("click",function(ev){
+    var z=ev.target.closest&&ev.target.closest(".dm-auf,.dm-x,.dm-o,.dm-n,.dm-c"),fi=!z&&ev.target.closest&&ev.target.closest(".da .sz-f"),fd=fi&&fi.parentNode.querySelector(".dm");
+    if(fd)z=fd.querySelector(fd.querySelector(".dm-p").hidden?".dm-auf":".dm-x"); /* ein Tippen auf die Beispiel-Website selbst öffnet die Demo auch, denn dort steht «Torte anfragen» */
+    if(!z)return;var dm=z.closest(".dm"),p=dm.querySelector(".dm-p"),auf=dm.querySelector(".dm-auf");
+    function schritt(n){[].forEach.call(dm.querySelectorAll(".dm-s"),function(s){s.hidden=s.getAttribute("data-s")!==String(n);});}
+    function offen(o){p.hidden=!o;auf.setAttribute("aria-expanded",o?"true":"false");dm.dispatchEvent(new CustomEvent("demo",{bubbles:true,detail:o}));}
+    if(z===auf&&!p.hidden)offen(false);
+    else if(z===auf){dm.wahl=[];dm.classList.add("war");schritt(1);offen(true);var e=p.querySelector(".dm-o");if(e)e.focus({preventScroll:true});}
+    else if(z.classList.contains("dm-x")){offen(false);auf.focus({preventScroll:true});}
+    else if(z.classList.contains("dm-n")){dm.wahl=[];schritt(1);}
+    else if(z.classList.contains("dm-c")){offen(false);}
+    else{var n=+z.closest(".dm-s").getAttribute("data-s");dm.wahl=(dm.wahl||[]).slice(0,n-1);dm.wahl.push(z.closest(".dm-s").querySelector("p").textContent+" "+z.textContent);
+      if(n===2)dm.querySelector(".dm-e").textContent=dm.wahl.join("\n");schritt(n+1);}
+  });
 })();

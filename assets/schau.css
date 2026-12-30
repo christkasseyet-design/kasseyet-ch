@@ -5,8 +5,14 @@
 @font-face{font-family:"Bar";src:url(fonts/jost-600.woff2) format("woff2");font-weight:600;font-display:swap}
 html{scroll-padding-top:0}
 :root{--serif:Newsreader,Georgia,serif;--weich:cubic-bezier(.2,.7,.2,1);--rand:max(clamp(1.25rem,5vw,5.6rem),calc(50vw - 820px));
- --voll:100vh;--voll:100lvh;--sv:100vh;--sv:100svh;
- --lesen:max(22vh,170px);--lesen:max(22svh,170px);--gang:max(78vh,520px);--gang:max(78svh,520px);--halt:max(30vh,210px);--halt:max(30svh,210px)} /* stehen und lesen, durch die Tür gehen, ansehen */
+ --voll:100vh;--sv:100vh;--vh:1vh;
+ /* Wege in Scroll-Pixeln: stehen und lesen, durch die Tür gehen, ansehen; Einstieg: Anflug aufs Haus, Flug übers Wasser; Hallenflug. schau.js misst sie hier, die Zahlen stehen nur einmal */
+ --lesen:max(22*var(--vh),170px);--gang:max(78*var(--vh),520px);--halt:max(30*var(--vh),210px);
+ --anflug:max(135*var(--vh),980px);--bar:max(120*var(--vh),820px);--halle:max(130*var(--vh),900px)}
+@supports (height:100svh){:root{--voll:100lvh;--sv:100svh;--vh:1svh}} /* ältere Browser kennen svh nicht: dort gilt 100vh */
+/* Handy und Tablet hochkant: Eine Tür kostet nur noch einen Daumenzug. Zum Lesen bleibt gleich viel Weg, der echte Flug übers Wasser beginnt früher und dauert länger (28.12.2026) */
+@media (max-width:700px),(max-aspect-ratio:1/1){:root{--gang:max(46*var(--vh),320px);--anflug:max(92*var(--vh),640px);--bar:max(135*var(--vh),900px);--halle:max(104*var(--vh),720px)}}
+@media (min-width:701px) and (max-height:470px){:root{--gang:340px;--anflug:660px}} /* Handy quer: gleich kurze Türen */
 .sch{overflow-x:clip}
 .sch section{scroll-margin-top:0}
 .sch h1,.sch h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;text-wrap:balance}
@@ -64,7 +70,23 @@ body:not(.open) .top:not(.solid) .menu .spr a::after,body:not(.open) .top:not(.s
 .hf{position:absolute;z-index:2;inset:0;overflow:hidden;color:var(--petrol)}
 .hf-0,.hf-0 img,.hf-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hf-0 img{max-width:none;object-fit:cover;object-position:50% 50%}
-@media (max-aspect-ratio:9/10){.hf-0 img{--S:max(133.334vw,var(--voll));object-position:calc(50% - clamp(0px,(100vw - var(--S))/2 + 0.3523*var(--S) - max(20px,5vw),(.75*var(--S) - 100vw)/2)) 50%}} /* dieselbe Lage wie quadrat() in schau.js, damit beim Laden nichts rückt */
+/* Hochkant (29.12.2026, Astra: «ganze Wand zeigen»): Am Anfang ist das Quadrat des Hauses nur so gross, dass vom Schild (0.3523) bis zum rechten Bildschirm (0.902) alles zwischen den Seitenrändern Platz hat (--S0).
+   Es liegt zwischen Überschrift (--hb, unterer Rand) und Hinweisfeld (--ht, oberer Rand); die Mitte von Fenstern und Wasserbecken liegt bei 0.56 seiner Höhe, die Fenster beginnen bei 0.31.
+   Oben und unten decken zwei weiche Ränder ab (hf-r), beim Anflug wächst das Quadrat und sie schrumpfen (--a aus schau.js). schau.js misst --S0, --ox0, --oy0 hier (HM), die Rechnung steht nur einmal */
+.hf-r{display:none}
+@media (max-aspect-ratio:9/10){
+ .hf{--H:max(var(--sv),540px);--Sc:max(133.334vw,var(--H));--rd:max(20px,5vw);--S0:min(var(--Sc),(100vw - 2*var(--rd))*1.819);
+  --ox0:clamp(100vw - .96875*var(--S0),var(--rd) - .3523*var(--S0),-.125*var(--S0));
+  --hb:min(106px + .8vh + 37.2vw,.31*var(--sv) - 12px + .8vh);--ht:calc(var(--sv) - 138px - var(--hin,0px));
+  --oy0:clamp(min(0px,var(--H) - var(--S0)),max((var(--hb) + var(--ht))/2 - .56*var(--S0),var(--hb) + 8px - .31*var(--S0)),max(0px,var(--H) - var(--S0)));
+  --bo:max(0px,var(--oy0));--bu:max(0px,var(--H) - var(--oy0) - var(--S0));--Fo:min(88px,3*var(--bo));--Fu:min(88px,3*var(--bu))}
+ .flug .hf{--H:var(--voll)}
+ .hf-0 img{inset:auto;left:calc(var(--ox0) + .125*var(--S0));top:var(--oy0);width:calc(.84375*var(--S0));height:var(--S0)}
+ .hf-r{display:block;position:absolute;left:0;right:0;pointer-events:none;transform:scaleY(calc(1 - var(--a,0)))}
+ .hf-ro{top:0;height:calc(var(--bo) + var(--Fo));transform-origin:50% 0;background:linear-gradient(180deg,#DDD6CD calc(100% - var(--Fo)),rgba(221,214,205,.8) calc(100% - .72*var(--Fo)),rgba(221,214,205,.5) calc(100% - .46*var(--Fo)),rgba(221,214,205,.2) calc(100% - .2*var(--Fo)),rgba(221,214,205,0))}
+ .hf-ru{bottom:0;height:calc(var(--bu) + var(--Fu));transform-origin:50% 100%;background:linear-gradient(0deg,#CCC5BB calc(100% - var(--Fu)),rgba(204,197,187,.8) calc(100% - .72*var(--Fu)),rgba(204,197,187,.5) calc(100% - .46*var(--Fu)),rgba(204,197,187,.2) calc(100% - .2*var(--Fu)),rgba(204,197,187,0))}
+}
+@media (max-aspect-ratio:9/10) and (max-height:700px){.hf{--hb:calc(106px + .8vh + .93*min((100vw - 2*var(--rand))/(var(--bs) + .3),4.4rem))}} /* niedriges Handy: die Überschrift steht auf einer Zeile */
 .hf-cv{visibility:hidden;transform-origin:0 0;pointer-events:none}
 .hf.laeuft .hf-cv,.hf.laeuft .hf-live{visibility:inherit} /* nicht «visible»: sonst bleibt nach einem schnellen Ruck am Mausrad der Türrahmen stehen, obwohl man schon durch ist */
 .hf.laeuft .hf-0{visibility:hidden}
@@ -87,27 +109,33 @@ body:not(.open) .top:not(.solid) .menu .spr a::after,body:not(.open) .top:not(.s
 .hf-satz h1 small{display:block;margin:0 0 .85rem;font:600 clamp(.95rem,1.18vw,1.15rem)/1.25 "Hanken Grotesk",sans-serif;letter-spacing:0}
 .hf-satz p{margin:clamp(.8rem,2.2vh,1.5rem) 0 0;color:#12363B;font-weight:500;text-wrap:pretty}
 .hf-satz .p2{display:none;margin-top:.5rem;font-size:.9em;font-weight:400}
-.hf-satz .nl-l{margin-top:.35rem}
+.hf-satz .hf-k{margin-top:clamp(.85rem,2.2vh,1.4rem);padding:.86rem 1.45rem;font-size:1.04rem}
+.hf-k .arrow{display:inline-block;flex:none;width:22px;height:14px;font-size:0;background:currentColor;-webkit-mask:var(--k-arrow) center/contain no-repeat;mask:var(--k-arrow) center/contain no-repeat;transition:transform .35s var(--weich)}
+.hf-k:hover .arrow{transform:translate(3px,-2px) rotate(-8deg)}
 .hf-fuss{display:none}
 .bb-ctl.hf-halt{position:absolute;z-index:2;left:var(--rand);top:auto;right:auto;bottom:calc(var(--voll) - var(--sv) + 22px + var(--hin,0px));color:var(--petrol)}
 .spr-da .hf{--hin:48px} /* mit Sprachhinweis steht der erste Bildschirm 48 px tiefer: Taste und Hinweis bleiben trotzdem ganz sichtbar */
 .weg :is(.hf-halt,.hf-fuss){opacity:0;visibility:hidden}
 .hf-halt,.hf-fuss{transition:opacity .25s ease,visibility .25s}
 @media (min-aspect-ratio:9/10) and (min-width:1300px) and (min-height:760px){.hf-satz .p2{display:block}}
-@media (min-aspect-ratio:9/10) and (max-height:600px){.spr-da .hf-satz .nl-l{display:none}} /* solange der Sprachhinweis oben steht, fehlt unten der Platz für die Abkürzung */
+@media (min-aspect-ratio:9/10) and (max-height:600px){.spr-da .hf-satz .hf-k{display:none}} /* solange der Sprachhinweis oben steht, fehlt unten der Platz für die Abkürzung */
 @media (min-aspect-ratio:9/10) and (max-height:650px){.hf-satz .p1 span{display:none}} /* niedrige Fenster: nur, was man tun kann, sonst reicht der Text bis zur Pausentaste */
-@media (min-aspect-ratio:9/10) and (max-height:470px){.hf-satz p{display:none}.hf-satz .nl-l{margin-top:.6rem}
+@media (min-aspect-ratio:9/10) and (max-height:470px){.hf-satz p{display:none}.hf-satz .hf-k{margin-top:.6rem}
 }
 @media (min-aspect-ratio:9/10) and (max-height:650px){.bb-ctl.hf-halt{left:auto;right:var(--rand);bottom:calc(var(--voll) - var(--sv) + 12px + var(--hin,0px));background:var(--petrol);color:#F7F2E7}} /* niedrige Fenster und Handy quer: unter der Schrift ist kein Platz für die Taste, sie steht rechts unten */
 @media (max-aspect-ratio:9/10){
  .hf-satz{width:auto;right:var(--rand);top:calc(80px + .8vh);transform:none}
  .hf-satz h1{--gr:min(20vw,calc((.31*var(--sv) - 118px)/1.86))}
  .hf-satz h1 small{margin-bottom:.45rem}
- .hf-satz :is(p,.nl-l){display:none}
- .hf-fuss{display:block;position:absolute;z-index:1;left:var(--rand);right:var(--rand);bottom:calc(var(--voll) - var(--sv) + 14px + var(--hin,0px));box-sizing:border-box;padding:.75rem 4.6rem .2rem 1.05rem;border-radius:14px;background:rgba(9,40,45,.95);color:#F7F2E7;font-size:1rem;line-height:1.4}
- .hf-fuss p{margin:0;text-wrap:pretty}
- .bb-ctl.hf-halt{left:auto;right:calc(var(--rand) + 14px);bottom:calc(var(--voll) - var(--sv) + 14px + var(--fh,88px)/2 - 22px + var(--hin,0px));color:#F7F2E7}
+ .hf-satz :is(p,.hf-k){display:none}
+ .hf-fuss{display:block;position:absolute;z-index:1;left:var(--rand);right:var(--rand);bottom:calc(var(--voll) - var(--sv) + 14px + var(--hin,0px));box-sizing:border-box;padding:.7rem .8rem .8rem;border-radius:16px;background:rgba(9,40,45,.95);color:#F7F2E7;font-size:1rem;line-height:1.4}
+ .hf-fuss p{margin:0 .25rem .6rem;text-wrap:pretty}
+ .hf-fuss .hf-k{width:calc(100% - 54px);min-height:46px;box-sizing:border-box;justify-content:center;padding:.5rem .9rem;font-size:1rem;line-height:1.15;text-align:center}
+ .bb-ctl.hf-halt{left:auto;right:calc(var(--rand) + .8rem);bottom:calc(var(--voll) - var(--sv) + 14px + .8rem + 1px + var(--hin,0px));color:#F7F2E7}
 }
+html:not(.flug) .hf-fuss .hf-k{width:100%} /* ohne Filme gibt es keine Pausentaste: der Knopf nutzt die ganze Breite */
+@media (max-aspect-ratio:9/10) and (max-width:379px){.hf-fuss .hf-k .arrow{display:none}} /* schmales Handy: der Knopftext bleibt auf einer Zeile */
+@media (max-aspect-ratio:9/10) and (min-width:600px){.hf-fuss{right:auto;width:430px}.bb-ctl.hf-halt{right:auto;left:calc(var(--rand) + 430px - .8rem - 44px)}} /* Tablet hochkant: das Hinweisfeld bleibt handlich */
 @media (max-aspect-ratio:9/10) and (max-height:700px){.hf-satz h1{--gr:min(calc((100vw - 2*var(--rand))/(var(--bs) + .3)),4.4rem)}.hf-satz h1 span{display:inline}}
 html:not(.js-on) .hf-brett{visibility:visible}
 html:not(.js-on) .hf-halt{display:none}
@@ -119,7 +147,7 @@ html:not(.flug) .sz-bar :is(.an-site,.fk,.sz-cv,.hf-halt){display:none}
 
 /* ---------- Was hinter der Tür liegt ---------- */
 .sz-f{position:relative;height:var(--sv);max-height:56.5vw;overflow:hidden}
-.sz-f img,.sz-f video,.sz-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.sz-f img,.sz-f video,.sz-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--oy,0%);display:block}
 .sz-bar .sz-f img,.sz-halle .sz-f img{object-position:50% 50%}
 .sz-f :is(video,canvas){visibility:hidden}
 .sz-f :is(video,canvas).sichtbar{visibility:visible}
@@ -127,9 +155,10 @@ html:not(.flug) .sz-bar :is(.an-site,.fk,.sz-cv,.hf-halt){display:none}
 html:not(.flug) .sz-halle .sz-bild{display:none}
 
 /* ---------- Mit Bewegung: die Bühne steht, während man scrollt ---------- */
-.flug .sz{height:calc(var(--lesen) + var(--gang) + var(--halt) + 2*var(--voll));margin-top:calc(-1*var(--voll));background:none;pointer-events:none}
-.flug .sz-bar{height:calc(max(135vh,980px) + max(120vh,820px) + var(--halt) + 2*var(--voll));height:calc(max(135svh,980px) + max(120svh,820px) + var(--halt) + 2*var(--voll));margin-top:0} /* Anflug, Flug über den See, ansehen */
-.flug .sz-halle{height:calc(var(--lesen) + var(--gang) + max(130vh,900px) + 2*var(--voll));height:calc(var(--lesen) + var(--gang) + max(130svh,900px) + 2*var(--voll))}
+.flug .sz{height:calc(var(--lesen) + var(--gf,1)*var(--gang) + var(--halt) + 2*var(--voll));margin-top:calc(-1*var(--voll));background:none;pointer-events:none}
+.flug .sz-bar{height:calc(var(--anflug) + var(--bar) + var(--halt) + 2*var(--voll));margin-top:0} /* Anflug, Flug über den See, ansehen */
+.flug .sz-halle{height:calc(var(--lesen) + var(--gf,1)*var(--gang) + var(--halle) + 2*var(--voll))}
+.sp~.sp,.sp~.sz-halle{--gf:.62} /* 29.12.2026: ab der dritten Tür kennt man den Weg, der Gang durch die Tür ist kürzer (Astra). --lesen bleibt */
 .flug .sz-b{position:sticky;top:0;height:var(--voll);pointer-events:auto}
 .flug .wa{position:absolute;inset:0;min-height:0}
 .flug .sz-bild{position:absolute;z-index:1;inset:0;clip-path:inset(100% 0 0 0)}
@@ -252,7 +281,7 @@ video:not([controls])::-webkit-media-controls-start-playback-button{display:none
 .hs-t p{margin:calc(var(--z)*2) 0 0;font-size:calc(var(--z)*2.2);line-height:1.42}
 .hs-t u{margin-top:calc(var(--z)*2.8);padding:.78em 1.25em;font-size:calc(var(--z)*2.3*var(--k))}
 .hs-s:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .hs-m{inset:0;border:0}
-.hs-s:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .hs-m::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(9,20,18,.72),rgba(9,20,18,.36) 34%,rgba(9,20,18,.8))}
+.hs-s:is([data-b="gastro"],[data-b="industrie"],[data-b="andere"]) .hs-m::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(9,20,18,.72),rgba(9,20,18,.46) 34%,rgba(9,20,18,.8))}
 .hs-s[data-b="gastro"] .hs-t{left:9%;right:9%;width:auto;align-items:center;text-align:center}
 .hs-s[data-b="gastro"] .hs-t strong{font-style:italic;font-size:calc(var(--z)*7*var(--k))}
 .hs-s:is([data-b="industrie"],[data-b="andere"]) .hs-t{width:62%;justify-content:flex-end;bottom:calc(var(--z)*5)}
@@ -314,14 +343,15 @@ html:not(.js-on) .top{position:absolute}
  .sch .wa-licht{height:calc(var(--voll) - var(--sv) + max(34px,6vh) + 2px)}
  .sch .breit .wa-hof{aspect-ratio:1.02;max-width:100%}
  .sch .hoch .wa-hof{aspect-ratio:.7}
- /* Halle: breite Öffnung über den ganzen Bildschirm, darin läuft der Flug quer und scharf */
+ /* Halle: breite Öffnung über den ganzen Bildschirm mit dem weiten Bild (Ball und Tor). Dahinter liegt der hohe Film; das weite Bild ragt links und rechts über ihn hinaus (--wl, --wr), siehe Tuer.messe in schau.js */
+ .flug .sz-halle .sz-f{overflow:visible}
+ .flug .sz-halle .sz-f img{left:calc(-100%*var(--wl));width:calc(100%*(1 + var(--wl) + var(--wr)));max-width:none}
  .sch .sz-halle .wa-hof{flex:0 1 auto;align-self:stretch;width:auto;max-width:none;margin:auto calc(-1*var(--rand)) 0;aspect-ratio:1.25;min-height:0}
  .sz-halle .wa-b{inset:0}
- .sz-halle .wa-b img{object-position:50% 50%}
- .flug .sz-halle{height:calc(var(--lesen) + var(--gang) + max(70vh,480px) + 2*var(--voll));height:calc(var(--lesen) + var(--gang) + max(70svh,480px) + 2*var(--voll))}
+ .sz-halle .wa-b img{object-position:50% 100%} /* ohne Skript (Bewegung reduziert): der Ball bleibt ganz im Tor */
  .wa-t h2{font-size:min(12.4vw,9vh,6.4rem);line-height:.97}
  .wa-t p{margin-top:.8rem;font-size:clamp(1.06rem,2.5vw,1.5rem)}
- .wa-t small{margin-top:.6rem;font-size:.9rem;line-height:1.42}
+ .wa-t small{margin-top:.6rem;font-size:1.04rem;line-height:1.4} /* 29.12.2026: Hinweise am Handy 16 % grösser (Astra) */
  .sz-f{max-height:none;height:175vw;max-height:var(--sv)}
 }
 @media (min-width:1000px) and (max-width:1199px){.ih .bk-name input{padding:0 .9rem;font-size:1.06rem}.ih-name{gap:.6rem}.ih-name .btn{padding:0 1.15rem;font-size:1rem}}
@@ -334,15 +364,18 @@ html:not(.js-on) .top{position:absolute}
  .ih-kopf h2{font-size:min(9vw,8vh,5.2rem)}
  .hs-k span,.hs-t p{display:none}
  .hs-auf{display:block;position:absolute;z-index:2;left:50%;bottom:7%;transform:translateX(-50%);padding:.72rem 1.15rem;border-radius:99px;background:var(--petrol);color:#fff;font:600 clamp(.84rem,calc(var(--e)*.25),1rem)/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap;box-shadow:0 3px 14px rgba(20,14,8,.34)} /* hochkant steht der grosse Knopf über dem Haus: hier noch einmal an der Tür */
- .ih-br{margin-top:0}
- .ih-kopf{order:1}.ih-name{order:2}.ih-tuer{order:3}.ih-br{order:4}.ih-mehr{order:5}
+ .ih-br{margin-top:1rem}
+ .ih-kopf{order:1}.ih-name{order:2}.ih-br{order:3}.ih-tuer{order:4}.ih-mehr{order:5}
 }
 /* Handy hochkant: ausgeschnittene Fassade (handy.webp) */
 @media (max-width:999px) and (max-aspect-ratio:59/100){.hs-haus{left:28.893%;right:28.893%}}
 @media (max-width:700px){
  :root{--rand:20px}
  .fk{right:14px;padding:4px;background:rgba(7,22,29,.86)}
- .fk-n{padding:9px 14px;font-size:.9rem}
+ .fk-n{padding:9px 14px;font-size:1rem}
+ /* 29.12.2026: kleine Hinweise am Handy 15 bis 20 % grösser (Astra) */
+ .ih .bk-small{font-size:.95rem}.ih .bk-note,.ih .bk-priv{font-size:1rem}.ih .bk-chip{font-size:.97rem}.ih .bk-price{font-size:1.04rem}
+ .sch~.ew .ew-bar .l b{font-size:.94rem}.sch~.ew .ew-site .ew-lab{font-size:.86rem}.sch~.ew .ew-site .ew-note{font-size:1rem}.sch~.ew .ew-site .ew-foot small{font-size:.95rem}
  .flug .fk{bottom:calc(var(--voll) - var(--sv) + 14px)}
  .top .wrap{height:66px}
  .top-tel{display:none!important}
@@ -357,9 +390,16 @@ html:not(.js-on) .top{position:absolute}
  .as-k{margin-top:1.1rem;padding:.85rem 1.25rem;font-size:1rem}
  .ih-r{--pt:3.6rem}
  .ih-kopf h2{font-size:clamp(2.6rem,12.4vw,3.6rem)}
- .ih-name{grid-template-columns:1fr}
- .ih-name .btn{width:100%;justify-content:center;box-sizing:border-box}
- .ih-br{grid-template-columns:1fr}
+ /* 30.12.2026 Astra: die Branche gleich unter dem Namen, als eine Zeile zum Wischen; der Knopf folgt danach, die Tür bleibt nah */
+ .ih-name{display:contents}
+ .ih .bk-name{order:2;margin-top:clamp(1.3rem,3.2vh,2.2rem)}
+ .ih-name .btn{order:4;width:100%;justify-content:center;box-sizing:border-box;margin-top:.8rem}
+ .ih .ih-ziele .bk-name{margin-top:0}
+ .ih-br{order:3;grid-template-columns:auto minmax(0,1fr);gap:.8rem;align-items:center;margin:.75rem calc(-1*var(--rand)) 0 0}
+ .ih-br .bk-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px var(--rand) 4px 4px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+ .ih-br .bk-chips::-webkit-scrollbar{display:none}
+ .ih .bk-chip{flex:none;white-space:nowrap}
+ .ih-tuer{order:5;margin-top:1.7rem}.ih-mehr{order:6}
  .k-duo{margin-top:1.6rem}
 }
 /* kleines, niedriges Handy: die Quelle weicht, damit die Tür gross genug bleibt */
@@ -388,3 +428,101 @@ html:not(.js-on) .top{position:absolute}
 .ew .ew-x:focus-visible{outline:2px solid #0B353B;outline-offset:-3px;border-radius:99px;box-shadow:none}
 
 .ew-copy p{text-wrap:pretty}.ew-site[data-b="gastro"] .ew-copy p{text-wrap:balance} /* kein einzelnes Wort auf der letzten Zeile */
+
+/* 30.12.2026 Leiste unter jedem Beispiel (Astra: Demo sichtbarer, Orientierung behalten): Name und «1/5», der Knopf, die Pausentaste. Sie hat die Farbe der Wand, durch die man gekommen ist, und der Film endet genau darüber (schau.js: U, LH). So verdeckt nie eine Taste etwas vom Beispiel */
+.sch{--lbh:78px;--dmw:400px}
+.sz{--kb:#C9A45A;--kc:#0B2A2F}.sz:is([data-k=flachdach],[data-k=cafe]){--kb:#14130F;--kc:#fff}
+.lb{position:relative;z-index:6;box-sizing:border-box;min-height:var(--lbh);padding:8px var(--rand);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:var(--w);color:var(--i)}
+.flug .sp .sz-bild{background:var(--w)}
+.flug .lb{position:absolute;left:0;right:0;bottom:0;height:calc(var(--lbh) + var(--voll) - var(--sv));padding-bottom:calc(8px + var(--voll) - var(--sv));background:none;transition:padding-right .3s ease}
+.flug .lb>:not(.dm-p){opacity:0;translate:0 16px;transition:opacity .15s ease,translate 0s .15s}
+.flug .da .lb>:not(.dm-p){opacity:1;translate:none;transition:opacity .4s .12s ease,translate .5s .12s var(--weich)}
+.flug .sz:not(.da) .lb{pointer-events:none}
+.flug.fab-da .lb{padding-right:calc(var(--rand) + 66px)} /* macht dem WhatsApp-Knopf Platz, der beim Hochscrollen kommt */
+.lb-n{font-weight:600;font-size:1.32rem;line-height:1.15;white-space:nowrap}
+.lb-n i{margin-left:.5rem;font-style:normal;font-weight:400;font-variant-numeric:tabular-nums}
+.lb-k{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;box-sizing:border-box;min-height:58px;padding:.5rem 1.9rem;border:0;border-radius:99px;background:var(--kb);color:var(--kc);font-weight:600;font-size:1.24rem;line-height:1.12;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;transition:filter .25s ease}
+.lb-k:hover{filter:brightness(1.1)}
+.lb .bb-ctl{justify-self:end;color:var(--i)}
+.lb .bb-ctl::before{background:conic-gradient(currentColor calc(var(--p,0)*360deg),rgba(140,140,140,.5) 0)}
+@keyframes lb-ruf{0%,100%{transform:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--kb) 70%,transparent)}45%{transform:scale(1.045);box-shadow:0 0 0 16px transparent}}
+.flug .da .dm:not(.war) .dm-auf{animation:lb-ruf 1.5s 1s 2 ease-out}
+.dm .dm-auf[aria-expanded="true"]{visibility:hidden} /* offene Demo: nur noch ein Knopf, der nächste Schritt im Feld (Astra) */
+/* Demo: zwei Fragen und die Zusammenfassung. Es wird nichts gesendet */
+.dm-p{position:absolute;z-index:2;left:50%;bottom:calc(100% + 14px);width:var(--dmw);margin-left:calc(var(--dmw)/-2);box-sizing:border-box;padding:1.05rem 1.1rem 1.15rem;border-radius:18px;background:#F7F2E7;color:#0B2A2F;box-shadow:0 14px 44px rgba(0,0,0,.34);font-size:1.2rem;line-height:1.4;text-align:left}
+.dm-p[hidden],.dm-s[hidden]{display:none}
+.dm-t{display:block;margin:0 2.4rem .55rem 0;font-size:1.34rem;line-height:1.25}
+.dm-x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#0B2A2F;font-size:1.6rem;line-height:1;cursor:pointer}
+.dm-s p{margin:0 0 .6rem}
+.dm-w{display:flex;flex-wrap:wrap;gap:.5rem}
+.dm-o{min-height:50px;padding:.5rem .95rem;border:1.5px solid #0B353B;border-radius:12px;background:#fff;color:#0B2A2F;font-weight:600;font-size:1.14rem;line-height:1.2;font-family:inherit;cursor:pointer}
+@media (hover:hover){.dm-o:hover{background:#0B353B;color:#fff}}
+.dm-o:active{background:#0B353B;color:#fff}
+.dm-o:focus-visible{outline:3px solid #0F4A53;outline-offset:2px}
+.dm-e{display:block;white-space:pre-line;font-weight:600;margin:0 0 .5rem;padding:.7rem .85rem;border-radius:12px;background:#fff;border:1.5px solid #C9A45A;font-size:1.2rem}
+.dm-s .dm-v{margin:0 0 .3rem;font-weight:600}
+.dm-s small{display:block;margin:0 0 .8rem;font-size:1.08rem;color:#3d5257}
+.dm-c{width:100%;box-sizing:border-box;justify-content:center;min-height:50px;padding:.6rem 1rem;font-size:1.12rem;text-align:center}
+.dm-n{display:block;margin:.55rem auto 0;min-height:44px;padding:.3rem .8rem;border:0;background:none;color:#0B353B;font-weight:600;font-size:1.04rem;line-height:1.2;font-family:inherit;text-decoration:underline;cursor:pointer}
+.dm-p{max-height:calc(var(--sv) - var(--lbh) - 22px);overflow-y:auto;overscroll-behavior:contain}
+.sz-f:has(~.dm){cursor:pointer}
+.sp .sz-f::after{content:"";position:absolute;inset:0;background:rgba(6,16,20,.56);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sp .sz-bild:has(.dm-p:not([hidden])) .sz-f::after{opacity:1} /* offene Demo: das Beispiel tritt zurück, das Feld steht klar davor */
+/* Computer: Begleittexte unter den Überschriften 20 % grösser (Astra) */
+@media (min-width:901px) and (min-height:601px){.sch{--dmw:clamp(480px,38vw,580px)}
+ .dm-p{padding:1.5rem 1.6rem 1.6rem;border-radius:22px;font-size:1.44rem}.dm-t{font-size:1.7rem;margin-bottom:.8rem}.dm-s p{margin-bottom:.8rem}.dm-w{gap:.65rem}
+ .dm-o{min-height:58px;padding:.6rem 1.2rem;font-size:1.36rem}.dm-e{font-size:1.44rem;padding:.9rem 1.1rem;margin-bottom:.7rem}.dm-s small{font-size:1.24rem;margin-bottom:1rem}.dm-c{min-height:60px;font-size:1.3rem}.dm-n{font-size:1.2rem}.dm-x{right:10px;top:10px;font-size:1.9rem}}
+@media (min-width:901px){.wa-t p{font-size:calc(1.2*clamp(1.06rem,1.5vw,1.5rem))}.wa-t small{font-size:1.1rem}.hf-satz p{font-size:1.2em}}
+@media (max-width:700px){
+ .sch{--lbh:72px}
+ .lb{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+ .lb-n span{display:none}.lb-n i{margin:0;font-size:1.12rem;font-weight:600}
+ .lb-k{min-height:54px;padding:.4rem .8rem;font-size:1.1rem}
+ a.lb-k .arrow{display:none}
+ .dm-p{left:14px;right:14px;width:auto;margin:0;font-size:1.06rem}.dm-t{font-size:1.2rem}.dm-o{font-size:1.04rem;min-height:48px}.dm-e{font-size:1.1rem}.dm-s small{font-size:1rem}.dm-c{font-size:1.04rem}
+}
+@media (max-height:600px){.sch{--lbh:60px}.lb-k{min-height:46px;padding:.35rem 1.4rem;font-size:1.08rem}.lb-n{font-size:1.14rem}}
+@media (max-height:470px) and (min-aspect-ratio:1/1){.sch{--dmw:560px}.dm-p{bottom:calc(100% + 8px);padding:.6rem 1rem .5rem;font-size:1.02rem;line-height:1.3}.dm-t{margin-bottom:.25rem;font-size:1.14rem}.dm-s p{margin-bottom:.35rem}.dm-e{padding:.45rem .8rem;margin-bottom:.35rem;font-size:1.04rem}.dm-s small{margin-bottom:.45rem;font-size:.98rem}.dm-c{min-height:44px;font-size:1.02rem}.dm-n{margin-top:.1rem}.dm-o{min-height:44px;font-size:1.02rem}} /* Handy quer: flaches, breites Feld */
+@media (max-height:600px) and (max-width:700px){.lb-k{padding:.35rem .7rem;font-size:1.02rem}}
+
+/* Szenen ohne Tür: Kugel (Glace) und Tasse (Kaffee), Lage und Flug in schau.js (ziel, fliege) */
+.kg{display:none}
+.sp~.sp[data-ohne]{--gf:.9}
+.flug .sz[data-ohne] .wa::before{display:none}
+.flug .sz[data-ohne] .wa-hof{visibility:hidden}
+.flug .sz[data-ohne] .wa{background:radial-gradient(circle at var(--kx,70%) var(--ky,50%),var(--kl) 0,rgba(255,255,255,0) var(--kr,50vmax))}
+.sz[data-ohne=kugel]{--kl:rgba(255,190,110,.26)}.sz[data-ohne=tasse]{--kl:rgba(255,255,255,.34)}
+.flug .kg{display:block;position:absolute;z-index:2;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+.kg img{display:block;width:100%;height:100%;will-change:transform}
+.sz[data-ohne=kugel] .kg::before{content:"";position:absolute;inset:12% -4% -12% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62) 52%,rgba(0,0,0,0));opacity:var(--s,1)}
+.flug .sz[data-ohne]:not(.da) .sz-f video{visibility:hidden}
+@media (min-aspect-ratio:1001/1000){.flug .sz[data-ohne=tasse] .wa-l .wa-t{left:52vw}}
+@media (min-aspect-ratio:1001/1000) and (min-width:901px){.flug .sz[data-ohne=tasse] .wa-t h2{font-size:min(7.2vw,11.4vh,10.4rem)}} /* fünf kurze Zeilen neben der Tasse: bei 1920x1080 und breiter stiess der Titel sonst oben an */
+.flug .sz[data-k=cafe] .sz-f :is(img,video){height:calc(100% + 4px)} /* am unteren Rand der Aufnahme schaut sonst ein feiner Strich des nächsten Abschnitts hervor */
+/* Handy: grosse Fenster zum Wischen, gleiche Wand und gleiche Rahmen wie im Einstieg */
+.ub{display:none}
+@media (max-aspect-ratio:9/10){
+ .sch .ub{padding:0}
+ .ub{display:block;position:relative;background:linear-gradient(180deg,#DDD6CD,#D3CABF 70%,#C6BDB1);color:#0B353B}
+ .flug .ub{height:calc(110px + 2*var(--voll));margin-top:calc(-1*var(--voll))}
+ .ub-b{box-sizing:border-box;height:var(--sv);min-height:480px;padding:clamp(4.4rem,9.5vh,6.6rem) 0 clamp(.9rem,2.4vh,1.6rem);display:flex;flex-direction:column;overflow:hidden}
+ .flug .ub-b{position:sticky;top:0}
+ .ub h2{margin:0 var(--rand);font-size:min(9.6vw,6.4vh,4.6rem);line-height:1.02;text-wrap:balance}
+ .ub p{margin:.55rem var(--rand) clamp(.8rem,2.2vh,1.3rem);font-size:1.08rem;line-height:1.4}
+ .ub-l{flex:1 1 0;min-height:0;margin:0;padding:0 var(--rand) 4px;list-style:none;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--rand);scrollbar-width:none;overscroll-behavior-x:contain}
+ .ub-l::-webkit-scrollbar{display:none}
+ .ub-l{container-type:size}
+ .ub-l li{flex:none;width:58vw;width:min(74vw,calc((100cqh - 3.1rem)*.65));scroll-snap-align:start} /* das ganze Bild ist zu sehen, nichts wird abgeschnitten */
+ .ub-k{display:block;color:inherit;text-decoration:none}
+ .ub-r{display:block;box-sizing:border-box;aspect-ratio:.652;overflow:hidden;border:7px solid #15120F;border-radius:3px;background:#15120F;box-shadow:0 2px 3px rgba(20,14,8,.35),0 16px 26px -8px rgba(20,14,8,.45)}
+ .ub-r img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+ .ub-n{display:flex;justify-content:space-between;align-items:baseline;padding:.75rem .1rem 0;font-size:1.16rem;line-height:1.2}
+ .ub-n b{font-weight:600}.ub-n i{font-style:normal;font-variant-numeric:tabular-nums}
+ .ub .hf-k{align-self:flex-start;margin:clamp(.8rem,2.2vh,1.2rem) var(--rand) 0;min-height:48px;padding:.6rem 1.3rem;font-size:1.04rem}
+}
+/* Computer: Begleittexte in «Ihr Haus» und im Kontakt grösser (Astra: Schrift) */
+@media (min-width:901px){
+ .hf-satz .p2{font-size:1.14em}
+ .ih .bk-chip{font-size:1.02rem}.ih .bk-name{font-size:1.08rem}.ih .bk-priv{font-size:1.02rem}.ih .bk-goal{font-size:1.08rem}.ih .bk-note{font-size:1rem}.ih .bk-small{font-size:.98rem}.ih .bk-price{font-size:1.08rem}
+ #kontakt form label{font-size:1rem}#kontakt form .small,#kontakt form .req-note{font-size:.95rem}#kontakt form .btn{font-size:1.05rem}#kontakt .side p{font-size:1.1rem}#kontakt .k-duo span{font-size:1.06rem}
+}
