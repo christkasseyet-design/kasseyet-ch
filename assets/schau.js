@@ -86,7 +86,7 @@ function Tuer(el){
     if(v){P.w=Math.max(W,H*v);P.h=P.w/v;P.x=(W-P.w)/2;P.y=(H-P.h)*(halle?.82:.5);} /* Halle: in niedrigen Fenstern steht zuerst der Ball ganz im Bild */
     var bw=s.oeff.offsetWidth,bh=s.oeff.offsetHeight,k=Math.min(1,Math.max(bw/(P.w*B),bh/(P.h*(1-u)),zahl(hoch&&el.hasAttribute("data-zo")?"zo":"z",0))); /* z: Das Bild ist grösser als die Tür. Man sieht wie im echten Leben nur einen Teil des Raums, bis man drin ist */
     if(s.satz){s.ta=s.satz.offsetLeft;s.tb=s.satz.offsetTop;}
-    s.W=W;s.H=H;s.U=U;s.P=P;s.x=x;s.y0=y;s.w=bw;s.h=bh;s.k0=k;s.fx=fx;s.fy=fy;s.bl=bl;s.br=br;
+    s.W=W;s.H=H;s.U=U;s.P=P;s.x=x;s.y0=y;s.w=bw;s.h=bh;s.k0=k;s.u=u;s.fx=fx;s.fy=fy;s.bl=bl;s.br=br;
    s.zx=x+bw/2;s.zy=y+.52*bh;
     s.X0=zw(x+bw/2-fx*P.w*k,x+bw-(1+br)*P.w*k,x+bl*P.w*k);s.Y0=zw(y+bh/2-fy*P.h*k,y+bh-P.h*(1-u)*k,y);
     s.f.style.width=P.w.toFixed(2)+"px";s.f.style.height=P.h.toFixed(2)+"px";
@@ -106,7 +106,7 @@ function Tuer(el){
     else if(ku){var li=t.offsetLeft+t.offsetWidth+.025*W,re=W-Math.max(24,.04*W);g=Math.min(.7*sv,re-li);x=(li+re)/2;y=.5*sv;}
     else{var gr=t.offsetLeft-.035*W;g=Math.min(1.16*sv,2*(gr-.13*W));x=gr-g/2;y=.5*sv;}
     var o=el.kgOrt;if(o){x=o.x;y=o.y;g=o.g;} /* Wandbild: Kugel im runden Fenster, Tasse auf dem Tisch */
-    s.D={x0:x,y0:y,d0:g,x1:(W-a[0]*k)/2+m[0]*a[0]*k+(c[0]-.5)*b,y1:(H-a[1]*k)*OY+m[1]*a[1]*k+(c[1]-.5)*b,d1:c[2]*b,c:c,B:g/c[2],rot:ku?-64:-28,bogen:ku?.07*H:0};
+    s.D={x0:x,y0:y,d0:g,x1:(W-a[0]*k)/2+m[0]*a[0]*k+(c[0]-.5)*b,y1:(H-a[1]*k)*OY+m[1]*a[1]*k+(c[1]-.5)*b,d1:c[2]*b,c:c,B:g/c[2],rot:ku?-64:-28,glas:!!(o&&o.hub),bogen:ku?Math.max(.07*H,o&&o.hub?1.4*(o.hub-.25*(y-((H-a[1]*k)*OY+m[1]*a[1]*k+(c[1]-.5)*b))):0):0} /* hub: Die Kugel steigt zuerst ganz aus dem Glas (waende.js) */;
     var z=s.kg.style;z.width=z.height=s.D.B.toFixed(1)+"px";z.transformOrigin=100*c[0]+"% "+100*c[1]+"%";s.kg.firstElementChild.style.transformOrigin=z.transformOrigin;
     s.wa.style.setProperty("--kx",x.toFixed(0)+"px");s.wa.style.setProperty("--ky",y.toFixed(0)+"px");s.wa.style.setProperty("--kr",(g*.95).toFixed(0)+"px");
   };
@@ -119,27 +119,30 @@ function Tuer(el){
     s.kg.style.transform="translate3d("+(x-D.c[0]*D.B).toFixed(2)+"px,"+(y-D.c[1]*D.B).toFixed(2)+"px,0) scale("+g.toFixed(4)+")";
     if(el.wFlug)el.wFlug(e,x,y,r); /* Wandbild mit rundem Fenster: Das Fenster geht mit der Kugel mit (waende.js) */
     s.kg.style.opacity=(1-weich(.93,.99,e)).toFixed(3);s.kg.style.visibility=e>=.99?"hidden":"";s.kg.style.setProperty("--s",(1-q).toFixed(3));
-    s.kg.firstElementChild.style.transform="rotate("+(D.rot*(1-q)).toFixed(2)+"deg)";
+    s.kg.firstElementChild.style.transform="rotate("+(D.rot*(1-(D.glas?weich(.03,.31,e):q))).toFixed(2)+"deg)"; /* aus dem Glas: gerade gedreht, bevor der Film neben ihr erscheint, sonst sähe man seine Kugel am Rand vorstehen */
     if(da!==s.da){s.da=da;s.el.classList.toggle("da",da);if(!da){var fi=s.f.querySelector("video");if(fi&&fi.readyState){try{fi.currentTime=0}catch(x2){}}}} /* zurück an der Wand: Der Film steht wieder am Anfang, sonst wären zwei Kugeln zu sehen */
   };
   /* Die Wand wächst pro Scrollschritt immer um denselben Faktor. Mit 1 durch Abstand (wie eine echte Kamera) schoss der Rahmen am Schluss weg und wirkte wie ein Sprung. Das Bild dahinter bleibt fast stehen und rückt nur so weit nach, dass die Öffnung immer ganz gefüllt ist */
   s.lage=function(e){
     var g=Math.pow(s.S,e),W=s.W,H=s.H,P=s.P,cx=s.zx+(W/2-s.zx)*e,cy=s.zy+(H/2-s.zy)*e,l=cx-(s.zx-s.x)*g,t=cy-(s.zy-s.y0)*g,w=s.w*g,u=cy+(s.y0+s.h-s.zy)*g,
-        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H-s.U*(el.hasAttribute("data-wand")?weich(.78,.96,e):weich(0,.7,e)),u) /* Wandbild: Der Film füllt die Tür bis fast zuletzt, erst dann kommt die Fussleiste (sonst stand unter dem Film ein einfarbiger Streifen) */,q=e*e*(3-2*e),k=Math.max(s.k0+(1-s.k0)*q,(re-li)/(P.w*(1+s.bl+s.br)),(un-ob)/P.h);
-    return {g:g,tx:cx-s.zx,ty:cy-s.zy,l:l,t:t,w:w,u:u,k:k,X:zw((cx-s.fx*P.w*k)*(1-q)+P.x*q,re-(1+s.br)*P.w*k,li+s.bl*P.w*k),Y:zw(((t+u)/2-s.fy*P.h*k)*(1-q)+P.y*q,un-P.h*k,ob)}; /* der Gegenstand (fx, fy) bleibt in der Mitte der Tür, bis man fast drin ist */
+        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H-s.U*(el.hasAttribute("data-wand")?weich(.78,.96,e):weich(0,.7,e)),u) /* Wandbild: Der Film füllt die Tür bis fast zuletzt, erst dann kommt die Fussleiste (sonst stand unter dem Film ein einfarbiger Streifen) */,q=e*e*(3-2*e),h=P.h*(1-s.u*(1-weich(.5,.95,e))) /* u: der helle Streifen unter dem Bild bleibt auch beim Gehen draussen, erst zuletzt kommt er dazu */,k=Math.max(s.k0+(1-s.k0)*q,(re-li)/(P.w*(1+s.bl+s.br)),(un-ob)/h);
+    return {g:g,tx:cx-s.zx,ty:cy-s.zy,l:l,t:t,w:w,u:u,k:k,X:zw((cx-s.fx*P.w*k)*(1-q)+P.x*q,re-(1+s.br)*P.w*k,li+s.bl*P.w*k),Y:zw(((t+u)/2-s.fy*P.h*k)*(1-q)+P.y*q,un-h*k,ob)}; /* der Gegenstand (fx, fy) bleibt in der Mitte der Tür, bis man fast drin ist */
   };
   /* e: 0 vor der Tür, 1 hindurch */
   s.geh=function(e){
     if(e===s.e)return;s.e=e;
     if(s.kg){s.fliege(e);return;}
     s.el.classList.toggle("geht",e>0&&e<1);
-    if(s.satz){s.satz.style.opacity=e<=.02?"":(1-weich(.02,.2,e)).toFixed(3);if(e<=0||e>.22)s.satz.style.transform="";}
+    if(s.satz){s.satz.style.opacity=e<=.005?"":(1-weich(el.wAus?.005:.02,el.wAus||.2,e)).toFixed(3); /* wAus: Neben den Wandbildern ist der Satz früher weg, bevor Tür und Gegenstände bei ihm sind */if(e<=0||e>.22)s.satz.style.transform="";}
+    if(el.wOhne){var ow=e<=0?1:1-weich(.3,.75,e);el.wOhne.style.opacity=ow.toFixed(3);el.wOhne.style.visibility=ow?"":"hidden";}
+    if(el.wAus)s.bild.style.background=e>0&&e<.5?"transparent":""; /* sonst schimmert am Türrand je nach Bildschirm ein feiner Strich in der Wandfarbe durch */
     if(e<=0||e>=1){s.wa.style.transform="none";s.f.style.transform=s.P?"translate3d("+s.P.x.toFixed(2)+"px,"+s.P.y.toFixed(2)+"px,0)":"none";s.bild.style.clipPath=e<=0?ZU:"none";}
     else{var a=s.lage(e),r=s.r*a.g;
       s.wa.style.transform="translate3d("+a.tx.toFixed(2)+"px,"+a.ty.toFixed(2)+"px,0) scale("+a.g.toFixed(4)+")";
       s.f.style.transform="translate3d("+a.X.toFixed(2)+"px,"+a.Y.toFixed(2)+"px,0) scale("+a.k.toFixed(4)+")";
       /* Der Satz bleibt beim Losgehen an seinem Platz und blendet aus. Wüchse er mit der Wand, stünden halbe Wörter am Bildrand */
-      if(s.satz&&e<=.22)s.satz.style.transform="translate("+((s.ta-s.zx-a.tx)/a.g+s.zx-s.ta).toFixed(2)+"px,"+((s.tb-s.zy-a.ty)/a.g+s.zy-s.tb).toFixed(2)+"px) scale("+(1/a.g).toFixed(5)+")";
+      /* wSchub: Er weicht dabei dem Gegenstand oder der Tür neben ihm aus, in genau dem Mass, wie sie auf ihn zukommen (waende.js) */
+      if(s.satz&&e<=.22){var sx=el.wSchub?Math.max(10-s.ta,s.zx+a.tx+(el.wSchub-s.zx)*a.g-el.wSchub):0,sy=el.wAus&&!el.wSchub?Math.min(0,a.t-s.y0):0;s.satz.style.transform="translate("+((s.ta+sx-s.zx-a.tx)/a.g+s.zx-s.ta).toFixed(2)+"px,"+((s.tb+sy-s.zy-a.ty)/a.g+s.zy-s.tb).toFixed(2)+"px) scale("+(1/a.g).toFixed(5)+")";}
       s.bild.style.clipPath="inset("+a.t.toFixed(1)+"px "+(s.W-a.l-a.w).toFixed(1)+"px "+(s.H-a.u).toFixed(1)+"px "+a.l.toFixed(1)+"px round "+r.toFixed(1)+"px "+r.toFixed(1)+"px 0 0)";}
     var da=e>=.97;if(da!==s.da){s.da=da;if(!s.spaet)s.el.classList.toggle("da",da);}
   };
@@ -263,7 +266,7 @@ function form(){var v=W/Math.max(1,H-LH);return v<.539?"handy768":v<.607?"handy6
 function url(p,x){return A+"ev-"+p.el.getAttribute("data-k")+"-"+form()+x+V;}
 function setzeBild(pic,u){[].forEach.call(pic.querySelectorAll("source,img"),function(e){var a=e.tagName==="IMG"?"src":"srcset";if(e.getAttribute(a)!==u)e.setAttribute(a,u);});}
 /* In der Tür steht nur das Bild des Betriebs; beim Durchgehen dasselbe, dann startet der Film mit der Website. Ohne Film (angehalten, Datensparen) gleich die ganze Website */
-function bilder(){P.forEach(function(p){setzeBild(p.el.querySelector(".wa-b"),url(p,"-bild.webp"));setzeBild(p.el.querySelector(".sz-f"),url(p,flug&&!halt&&!p.ersatz?"-bild.webp":".webp"));});}
+function bilder(){P.forEach(function(p){var o=p.el.wOhne,u=url(p,o?"-ohne.webp":"-bild.webp");setzeBild(p.el.querySelector(".wa-b"),u);setzeBild(p.el.querySelector(".sz-f picture"),url(p,flug&&!halt&&!p.ersatz?"-bild.webp":".webp"));if(o&&o.getAttribute("src")!==u)o.src=u;});} /* wOhne: im Fenster dasselbe Bild ohne das grosse Wort, das dort angeschnitten wäre (waende.js) */
 /* Startet der Film nicht (langsames Netz), steht die fertige Website als Bild da */
 function ersatz(p){if(!p.ersatz&&!p.v.classList.contains("sichtbar")){p.ersatz=true;bilder();}}
 function quelle(p){var u=url(p,".mp4");if(p.v.getAttribute("src")!==u){p.v.classList.remove("sichtbar");p.v.preload="auto";p.v.src=u;}}

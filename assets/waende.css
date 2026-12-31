@@ -1,5 +1,5 @@
 /* Wandbilder im Schaufenster (31.12.2026), Lage und Grösse setzt waende.js */
-.wa-foto{position:absolute;z-index:-1;left:0;top:0;max-width:none;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.wa-foto,.wa-lage{position:absolute;z-index:-1;left:0;top:0;max-width:none;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
 .sz[data-wand=konditorei]{--wf:#8E2435}
 .sz[data-wand=flachdach]{--wf:#EF9724}
 .sz[data-wand=eis]{--wf:#3D2013}
@@ -10,18 +10,21 @@
 .sz.wand .wa::before,.sz.wand .wa-licht{display:none}
 .sz.wand .wa-tor{background:none}
 .sz.wand .wa-tor::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset calc(8px*var(--k,1)) calc(10px*var(--k,1)) calc(20px*var(--k,1)) rgba(0,0,0,.28)}
-.sz.wand .wa-b{inset:0}
+.sz.wand .wa-b{inset:0;background:none}
 .sz.wand[data-ohne] .kg.laedt::before{display:none}
 .sz.wand[data-wand=eis] :is(.wa-tor,.wa-b){border-radius:50%}
 .sz.wand[data-wand=cafe] :is(.wa-tor,.wa-b){border-radius:14px}
 .sz.wand[data-wand=cafe] .wa-tor{box-shadow:0 20px 44px rgba(20,30,22,.3)}
 .sz.wand[data-wand=cafe] .wa-tor::after{box-shadow:none}
+html:not(.flug) .sz.wand[data-wand=architektur] .wa-b img{height:105.5%} /* der helle Streifen unter dem Hausbild bleibt draussen */
+.sz.wand .wa-t :is(p,small){text-wrap:pretty} /* kein einzelnes Wort auf der letzten Zeile */
 /* wenig Platz: Fliesstext etwas kleiner, gut lesbar bleibt er */
 .sz.wand .wa-t.eng p{margin-top:.55rem;font-size:1rem;line-height:1.36}
 .sz.wand .wa-t.eng small{margin-top:.45rem;font-size:.8rem;line-height:1.36}
-/* am Handy: Lampe in der leeren Wandfläche, Lage setzt waende.js */
-.wa-lampe{position:absolute;z-index:-1;left:0;top:0;display:none;pointer-events:none;-webkit-user-select:none;user-select:none}
-.wa-lampe>*{position:absolute;display:block}
-.wa-lampe img{max-width:none;filter:drop-shadow(5px 9px 9px rgba(0,0,0,.28))}
-.wa-lampe .wa-kabel{background:linear-gradient(to bottom,rgba(42,28,14,0),#2a1c0e 45%)}
-.wa-lampe .wa-schein{border-radius:50%;background:radial-gradient(closest-side,rgba(206,236,178,.2),rgba(206,236,178,0))}
+.sz .wa-ohne{display:none} /* ohne Scrollbewegung steht dort die fertige Website */
+.flug .sz.wand .wa-ohne{display:block}
+/* Glace-Schälchen: hintere Glaswand in der Wand, vordere vor der Kugel. Nur mit Scrollbewegung, sonst fehlt die Kugel darin */
+.wa-glas{display:none;position:absolute;z-index:-1;left:0;top:0;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.flug .sz.wand .wa-glas{display:block}
+.wa-glas.vorn{z-index:3}
+.sz.wand[data-wand=eis] .kg::before{inset:48% 6% -11% 6%;background:radial-gradient(closest-side,rgba(40,8,4,.72) 25%,rgba(40,8,4,0))} /* Schatten der gelben Kugel auf den anderen */
