@@ -485,7 +485,7 @@
         </div>
         <div class="bk-result" aria-live="polite">
           <span class="bk-k" id="bk-k">Best fit</span>
-          <span class="bk-pack" id="bk-pack">Basic</span><span class="bk-price" id="bk-price">CHF 479 one-off · launch offer, then CHF 599</span>
+          <span class="bk-pack" id="bk-pack">Basic</span><span class="bk-price" id="bk-price">CHF 479 one-off · launch price, guaranteed until <span data-promo-end>31 January 2027</span></span>
           <ul class="bk-items" id="bk-items"></ul>
           <div class="bk-flash" id="bk-flash" aria-hidden="true"><span class="k"></span><b></b><span class="d"></span></div>
           <p class="bk-extra" id="bk-extra" hidden>Plus: drone footage as an add-on</p>
@@ -508,7 +508,7 @@
         <div class="pc">
           <div class="pc-head"><h3>Basic</h3></div>
           <p class="for">For small businesses and associations</p>
-          <p class="amt"><span class="amt-n" data-reg="CHF 599">CHF 479</span><span class="per">one-off<span data-promo> · launch offer until <span data-promo-end>31 January 2027</span>, then CHF 599</span></span></p>
+          <p class="amt"><span class="amt-n" data-reg="CHF 599">CHF 479</span><span class="per">one-off<span data-promo> · launch price, guaranteed until <span data-promo-end>31 January 2027</span></span></span></p>
           <ul>
             <li>One-page website, fast and built for phones</li>
             <li>Contact form</li>
@@ -522,7 +522,7 @@
         <div class="pc reco">
           <div class="pc-head"><h3>Smart</h3><span class="pc-reco">Recommended</span></div>
           <p class="for">For businesses that want to grow</p>
-          <p class="amt"><span class="amt-n" data-reg="CHF 1'250">CHF 999</span><span class="per">one-off<span data-promo> · launch offer until <span data-promo-end>31 January 2027</span>, then CHF 1'250</span></span></p>
+          <p class="amt"><span class="amt-n" data-reg="CHF 1'250">CHF 999</span><span class="per">one-off<span data-promo> · launch price, guaranteed until <span data-promo-end>31 January 2027</span></span></span></p>
           <ul>
             <li class="pc-inh">Everything in Basic</li>
             <li>Up to 5 pages and image gallery</li>
@@ -535,7 +535,7 @@
         <div class="pc">
           <div class="pc-head"><h3>Premium</h3></div>
           <p class="for">The complete package with AI chat, social starter pack and advertising</p>
-          <p class="amt"><span class="amt-n" data-reg="from CHF 2'299">from CHF 1'839</span><span class="per">one-off<span data-promo> · launch offer until <span data-promo-end>31 January 2027</span>, then from CHF 2'299</span></span></p>
+          <p class="amt"><span class="amt-n" data-reg="from CHF 2'299">from CHF 1'839</span><span class="per">one-off<span data-promo> · launch price, guaranteed until <span data-promo-end>31 January 2027</span></span></span></p>
           <ul>
             <li class="pc-inh">Everything in Smart</li>
             <li>AI chat on your website</li>
@@ -849,7 +849,7 @@ const B={bau:["Sauber gemacht. Termingerecht.","Handwerk & Bau"],gastro:["Ein Ti
 const sec=document.getElementById("zusammenstellen");if(!sec)return;
 const PN={Basis:"Basic",Smart:"Smart",Premium:"Premium"};
 const sel=new Set();let br="bau",touched=false,demoOn=false,ft;
-const PR=k=>{const ab=k==="Premium"?"from ":"";return promoOn?ab+chf(promoPrice(k))+" one-off · launch offer, then "+ab+chf(PRICES[k]):ab+chf(PRICES[k])+" one-off";};
+const PR=k=>{const ab=k==="Premium"?"from ":"";return promoOn?ab+chf(promoPrice(k))+" one-off · launch price, guaranteed until "+window.PROMO.label:ab+chf(PRICES[k])+" one-off";};
 function real(){if(!touched){touched=true;if(demoOn){sel.clear();demoOn=false;}}}
 const $=id=>document.getElementById(id);
 const goals=[...sec.querySelectorAll(".bk-goal")],chips=[...sec.querySelectorAll(".bk-chip")];

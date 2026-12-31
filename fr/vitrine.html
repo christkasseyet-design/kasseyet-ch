@@ -178,7 +178,7 @@
           </div>
         <div class="bk-result" aria-live="polite">
           <span class="bk-k" id="bk-k">Le mieux adapté</span>
-          <span class="bk-pack" id="bk-pack">Base</span><span class="bk-price" id="bk-price">CHF 479, paiement unique · offre de lancement, puis CHF 599</span>
+          <span class="bk-pack" id="bk-pack">Base</span><span class="bk-price" id="bk-price">CHF 479, paiement unique · prix de lancement, garanti jusqu’au <span data-promo-end>31 janvier 2027</span></span>
           <ul class="bk-items" id="bk-items"></ul>
           <div class="bk-flash" id="bk-flash" aria-hidden="true"><span class="k"></span><b></b><span class="d"></span></div>
           <p class="bk-extra" id="bk-extra" hidden>En plus : prises de vue par drone en option</p>
@@ -461,7 +461,7 @@ const B={bau:["Sauber gemacht. Termingerecht.","Handwerk & Bau"],gastro:["Ein Ti
 const sec=document.getElementById("zusammenstellen");if(!sec)return;
 const PN={Basis:"Base",Smart:"Smart",Premium:"Premium"};
 const sel=new Set();let br="bau",touched=false,demoOn=false,ft;
-const PR=k=>{const ab=k==="Premium"?"dès ":"";return promoOn?ab+chf(promoPrice(k))+", paiement unique · offre de lancement, puis "+ab+chf(PRICES[k]):ab+chf(PRICES[k])+", paiement unique";};
+const PR=k=>{const ab=k==="Premium"?"dès ":"";return promoOn?ab+chf(promoPrice(k))+", paiement unique · prix de lancement, garanti jusqu’au "+window.PROMO.label:ab+chf(PRICES[k])+", paiement unique";};
 function real(){if(!touched){touched=true;if(demoOn){sel.clear();demoOn=false;}}}
 const $=id=>document.getElementById(id);
 const goals=[...sec.querySelectorAll(".bk-goal")],chips=[...sec.querySelectorAll(".bk-chip")];
