@@ -3,7 +3,7 @@
    Ohne Bibliothek. Bei «Bewegung reduzieren» stehen alle Szenen still untereinander. */
 (function(){
 "use strict";
-var d=document,w=window,root=d.documentElement,ich=(d.currentScript&&d.currentScript.src)||"",A=ich.replace(/schau\.js.*$/,""),V=(ich.match(/\?.*$/)||[""])[0],
+var d=document,w=window,root=d.documentElement,ich=(d.currentScript&&d.currentScript.src)||"",A=ich.replace(/schau\.js.*$/,""),V=(ich.match(/\?v=[^&#]*/)||[""])[0],
     MQ=function(q){return matchMedia(q)},ruhig=MQ("(prefers-reduced-motion:reduce)").matches,klein=MQ("(max-width:700px)"),
     sparen=!!(navigator.connection&&navigator.connection.saveData),
     klemm=function(v){return v<0?0:v>1?1:v},zw=function(v,a,b){return v<a?a:v>b?b:v},gerade=function(a,b,x){return klemm((x-a)/(b-a))},weich=function(a,b,x){var t=gerade(a,b,x);return t*t*(3-2*t)},
@@ -105,6 +105,7 @@ function Tuer(el){
       if(ku){g=Math.min(.78*W,frei);x=W/2;y=u+frei/2;}else{g=Math.min(1.24*W,frei/.6);x=.56*W;y=u+g/2;}}
     else if(ku){var li=t.offsetLeft+t.offsetWidth+.025*W,re=W-Math.max(24,.04*W);g=Math.min(.7*sv,re-li);x=(li+re)/2;y=.5*sv;}
     else{var gr=t.offsetLeft-.035*W;g=Math.min(1.16*sv,2*(gr-.13*W));x=gr-g/2;y=.5*sv;}
+    var o=el.kgOrt;if(o){x=o.x;y=o.y;g=o.g;} /* Wandbild: Kugel im runden Fenster, Tasse auf dem Tisch */
     s.D={x0:x,y0:y,d0:g,x1:(W-a[0]*k)/2+m[0]*a[0]*k+(c[0]-.5)*b,y1:(H-a[1]*k)*OY+m[1]*a[1]*k+(c[1]-.5)*b,d1:c[2]*b,c:c,B:g/c[2],rot:ku?-64:-28,bogen:ku?.07*H:0};
     var z=s.kg.style;z.width=z.height=s.D.B.toFixed(1)+"px";z.transformOrigin=100*c[0]+"% "+100*c[1]+"%";s.kg.firstElementChild.style.transformOrigin=z.transformOrigin;
     s.wa.style.setProperty("--kx",x.toFixed(0)+"px");s.wa.style.setProperty("--ky",y.toFixed(0)+"px");s.wa.style.setProperty("--kr",(g*.95).toFixed(0)+"px");
@@ -116,6 +117,7 @@ function Tuer(el){
     s.satz.style.opacity=e<=.02?"":(1-weich(.02,.2,e)).toFixed(3);
     s.bild.style.clipPath=e<=0?ZU:e>=1?"none":"circle("+r.toFixed(1)+"px at "+x.toFixed(1)+"px "+y.toFixed(1)+"px)";
     s.kg.style.transform="translate3d("+(x-D.c[0]*D.B).toFixed(2)+"px,"+(y-D.c[1]*D.B).toFixed(2)+"px,0) scale("+g.toFixed(4)+")";
+    if(el.wFlug)el.wFlug(e,x,y,r); /* Wandbild mit rundem Fenster: Das Fenster geht mit der Kugel mit (waende.js) */
     s.kg.style.opacity=(1-weich(.93,.99,e)).toFixed(3);s.kg.style.visibility=e>=.99?"hidden":"";s.kg.style.setProperty("--s",(1-q).toFixed(3));
     s.kg.firstElementChild.style.transform="rotate("+(D.rot*(1-q)).toFixed(2)+"deg)";
     if(da!==s.da){s.da=da;s.el.classList.toggle("da",da);if(!da){var fi=s.f.querySelector("video");if(fi&&fi.readyState){try{fi.currentTime=0}catch(x2){}}}} /* zurück an der Wand: Der Film steht wieder am Anfang, sonst wären zwei Kugeln zu sehen */
@@ -123,7 +125,7 @@ function Tuer(el){
   /* Die Wand wächst pro Scrollschritt immer um denselben Faktor. Mit 1 durch Abstand (wie eine echte Kamera) schoss der Rahmen am Schluss weg und wirkte wie ein Sprung. Das Bild dahinter bleibt fast stehen und rückt nur so weit nach, dass die Öffnung immer ganz gefüllt ist */
   s.lage=function(e){
     var g=Math.pow(s.S,e),W=s.W,H=s.H,P=s.P,cx=s.zx+(W/2-s.zx)*e,cy=s.zy+(H/2-s.zy)*e,l=cx-(s.zx-s.x)*g,t=cy-(s.zy-s.y0)*g,w=s.w*g,u=cy+(s.y0+s.h-s.zy)*g,
-        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H-s.U*weich(0,.7,e),u),q=e*e*(3-2*e),k=Math.max(s.k0+(1-s.k0)*q,(re-li)/(P.w*(1+s.bl+s.br)),(un-ob)/P.h);
+        li=Math.max(0,l),ob=Math.max(0,t),re=Math.min(W,l+w),un=Math.min(H-s.U*(el.hasAttribute("data-wand")?weich(.78,.96,e):weich(0,.7,e)),u) /* Wandbild: Der Film füllt die Tür bis fast zuletzt, erst dann kommt die Fussleiste (sonst stand unter dem Film ein einfarbiger Streifen) */,q=e*e*(3-2*e),k=Math.max(s.k0+(1-s.k0)*q,(re-li)/(P.w*(1+s.bl+s.br)),(un-ob)/P.h);
     return {g:g,tx:cx-s.zx,ty:cy-s.zy,l:l,t:t,w:w,u:u,k:k,X:zw((cx-s.fx*P.w*k)*(1-q)+P.x*q,re-(1+s.br)*P.w*k,li+s.bl*P.w*k),Y:zw(((t+u)/2-s.fy*P.h*k)*(1-q)+P.y*q,un-P.h*k,ob)}; /* der Gegenstand (fx, fy) bleibt in der Mitte der Tür, bis man fast drin ist */
   };
   /* e: 0 vor der Tür, 1 hindurch */
@@ -283,6 +285,7 @@ d.addEventListener("visibilitychange",function(){if(jetzt>=0&&!halt){if(d.hidden
 
 function messe(){
   var b=d.querySelector(".sz-b");W=b.clientWidth;H=flug?b.clientHeight:P.length?P[0].el.querySelector(".sz-f").clientHeight:1;LH=flug&&P.length?P[0].el.querySelector(".lb").offsetHeight:0;OY=flug&&W<H&&W/(H-LH)>.7?.5:0;root.style.setProperty("--oy",OY*100+"%");bilder();
+  if(w.KSwaende)w.KSwaende(); /* Wandbilder setzen Tür und Satz, erst dann wird gemessen (waende.js) */
   if(fest)fest.messe();
   T.forEach(function(s){var a=s.el.getAttribute("data-art"),g=wege(s.el);s.L=a==="bar"?0:g.lesen;s.F=a==="bar"?g.anflug:g.gang;s.M=a==="bar"?g.bar:a==="halle"?g.halle:1;s.el.weg=[s.L,s.F,s.M];s.messe();if(s.F0)s.F0.groesse(s.H>=s.W,s.P.w,s.P.w/s.P.h);});
 }
