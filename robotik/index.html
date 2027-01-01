@@ -5,7 +5,7 @@
 <title>Robotik für Betriebe · Kasseyet Studio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Roboter übernehmen Wege und Routine, Ihr Team bleibt bei den Menschen. Kasseyet Studio klärt mit Ihnen, welche Robotik zu Ihrem Betrieb passt: Heim, Restaurant, Hotel, Gebäude, Lager und mehr.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#072428">
 <link rel="canonical" href="https://kasseyet.ch/robotik/">
 <meta property="og:type" content="website">
@@ -316,6 +316,14 @@ footer a{min-height:40px;display:inline-flex;align-items:center;text-decoration-
  .zeiten span{font:600 .68rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(251,246,236,.72)}
  .zeiten a:hover b{color:var(--creme)}
 }
+@media(min-width:880px) and (max-height:640px){
+ .held{min-height:100svh}
+ .held-t{max-width:min(52rem,60vw);padding-top:5.3rem;padding-bottom:1.5rem}
+ .held .auge{margin-bottom:.7rem}
+ .held h1{font-size:clamp(2.4rem,4.25vw,3.6rem);line-height:1.02;margin-bottom:.9rem}
+ .held-t>p:not(.auge):not(.zusage){font-size:1.05rem;margin-bottom:1.15rem}
+ .ich{margin-top:.95rem}
+}
 @media(min-width:1100px){
  .schritte{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.6rem,3vw,3rem);border-top:1px solid var(--gold-t)}
  .schritte li{padding:2.1rem 0 0;border-top:0}
@@ -325,6 +333,7 @@ footer a{min-height:40px;display:inline-flex;align-items:center;text-decoration-
 @media(max-width:879px){.haus::before{top:1.5rem}.vis{top:4.6rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bild img{transform:none;transition:none}.kopf{transition:none}.fein{opacity:1;transform:none;transition:none}.achse i{transform:none}.anfrage h2 i{--strich:100%;transition:none}}
 </style>
+<noscript><style>.fein{opacity:1;transform:none}.bild img{transform:none}</style></noscript>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
